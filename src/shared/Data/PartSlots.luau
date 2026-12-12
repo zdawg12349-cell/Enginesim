@@ -81,6 +81,16 @@ local SLOTS: { SlotDef } = {
 	},
 	{
 		index = 6,
+		key = "HeadGasket",
+		name = "Head Gasket & Head Fasteners",
+		names = { Rotary = "Housing Seals & Tension Bolts" },
+		description = "Seals combustion pressure between block and head. Clamping force limits boost and timing.",
+		prerequisites = { "Pistons" },
+		requirement = "Always",
+		group = "Top End",
+	},
+	{
+		index = 7,
 		key = "CylinderHead",
 		name = "Cylinder Head",
 		names = { Rotary = "Rotor Housings (Trochoid)" },
@@ -89,16 +99,6 @@ local SLOTS: { SlotDef } = {
 		requirement = "Always",
 		group = "Top End",
 		paintZone = "Head",
-	},
-	{
-		index = 7,
-		key = "HeadGasket",
-		name = "Head Gasket & Head Fasteners",
-		names = { Rotary = "Housing Seals & Tension Bolts" },
-		description = "Seals combustion pressure between block and head. Clamping force limits boost and timing.",
-		prerequisites = { "Pistons" },
-		requirement = "Always",
-		group = "Top End",
 	},
 	{
 		index = 8,

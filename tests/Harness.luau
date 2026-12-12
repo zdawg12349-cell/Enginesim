@@ -10,6 +10,16 @@ local task = require("@lune/task")
 
 local Harness = {}
 
+-- Lune's instance model has no yielding; everything already exists after the
+-- place is deserialised, so WaitForChild is FindFirstChild that must succeed.
+roblox.implementMethod("Instance", "WaitForChild", function(instance: any, name: string): any
+	local child = instance:FindFirstChild(name)
+	if not child then
+		error(string.format("WaitForChild: %s has no child named %s", instance:GetFullName(), tostring(name)), 2)
+	end
+	return child
+end)
+
 Harness.PLACE_PATH = "build/test.rbxl"
 
 function Harness.loadPlace(path: string?): any

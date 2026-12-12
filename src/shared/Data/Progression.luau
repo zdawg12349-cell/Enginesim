@@ -5,6 +5,7 @@
 local Shared = script.Parent.Parent
 local Rng = require(Shared.Util.Rng)
 local MathUtil = require(Shared.Util.MathUtil)
+local PartCatalog = require(script.Parent.PartCatalog)
 
 local Progression = {}
 
@@ -92,6 +93,10 @@ end
 -- Dyno run payout. Repeating an identical result pays less; beating your
 -- own best pays a bonus on the improvement.
 Progression.DYNO_COOLDOWN = 20
+-- Paid runs remembered per profile; a run within 1 % of one of these on the
+-- same engine type inside REPEAT_WINDOW counts as a repeat.
+Progression.DYNO_HISTORY = 24
+Progression.DYNO_REPEAT_WINDOW = 6 * 3600
 
 function Progression.dynoReward(hp: number, improvement: number, repeats: number): number
 	local base = 120 + 2.2 * math.max(hp, 0) ^ 0.9
@@ -106,10 +111,57 @@ function Progression.milestoneReward(hp: number): number
 	return hp * 6
 end
 
--- Repair pricing: parts proportional to damage plus labour.
+-- Repair pricing: parts proportional to damage plus labour. A destroyed
+-- component (0 health) is replaced outright at full part price.
 Progression.REPAIR_LABOUR = 90
 Progression.REPAIR_PART_FRACTION = 0.45
-Progression.REBUILD_FRACTION = 0.12 -- of total installed part value at 100% wear
+Progression.REPAIR_BASE_PART = 400 -- value used for free factory parts
+
+local function roundMoney(x: number): number
+	return math.floor(x / 10 + 0.5) * 10
+end
+
+-- Returns the total repair cost and a per-component breakdown.
+function Progression.repairCost(
+	engine: any,
+	installed: { [string]: string },
+	health: { [string]: number }
+): (number, { [string]: number })
+	local total = 0
+	local breakdown = {}
+	for key, value in health do
+		if value < 100 then
+			local partId = installed[key]
+			local part = if partId then PartCatalog.byId[partId] else nil
+			local partValue = math.max(
+				Progression.REPAIR_BASE_PART * (engine.partPriceMultiplier or 1),
+				if part then PartCatalog.priceFor(part, engine) else 0
+			)
+			local damage = (100 - value) / 100
+			local cost = if value <= 0
+				then partValue + Progression.REPAIR_LABOUR
+				else Progression.REPAIR_LABOUR + partValue * Progression.REPAIR_PART_FRACTION * damage
+			breakdown[key] = roundMoney(cost)
+			total += breakdown[key]
+		end
+	end
+	return total, breakdown
+end
+
+-- Rebuild (resets wear): labour plus a share of the build's value.
+function Progression.rebuildCost(engine: any, installed: { [string]: string }, wear: number): number
+	if wear < 1 then
+		return 0
+	end
+	local value = 0
+	for _, partId in installed do
+		local part = PartCatalog.byId[partId]
+		if part then
+			value += PartCatalog.priceFor(part, engine)
+		end
+	end
+	return roundMoney((300 + 0.02 * (engine.price or 0) + 0.05 * value) * wear / 100 + 200)
+end
 
 --------------------------------------------------------------------------------
 -- Achievements

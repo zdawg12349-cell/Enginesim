@@ -260,6 +260,44 @@ function EngineSimulation.repair(self: any, keys: { string }?)
 	end
 end
 
+-- Cheap thermal decay for an engine standing still (used instead of the
+-- full step when nothing is moving). Returns true if it applied.
+function EngineSimulation.restCool(self: any, dt: number): boolean
+	local s = self.s
+	if s.running or s.cranking or s.rpm > 1 or not isFinite(dt) or dt <= 0 then
+		return false
+	end
+	local ambient = self.ambient
+	local function decay(value: number, tau: number): number
+		return ambient + (value - ambient) * math.exp(-dt / tau)
+	end
+	s.coolant = decay(s.coolant, 900)
+	s.oil = decay(s.oil, 1100)
+	s.egt = decay(s.egt, 90)
+	s.chargeTemp = decay(s.chargeTemp, 150)
+	s.oilPressure = 0
+	s.rpm = 0
+	s.omega = 0
+	s.torque = 0
+	s.map = P_ATM
+	s.boost = 0
+	local ts = self.turbo
+	if ts then
+		for _, unit in ts.units do
+			unit.speed *= math.exp(-dt / 6)
+			local omega = unit.speed * unit.omegaMax
+			unit.energy = 0.5 * unit.J * omega * omega
+		end
+		s.turboSpeed = Turbo.maxSpeed(ts)
+	end
+	local warn = s.warn
+	for code, remaining in warn do
+		local left = remaining - dt
+		warn[code] = if left > 0 then left else nil
+	end
+	return true
+end
+
 -- Puts the engine at a given temperature (dyno preparation, tests).
 function EngineSimulation.setTemperatures(self: any, coolant: number, oil: number)
 	self.s.coolant = coolant

@@ -305,6 +305,7 @@ function Dyno.buildResult(run: any): any
 		peakTorque = peakTq,
 		peakTorqueLbft = Units.lbft(peakTq),
 		peakTorqueRpm = peakTqRpm,
+		maxRpm = if #samples > 0 then samples[#samples].rpm else 0,
 		samples = samples,
 		maxBoost = if run.maxBoost == -math.huge then 0 else run.maxBoost,
 		maxEgt = run.maxEgt,
