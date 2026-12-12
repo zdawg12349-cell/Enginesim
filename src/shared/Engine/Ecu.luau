@@ -441,9 +441,12 @@ function Ecu.applyPatch(engineId: string, tier: number, tune: any, patch: any): 
 			end
 			local okR = Validate.integer(cell[1], 1, Ecu.LOAD_POINTS)
 			local okC = Validate.integer(cell[2], 1, Ecu.RPM_POINTS)
+			if not (okR and okC) then
+				return false, "Invalid cell coordinates."
+			end
 			local okV, why = Validate.number(cell[3], lim[1], lim[2])
-			if not (okR and okC and okV) then
-				return false, why or "Invalid cell coordinates."
+			if not okV then
+				return false, "Cell value " .. tostring(why)
 			end
 			out[map][cell[1]][cell[2]] = cell[3]
 		end

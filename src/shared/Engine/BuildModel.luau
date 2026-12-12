@@ -12,6 +12,10 @@ local MathUtil = require(Shared.Util.MathUtil)
 
 local BuildModel = {}
 
+-- Stand-in for limits that do not apply to an architecture (valve float on a
+-- rotary, apex seals on a piston engine). Finite so specs stay serialisable.
+BuildModel.NO_LIMIT = 1e6
+
 -- Global calibration constants (documented so they are not magic numbers).
 BuildModel.COOLING_SCALE = 1.45 -- converts engine coolingUA to kW/K at full fan airflow
 BuildModel.GAS_DENSITY = 0.745 -- kg/L gasoline
@@ -257,7 +261,7 @@ function BuildModel.derive(engineId: string, installed: Installed): any
 		* math.sqrt(1 / (recipMass * strokeFactor))
 	local springDeficit = math.max(0, get(cam, "springReq", 1) - get(valves, "springRate", 1))
 	if isRotary then
-		spec.valveFloatRpm = math.huge
+		spec.valveFloatRpm = BuildModel.NO_LIMIT
 		spec.sealRpmLimit = engine.mechanicalLimit * get(valves, "floatMult", 1) * get(timing, "rpmLimitMult", 1) ^ 0.5
 		spec.sealStrength = get(valves, "sealStrength", 1)
 		spec.sealWear = get(timing, "sealWear", 1) * get(head, "sealWear", 1)
@@ -267,7 +271,7 @@ function BuildModel.derive(engineId: string, installed: Installed): any
 			* get(head, "maxRpmMult", 1) ^ 0.3
 			* 0.92 ^ springDeficit
 			/ math.sqrt(get(cam, "lift", 1))
-		spec.sealRpmLimit = math.huge
+		spec.sealRpmLimit = BuildModel.NO_LIMIT
 		spec.sealStrength = 1
 		spec.sealWear = 1
 	end
@@ -366,6 +370,15 @@ function BuildModel.derive(engineId: string, installed: Installed): any
 	for i, unit in spec.turbos do
 		spec.sound.turboWhines[i] = unit.whine
 	end
+	-- Tail-pipe loudness in dB relative to an open pipe, before throttle and
+	-- load: muffler and resonator absorption, catalyst damping, the turbine
+	-- wheel(s) breaking up pulses, and pipe diameter (bigger = more boom).
+	local resonatorDb = ({ Chambered = 4, Helmholtz = 2.5, StraightThrough = 1.5, None = 0 })[spec.sound.resonator] or 0
+	local catalystDb = ({ Stock = 2.5, HighFlow = 1.2, DPF = 4.5, None = 0 })[spec.sound.catalyst] or 0
+	local turbineDb = if spec.turboConfig == "NA" then 0 elseif spec.turboConfig == "Compound" then 5 else 3
+	local diameterDb = if pipe then (spec.sound.pipeDiameter - 2.5) * 1.2 else 3
+	spec.sound.exhaustLevel = diameterDb - spec.sound.mufflerAttenuation - resonatorDb - catalystDb - turbineDb
+	spec.sound.exhaustLinear = 10 ^ (spec.sound.exhaustLevel / 20)
 	-- How much of the exhaust noise escapes (0..1), used by pops too.
 	local catalystOpen = ({ None = 1.2, HighFlow = 1.0, Stock = 0.75, DPF = 0.25 })[spec.sound.catalyst] or 1
 	spec.popAudibility = catalystOpen

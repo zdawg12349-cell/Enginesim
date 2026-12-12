@@ -204,7 +204,7 @@ function EngineSimulation.setBuild(self: any, spec: any, tune: any)
 	self.idleArea = spec.throttleAreaMax * C.IDLE_BYPASS
 	self.chargeVolume = 0.001 * (1.0 + 1.2 * spec.intercooler.volume) * math.max(1, disp / 2.5)
 	self.starterTorque = C.STARTER_TORQUE * disp ^ 0.85 * (spec.isDiesel and 1.5 or 1)
-	self.oilCoolantUA = 350 * disp ^ 0.6
+	self.oilCoolantUA = 450 * disp ^ 0.6
 	self.convectionUA = 25 * disp ^ 0.6
 	self.heatToCoolant = C.HEAT_TO_COOLANT[spec.isRotary and "Rotary" or spec.fuel] or 0.28
 	self.lopeAmp = (1 - spec.idleQuality) * 0.25 + spec.sound.idleLope * 0.5
@@ -232,8 +232,16 @@ function EngineSimulation.isDamaged(self: any): boolean
 	return false
 end
 
--- Restores components to full health and clears a failure.
+-- Restores components to full health and clears a failure. Repairs are
+-- done with the engine stopped, so the rotating state is reset too.
 function EngineSimulation.repair(self: any, keys: { string }?)
+	local s = self.s
+	s.rpm = 0
+	s.omega = 0
+	s.running = false
+	s.cranking = false
+	s.ignition = false
+	s.runTime = 0
 	for _, key in keys or Damage.COMPONENTS do
 		self.health[key] = 100
 		self.damageCause[key] = nil
@@ -366,7 +374,13 @@ local function limiterCut(kind: string, rpm: number, limit: number, latch: boole
 	if not latch then
 		return 0, false
 	end
-	return (if kind == "IgnitionCut" then 0.85 else 1), true
+	if kind == "IgnitionCut" then
+		-- Progressive cylinder cut: the ECU cuts more cylinders the further
+		-- the engine overshoots, so boost building on a two-step cannot drag
+		-- the engine past its limit.
+		return clamp(0.85 + (rpm - limit) / 400, 0.85, 1), true
+	end
+	return 1, true
 end
 
 local function setWarning(s: any, code: string, active: boolean, hold: number?)
@@ -643,7 +657,14 @@ function EngineSimulation._step(self: any, dt: number, inputs: any)
 		local fullMg = Ecu.lookupRow(ctl, "dieselFuel", rpm) * spec.injectorMgMax
 		local e = idleTarget - rpm
 		if s.running or s.cranking then
-			s.dieselIdleInteg = clamp(s.dieselIdleInteg + e * dt * 0.00025, -0.2, 0.4)
+			if e > -250 then
+				s.dieselIdleInteg = clamp(s.dieselIdleInteg + e * dt * 0.00025, -0.2, 0.4)
+			else
+				-- Anti-windup: well above idle the governor is not in control,
+				-- so the integrator relaxes to neutral instead of winding down
+				-- (which made the engine dip far below idle after a lift-off).
+				s.dieselIdleInteg = expApproach(s.dieselIdleInteg, 0, 0.5, dt)
+			end
 		end
 		local idleFrac = clamp(0.06 + e * 0.0006 + s.dieselIdleInteg, 0, 0.45)
 		local demandFrac = s.throttle ^ 1.15
@@ -975,7 +996,7 @@ function EngineSimulation._step(self: any, dt: number, inputs: any)
 	s.fan = fan
 	local airflowFactor = 0.45 + 0.55 * fan * spec.fanCapacity
 	local qCoolIn = fuelPower * self.heatToCoolant + 0.4 * frictionPower + (s.a2wHeat or 0)
-	local qOilIn = 0.45 * frictionPower + 0.02 * fuelPower
+	local qOilIn = 0.3 * frictionPower + 0.02 * fuelPower
 	local qRad = spec.radiatorUA * 1000 * opening * airflowFactor * (coolant - ambient)
 	local qOilCoolant = self.oilCoolantUA * (s.oil - coolant)
 	local qOilCooler = spec.oilCooler * 1200 * airflowFactor * (s.oil - ambient)
@@ -992,7 +1013,10 @@ function EngineSimulation._step(self: any, dt: number, inputs: any)
 	local pumpPressure = 1.1 * spec.oilPump * math.max(nk, 0) ^ 0.75 * visc
 	local oilPressure = math.min(relief, pumpPressure) * (0.55 + 0.45 * health.MainBearings / 100)
 	s.oilPressure = expApproach(s.oilPressure, oilPressure, 0.15, dt)
-	s.oilRequired = math.max(0.6, (0.25 + 0.38 * nk) * spec.oilDemand)
+	-- Bearing loads (and the oil film they need) fall with speed, so the
+	-- minimum requirement tapers below idle instead of a fixed floor.
+	local idleFloor = 0.6 * clamp(rpm / engine.idleRpm, 0.4, 1)
+	s.oilRequired = math.max(idleFloor, (0.25 + 0.38 * nk) * spec.oilDemand)
 
 	----------------------------------------------------------------------------
 	-- 8. Damage (authoritative only), warnings

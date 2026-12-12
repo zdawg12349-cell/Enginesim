@@ -14,7 +14,7 @@ Units.CP_AIR = 1005 -- J/(kg K)
 Units.CP_EXHAUST = 1150 -- J/(kg K)
 Units.KW_TO_HP = 1.34102209 -- mechanical horsepower per kW
 Units.NM_TO_LBFT = 0.737562149
-Units.HP_CONSTANT = 5252.113 -- RPM at which hp equals lb-ft
+Units.HP_CONSTANT = 5252 -- hp = lb-ft x RPM / 5252 (the RPM at which hp equals lb-ft)
 Units.KPA_TO_PSI = 0.145037738
 Units.KPA_TO_BAR = 0.01
 Units.RPM_TO_RADS = math.pi / 30

@@ -182,9 +182,14 @@ function Damage.step(sim: any, ctx: any, dt: number): (string?, string?)
 		hit("Valvetrain", 150 * over, text)
 		if over > 0.06 then
 			-- Severe float: valves meet pistons.
-			hit("Valvetrain", 80, "severe valve float let the valves strike the pistons")
-			hit("Pistons", 50, "severe valve float let the valves strike the pistons")
-			hit("CylinderHead", 30, "severe valve float let the valves strike the pistons")
+			local severe = string.format(
+				"severe valve float at %d RPM let the valves strike the pistons (springs rated to %d RPM)",
+				math.floor(rpm),
+				math.floor(spec.valveFloatRpm)
+			)
+			hit("Valvetrain", 80, severe)
+			hit("Pistons", 50, severe)
+			hit("CylinderHead", 30, severe)
 		end
 	end
 
@@ -223,8 +228,10 @@ function Damage.step(sim: any, ctx: any, dt: number): (string?, string?)
 	end
 
 	-- 7. Oil starvation.
-	if rpm > 300 and ctx.oilPressure < ctx.oilRequired then
-		local deficit = (ctx.oilRequired - ctx.oilPressure) / ctx.oilRequired
+	-- A 5% margin matches the low-oil-pressure warning threshold, so damage
+	-- never starts before the warning is shown.
+	if rpm > 300 and ctx.oilPressure < ctx.oilRequired * 0.95 then
+		local deficit = (ctx.oilRequired * 0.95 - ctx.oilPressure) / ctx.oilRequired
 		local text =
 			string.format("oil pressure was %.1f bar where %.1f bar was needed", ctx.oilPressure, ctx.oilRequired)
 		hit("MainBearings", 30 * deficit, text)

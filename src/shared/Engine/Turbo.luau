@@ -106,6 +106,10 @@ function Turbo.new(spec: any, ambientC: number?): any
 		vane = 1, -- VGT vane opening 0 (closed, max drive) .. 1 (open)
 		bypass = 0, -- compound HP-stage bypass 0..1
 		integ = 0, -- boost controller integrator
+		lastMap = 0, -- previous manifold boost (rate estimate)
+		boostRate = 0, -- filtered boost rise rate (kPa/s)
+		lastSpeed = 0, -- previous fastest shaft speed (rate estimate)
+		speedRate = 0, -- filtered shaft acceleration (fraction/s)
 		pressure = P_ATM, -- charge pressure after the intercooler (kPa abs)
 		target = 0, -- current boost target (kPa gauge)
 		outletTemp = Units.kelvin(ambient),
@@ -358,13 +362,20 @@ function Turbo.control(
 			hasVgt = true
 		end
 	end
+	-- Shaft-speed trend: guards act on where the shaft is heading (0.15 s
+	-- lead) so they catch a fast transient before it overspeeds.
+	local fastest = Turbo.maxSpeed(ts)
+	local speedRate = (fastest - (ts.lastSpeed or fastest)) / math.max(dt, 1e-4)
+	ts.lastSpeed = fastest
+	ts.speedRate = MathUtil.expApproach(ts.speedRate or 0, speedRate, 0.08, dt)
+	local speedLead = clamp(ts.speedRate, 0, 2) * 0.15
 	local openCmd
 	if spec.isDiesel then
 		-- Diesel ECUs model turbo speed and open the vanes/wastegate before
 		-- the shaft overspeeds.
 		-- (Compound: the wastegate serves the LP turbine; the HP stage is
 		-- protected by its own bypass below.)
-		local guarded = if ts.config == "Compound" then ts.lp.speed else Turbo.maxSpeed(ts)
+		local guarded = (if ts.config == "Compound" then ts.lp.speed else fastest) + speedLead
 		local speedGuard = clamp((guarded - 0.93) / 0.06, 0, 1)
 		if hasVgt then
 			-- Vanes close (more drive) below target and open above it.
@@ -389,15 +400,31 @@ function Turbo.control(
 			openCmd = math.max(clamp(err * 0.02 + integ, 0, 1), speedGuard)
 		end
 	elseif wg.solenoid then
-		-- The spring holds the valve shut below its pressure; the solenoid can
-		-- only keep it shut for longer (raising boost to the ECU target).
-		if chargeGauge < wg.spring * 0.9 then
+		-- The solenoid bleeds actuator pressure, so it can only hold the valve
+		-- shut beyond the spring pressure, never open it earlier: the spring
+		-- curve is the physical ceiling on the opening. Within that, the ECU
+		-- runs PI control on a predicted boost (rate lead) so a fast-spooling
+		-- turbo does not overshoot the target, plus a shaft-speed guard.
+		local rate = (mapGauge - (ts.lastMap or mapGauge)) / math.max(dt, 1e-4)
+		ts.lastMap = mapGauge
+		ts.boostRate = MathUtil.expApproach(ts.boostRate or 0, rate, 0.05, dt)
+		local predicted = mapGauge + clamp(ts.boostRate, -200, 400) * 0.18
+		local errP = predicted - targetGauge
+		local physicalMax = clamp((chargeGauge - wg.spring) / (0.15 * wg.spring + 6), 0, 1)
+		if errP < -25 then
 			ts.integ = math.max(ts.integ - dt * 0.5, 0)
 			openCmd = 0
 		else
-			local integ = clamp(ts.integ + err * dt * 0.018, 0, 1)
-			ts.integ = integ
-			openCmd = clamp(err * 0.025 + integ, 0, 1)
+			if math.abs(err) < 25 then
+				ts.integ = clamp(ts.integ + err * dt * 0.02, 0, 1)
+			end
+			openCmd = clamp(errP * 0.03 + ts.integ, 0, 1)
+		end
+		local speedGuard = clamp((fastest + speedLead - 0.95) / 0.07, 0, 1)
+		openCmd = math.max(openCmd, speedGuard)
+		-- Below its spring pressure the valve cannot open at all.
+		if chargeGauge < wg.spring then
+			openCmd = math.min(openCmd, physicalMax)
 		end
 	else
 		openCmd = clamp((chargeGauge - wg.spring) / (0.15 * wg.spring + 6), 0, 1)
