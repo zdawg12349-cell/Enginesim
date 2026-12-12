@@ -1,0 +1,12 @@
+/build/
+/sourcemap.json
+/roblox.yml
+*.rbxl
+*.rbxlx
+*.rbxm
+*.lock
+__pycache__/
+.venv/
+tools/audio/out/*.wav
+tools/audio/.cache/
+.DS_Store

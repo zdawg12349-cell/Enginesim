@@ -1,0 +1,47 @@
+# Selene standard library: Luau plus the Roblox globals used by this project.
+# (The full `roblox` std is generated from an online API dump; this file keeps
+# linting reproducible offline. Type checking is done by luau-lsp with the
+# official Roblox definitions.)
+---
+base: luau
+name: roblox_lite
+globals:
+  game: { any: true }
+  workspace: { any: true }
+  script: { any: true }
+  plugin: { any: true }
+  Enum: { any: true }
+  Instance: { any: true }
+  Vector2: { any: true }
+  Vector3: { any: true }
+  CFrame: { any: true }
+  Color3: { any: true }
+  ColorSequence: { any: true }
+  ColorSequenceKeypoint: { any: true }
+  NumberSequence: { any: true }
+  NumberSequenceKeypoint: { any: true }
+  NumberRange: { any: true }
+  UDim: { any: true }
+  UDim2: { any: true }
+  Rect: { any: true }
+  Ray: { any: true }
+  RaycastParams: { any: true }
+  OverlapParams: { any: true }
+  TweenInfo: { any: true }
+  BrickColor: { any: true }
+  PhysicalProperties: { any: true }
+  Font: { any: true }
+  Path2DControlPoint: { any: true }
+  DateTime: { any: true }
+  Random: { any: true }
+  SharedTable: { any: true }
+  task: { any: true }
+  tick: { any: true }
+  time: { any: true }
+  elapsedTime: { any: true }
+  warn: { any: true }
+  delay: { any: true }
+  spawn: { any: true }
+  wait: { any: true }
+  settings: { any: true }
+  shared: { any: true }

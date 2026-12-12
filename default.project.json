@@ -1,0 +1,123 @@
+{
+	"name": "AdvancedEngineWorkshop",
+	"globIgnorePaths": [
+		"**/*.spec.luau",
+		"**/.DS_Store"
+	],
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"Shared": {
+				"$path": "src/shared"
+			}
+		},
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"Server": {
+				"$path": "src/server"
+			}
+		},
+		"StarterPlayer": {
+			"$className": "StarterPlayer",
+			"$properties": {
+				"CameraMaxZoomDistance": 60,
+				"CameraMinZoomDistance": 0.5
+			},
+			"StarterPlayerScripts": {
+				"$className": "StarterPlayerScripts",
+				"Client": {
+					"$path": "src/client"
+				}
+			}
+		},
+		"StarterGui": {
+			"$className": "StarterGui",
+			"$properties": {
+				"ResetPlayerGuiOnSpawn": false
+			}
+		},
+		"Workspace": {
+			"$className": "Workspace",
+			"$properties": {
+				"StreamingEnabled": false,
+				"Gravity": 196.2
+			}
+		},
+		"Lighting": {
+			"$className": "Lighting",
+			"$properties": {
+				"Technology": "Future",
+				"Brightness": 1.2,
+				"ClockTime": 14.5,
+				"Ambient": [
+					0.16,
+					0.16,
+					0.18
+				],
+				"OutdoorAmbient": [
+					0.32,
+					0.32,
+					0.36
+				],
+				"EnvironmentDiffuseScale": 0.6,
+				"EnvironmentSpecularScale": 1,
+				"ShadowSoftness": 0.25,
+				"GlobalShadows": true
+			},
+			"WorkshopColor": {
+				"$className": "ColorCorrectionEffect",
+				"$properties": {
+					"Contrast": 0.08,
+					"Saturation": 0.04,
+					"Brightness": 0.01,
+					"TintColor": [
+						1,
+						0.98,
+						0.95
+					]
+				}
+			},
+			"WorkshopBloom": {
+				"$className": "BloomEffect",
+				"$properties": {
+					"Intensity": 0.35,
+					"Size": 20,
+					"Threshold": 1.6
+				}
+			},
+			"WorkshopAtmosphere": {
+				"$className": "Atmosphere",
+				"$properties": {
+					"Density": 0.25,
+					"Offset": 0.1,
+					"Color": [
+						0.78,
+						0.8,
+						0.84
+					],
+					"Decay": [
+						0.42,
+						0.44,
+						0.5
+					],
+					"Glare": 0,
+					"Haze": 0.6
+				}
+			}
+		},
+		"SoundService": {
+			"$className": "SoundService",
+			"$properties": {
+				"DefaultListenerLocation": "None",
+				"RespectFilteringEnabled": true
+			}
+		},
+		"Players": {
+			"$className": "Players",
+			"$properties": {
+				"CharacterAutoLoads": true
+			}
+		}
+	}
+}
