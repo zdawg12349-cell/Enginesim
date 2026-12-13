@@ -2,162 +2,96 @@
 
 ## Where the sound comes from
 
-All sound in this game is original. `tools/audio/synth.py` generates it
-offline from simple physical models. No recordings, sample libraries or
-third-party sounds are used, so the output carries no third-party rights.
-The engine sounds are built from each engine's own data:
+Every sound is synthesised in the browser by `src/audio/synth.ts` from simple
+physical models. Nothing is recorded or downloaded, and no sample libraries
+or third-party sounds are used, so the output carries no third-party rights.
 
-- firing angles, banks, cylinder count, RPM range and voicing, exported from
-  the game by `tests/tools/audio_params.luau` into `tools/audio/engines.json`;
-- exhaust blowdown pulses per cylinder, with header-length and bank
-  differences (unequal-length boxer headers, V banks, rotary ports), pipe
-  resonance, collector formants and flow noise;
+Each engine's sound is built from its own data (`src/audio/voices.ts`):
+
+- firing angles and banks, taken from the engine geometry, plus the RPM range
+  and voicing;
+- exhaust blowdown pulses for each cylinder, with level and timing variation
+  for header lengths, unequal-length boxer headers, V banks and rotary ports;
+- pipe resonance, collector formants and flow noise in step with the pulses;
 - separate intake, mechanical, cranking and rev-limiter loops, plus diesel
   clatter.
 
-The effects pack contains:
+The shared effects are:
 
-- turbo whine, hiss and surge;
-- blow-off valves (recirculating, vented, hybrid and race) and wastegate;
-- exhaust pops, crackles and two-step bangs, knock, the cam switch, a
-  starter relay and failure sounds;
-- workshop tools (lift, place, ratchet, torque wrench, loosen, seat,
-  remove);
+- turbo whine, inlet hiss, surge and the wastegate vent;
+- blow-off valve shots, one for each valve type;
+- exhaust pops and two-step bangs;
+- knock, the cam-switch clunk, relay and solenoid clicks, shutdown and
+  failure;
+- the cooling fan and boiling;
+- tool and install sounds: ratchets, torque wrench, lift, place, seat and
+  remove;
 - interface sounds.
 
-Every loop is a whole number of engine cycles, so it loops without a
-click. Loops are rendered at a reference RPM, and the game pitch-shifts
-them with `PlaybackSpeed`.
+Every loop is exactly periodic: whole engine cycles, periodic noise and
+steady-state filtering. That is why loops repeat seamlessly. Loops are
+rendered at a reference RPM; playback speed shifts them to the engine's RPM.
 
-## Packs
+## Rendering on demand
 
-Roblox limits audio uploads per month: 10 without ID verification, 100 with
-it. Each file may be up to 7 minutes long. Everything is therefore packed
-into three files:
+`SoundBank` (`src/audio/bank.ts`) renders sounds in groups: one engine's
+loops, or the shared effects. It renders only what the engine on the stand
+needs, in this order:
 
-| Pack | File | Contents |
-| --- | --- | --- |
-| `engines_gasoline` | `assets/audio/engines_gasoline.ogg` | 11 engines × their loops |
-| `engines_diesel` | `assets/audio/engines_diesel.ogg` | 6 engines × their loops |
-| `effects` | `assets/audio/effects.ogg` | turbo, exhaust, tool and UI sounds |
+1. the starter and idle;
+2. the shared effects;
+3. the rest of the engine's loops.
 
-The game plays regions of these files with `PlaybackRegion` and
-`LoopRegion`. The generated manifest `src/shared/Audio/AudioBanks.luau`
-lists every region: its pack, its start and end, its loop points and its
-reference RPM.
+The rendering runs in a Web Worker. The worker's code is bundled separately
+and inlined into the page as a string by `scripts/build.mjs`, then started
+from a Blob URL, which also works from `file://`. Where workers are
+unavailable, the bank renders one region at a time between frames on the
+page itself. Settings shows which of the two is in use.
 
-## Regenerating
+Browsers allow sound only after the player interacts with the page. The audio
+context therefore starts on the first click, tap or key press. Until then,
+Settings shows "Sound starts on your first click, tap or key press."
 
-You need Python 3 with numpy and scipy, and ffmpeg built with libvorbis
-(see `tools/audio/requirements.txt`).
+## The mix
 
-Export the engine data:
+`src/audio/mix.ts` is a pure function from the engine state to the mix, and
+it is unit tested. There are twenty-one loop layers per engine, grouped by
+where the sound comes from:
 
-```bash
-lune run tests/tools/audio_params.luau > tools/audio/engines.json
-```
-
-Write `assets/audio/*.ogg` and the manifest:
-
-```bash
-python3 tools/audio/synth.py
-```
-
-To render a single engine for listening:
-
-```bash
-python3 tools/audio/synth.py --only i4_na_20 --wav
-```
-
-If you change the engine data or the synthesiser, upload the packs again,
-because the regions move.
-
-## Uploading
-
-The packs must belong to the same user or group as the experience that
-plays them. Upload them with your own Open Cloud API key. The key needs the
-`asset:read` and `asset:write` permissions. The script never stores the key
-and only uses the Python standard library.
-
-Check the files without contacting Roblox:
-
-```bash
-python3 tools/audio/upload_audio.py --user-id <your user id> --dry-run
-```
-
-Set the key, then upload as a user, or as a group for a group-owned
-experience:
-
-```bash
-export ROBLOX_OPEN_CLOUD_KEY=<your key>
-```
-
-```bash
-python3 tools/audio/upload_audio.py --user-id <your user id>
-```
-
-```bash
-python3 tools/audio/upload_audio.py --group-id <group id>
-```
-
-The script:
-
-- posts each pack to `https://apis.roblox.com/assets/v1/assets`;
-- waits for the operation to finish;
-- writes the asset ids into `src/shared/Audio/AudioAssetIds.luau`.
-
-Only packs whose id is still empty are uploaded; `--force` uploads them
-again. Commit the updated ids file. Until the ids are filled in, the game
-stays silent: it warns once in the output, and Studio and the Settings panel
-explain why. No asset id is ever guessed.
-
-## Runtime mix
-
-Each occupied bay gets an `EngineAudio` rig with emitters at the engine's
-real positions: exhaust tip, intake, block, turbo, wastegate and blow-off
-valve. There are 21 layers per engine:
-
-| Layers | Role |
+| Emitter | Layers |
 | --- | --- |
-| `on_low/mid/high`, `off_low/mid/high` | on-load and off-load exhaust at three RPM points, crossfaded with equal power by RPM and by load |
-| `hc_low/mid/high` | high-cam variants for engines with a two-stage cam switch |
-| `idle`, `limiter`, `crank` | idle, the limiter cut rhythm, the starter |
-| `intake`, `mech` | induction roar with throttle; valvetrain, chain and injector noise |
-| `fan`, `boil` | cooling fan and coolant boiling from the thermal model |
-| `turbo1`, `turbo2`, `hiss`, `surge`, `wastegate` | whine pitched from each turbo's shaft speed, compressor hiss, surge flutter, wastegate flow |
+| exhaust | idle; on-load, overrun and high-cam loops at low, mid and high RPM; limiter |
+| intake | induction roar and throttle hiss |
+| block | mechanical (valvetrain, chain or gear whine, injectors), cranking, fan, boil |
+| turbo | blade whine for each of two units, inlet hiss, surge |
+| wastegate | vent |
 
-The installed parts shape the exhaust bus:
+- Neighbouring RPM loops cross-fade with equal power.
+- Engine load moves the mix between the full-load and overrun loops.
+- The muffler is a real low-pass filter and level on the exhaust bus. Fitting
+  a different muffler, or none, changes what you hear.
+- Turbo layers follow turbo speed and boost; surge follows the simulation's
+  surge value.
 
-- The muffler sets the level and a low-pass "Muffler" filter. From quietest
-  to loudest: touring, stock, performance, straight-through, delete. Delete
-  is at least 10 dB over stock, and having no muffler at all sounds like
-  delete. The filter opens up with load.
-- A "PipeTone" EQ boosts the low end for wider piping and cuts the mids for
-  chambered or Helmholtz mufflers.
-- Pops are louder with less muffling.
-- Equal-length headers give the boxer its own, smoother sound set.
+`src/audio/engineAudio.ts` applies the mix to Web Audio nodes every frame.
+Each emitter has its own bus and a 3D panner placed on the engine model: the
+exhaust tip, intake, block, turbo, wastegate vent and blow-off valve. The
+listener follows the camera.
 
-Discrete server events play one-shots from small pools: start, stall, pops,
-two-step bangs, blow-off (by valve type) and wastegate.
+Layers that stay silent for a moment are stopped. When they are needed again
+they restart at a random loop phase, so a quiet engine costs almost nothing
+and loops never lock in phase.
 
-The output graph is listener → compressor (threshold −16 dB, ratio 3) →
-master → limiter (max −1 dB) → device, so a full workshop cannot clip.
+One-shot sounds come from simulation events: pops and crackles on overrun,
+two-step bangs, blow-off, wastegate chatter, and failures.
 
-There are six volume sliders, saved per player: master, engine, exhaust,
-turbo, mechanical and interface. Each slider maps v to a gain of v².
+## Signal chain
 
-## Verification
+```
+engine emitters (panners) ─┐
+tool (install) sounds ─────┴─> glue compressor ─┐
+interface sounds -> UI gain ──────────────────────┴─> master gain -> limiter -> speakers
+```
 
-The `audio` test suite builds the whole graph around a real station with
-temporary fake asset ids. It checks:
-
-- the regions;
-- the muffler ordering and levels;
-- the crossfades and pitch;
-- the turbo layers for every layout;
-- the event mapping;
-- that hostile telemetry stays finite;
-- the sliders.
-
-It cannot play sound. Listening in Studio is in the manual checklist in
-`docs/TESTING.md`.
+Settings has six volume sliders: master, engine, exhaust, turbo, mechanical
+and interface. Sound pauses while the tab is hidden.

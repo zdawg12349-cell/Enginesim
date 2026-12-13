@@ -1,0 +1,60 @@
+ENGINE WORKSHOP
+===============
+
+Build, tune, run and dyno seventeen engines in your browser.
+
+HOW TO PLAY
+-----------
+1. Unzip this folder anywhere.
+2. Double-click index.html. It opens in your web browser and works offline:
+   there is nothing to install and nothing is downloaded.
+   (Current Chrome, Edge, Firefox or Safari. The 3D view needs WebGL.)
+3. Your progress is saved in the browser automatically. To move it to
+   another browser or computer, use Settings > Export save, then Import save.
+   Clearing the browser's site data deletes the save.
+
+GETTING STARTED
+---------------
+You start with an inline-four on the stand and some money.
+  * Checklist: "Assemble factory parts" queues every required part, or fit
+    parts one at a time from Parts. Each install takes time and is animated.
+  * Start the engine (Start button), rev it, then run the Dyno.
+  * Dyno pulls earn money and records. Spend it on new parts and engines.
+  * Tune: the ECU maps (ignition, fuel, boost), rev limiter, launch control
+    and more, depending on the ECU you fitted. The advisor points out knock,
+    rich or lean cells after a run.
+  * Push too hard and parts wear, overheat, knock, or fail. The Engine tab
+    tells you why, and you can repair or rebuild.
+
+CONTROLS
+--------
+  W               Full throttle (hold Shift for half)
+  1 - 9 / 0       Hold 10-90 % throttle / let go
+  Space           Launch control (two-step), while held
+  F               Show / hide the on-screen pedal
+  G               Frame the whole engine
+  X / C / Z       Exploded view, cutaway view, slow motion
+  Drag / wheel    Orbit and zoom (arrow keys and + / - too)
+  Click a part    Open its slot in the Parts tab
+  Esc             Close the panel
+  Gamepad         Right trigger throttle, X launch
+On a phone or tablet: slide the on-screen pedal up to rev and hold LAUNCH
+for the two-step. The Pedal button shows or hides the pedal.
+
+SHARING BUILDS
+--------------
+Builds > Share code gives a short text code for a build (parts, tune and
+paint). Paste someone's code in Boards > Visit a build to put their engine on
+the visitor stand: start it, rev it, dyno it or copy its tune.
+Leaderboards are kept in this browser.
+
+SEVERAL SAVES
+-------------
+Add ?profile=name to the address to use a separate save, for example
+index.html?profile=test (letters, digits and dashes, up to 24 characters).
+
+CREDITS
+-------
+Every engine model is built from code and every sound is synthesised in the
+browser from each engine's layout, firing order and parts. The 3D view uses
+three.js (MIT licence); its notice is at the top of index.html.

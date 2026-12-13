@@ -1,161 +1,173 @@
 # Architecture
 
+Engine Workshop is a TypeScript program bundled into one self-contained HTML
+page. There is no server: the game rules, the simulation, the 3D view and
+the sound all run in the page, and the save lives in the browser's
+`localStorage`.
+
 ## Layout
 
 ```
-src/shared   ReplicatedStorage.Shared: data, simulation and helpers used by both sides
-  Data/      EngineDefinitions (17 engines), PartSlots (24), PartCatalog (179 parts),
-             Progression (economy, rewards, achievements, paint, bay looks), WorkshopLayout
-  Engine/    EngineSimulation, Turbo, Combustion, Ecu, TuneAdvisor, Dyno, Damage,
-             BuildModel, Compatibility, EngineGeometry, Units
-  Net/       Net (remote definitions), StateCodec (packed engine snapshots)
-  Audio/     AudioBanks (generated manifest of sound regions), AudioAssetIds
-  Util/      Signal, Trove, Validate, MathUtil, Rng, Format
-src/server   ServerScriptService.Server
-  Core/      pure logic: Profile (schema/sanitising), Economy, BuildOps, Context,
-             Store (session-locked persistence), LocalDataStore, RateLimiter
-  Services/  PlayerDataService, RequestRouter, BuildService, EngineService,
-             WorkshopService, LeaderboardService
-  World/     WorkshopBuilder (hall, 8 bays, dyno cell from primitives)
-src/client   StarterPlayerScripts.Client
-  Core/      App (composition root), ClientState (mirror), Remote, TelemetryFeed
-  Controllers/ StationController, InputController, CameraController, EffectsController
-  EngineView/  ModelBuilder, Parts, EngineView, Pose, Plan, InstallTimeline, AssemblyAnimator
-  Audio/     AudioController, EngineAudio, EngineAudioMix, AudioGraph
-  UI/        Interface, Hud, Kit, Theme, Fmt, Graph, MapEditor, Panel, Panels/*
-tests        Lune test runner, fixtures and suites (run against the built place)
-tools/audio  offline synthesiser and uploader
+src/
+  main.ts           entry point: styles, then ui/boot start()
+  index.html        page template (the build inlines CSS, JS and notices)
+  data/             engines (17), slots (24), parts (179), progression rules;
+                    tables in data/generated/*.json
+  sim/              the engine model and everything that reads it
+    engineSimulation  combustion, airflow, thermal and mechanical state per step
+    turbo             compressor/turbine maps, spool, surge, wastegate, blow-off
+    combustion        fuels, knock, burn
+    ecu               tune format, tiers and limits, maps, limiter, launch, anti-lag
+    tuneAdvisor       knock / lean / rich findings and tune diffs
+    dyno              warm-up, stabilise, sweep and cool-down, result summary
+    damage            component health, wear, failures and their causes
+    buildModel        installed parts -> derived spec (what the engine is)
+    compatibility     slot requirements, prerequisites and fitment checks
+  game/             the single-player game around the simulation
+    game              Game: profile, requests, jobs, engine sessions, dyno,
+                      saving; emits change / jobs / dyno / sim / note events
+    profile           save schema, defaults and sanitising of loaded data
+    economy           money, rewards, challenges, achievements, offline earnings
+    buildOps          builds, install and remove planning, repairs
+    share             build share codes (checksummed, validated on load)
+  view/             three.js workshop
+    stage             renderer, lights, camera, picking, view modes, framing
+    engineView        the engine on its stand: parts, paint, glow, running motion
+    modelBuilder, builders/, engineGeometry, parts, plan, pose
+                      procedural part geometry for every engine and part
+    assemblyAnimator, installTimeline   timed install and removal animations
+    effects           sparks, flames, smoke and heat from simulation events
+    garage, workshopLayout, materials, camera, math3d
+  audio/            synthesised sound (see AUDIO.md)
+  ui/               the interface
+    boot              starts the game, stage, audio, input and the frame loop
+    interface         navigation, the panel sheet, shortcuts, layout insets
+    hud               top bar, gauges, warning lights, mode buttons, pedal, toasts
+    state             UiState: what panels read, and "dirty" keys for refreshes
+    panels/           the 13 sections (builds, engines, checklist, parts, jobs,
+                      engine, tune, dyno, airflow, paint, boards, progress, settings)
+    dom, graph, mapEditor, input, fmt, theme, panel, styles.css
+  util/             units, formatting, maths, seeded RNG, validation
+scripts/
+  build.mjs         bundles into index.html and writes EngineWorkshop.zip
+  zip.mjs           small deterministic zip writer used by the build
+  e2e.mjs           browser test of the built page (Playwright + Chromium)
+tests/              vitest suites and golden data (see TESTING.md)
 ```
 
-## Authority
+## How a frame runs
 
-The server owns every number that matters: money, prices, ownership, the
-installed parts, the tune, health and wear, dyno results and leaderboards.
-The client mirrors what the server sends and asks for changes through one
-RemoteFunction. Nothing the client sends is trusted:
+`ui/boot.ts` runs one `requestAnimationFrame` loop:
 
-- `RequestRouter` checks every call. The action must be on its whitelist, the
-  payload must be a plain table of at most 16 keys, and each player is
-  rate-limited with a token bucket. Handlers validate each field
-  (`Validate` rejects NaN, infinity, wrong types and out-of-range values) and
-  return `{ ok, reason?, data? }`. Handler errors are caught and logged; the
-  client only sees a generic message.
-- Prices come from `PartCatalog` and `Progression` on the server. Purchases,
-  installs and repairs charge through `Economy.charge`.
-- Installs are timed jobs on the server (`BuildService`). Each job is checked
-  against the projected parts list (current plus queued jobs) when it is
-  queued, and again when it completes.
-- Throttle input (`EngineInput`, unreliable) is clamped and rate-limited. It
-  times out after 0.6 s without packets, which releases the throttle.
-- Dyno results come from the server's own simulation. Leaderboards are
-  written only from those results.
-- Private builds leave the server only as a covered engine: no parts,
-  paint, tune or telemetry go to other players.
+1. `ThrottleInput.step` eases the pedal toward the strongest input: keyboard,
+   number-key hold, gamepad trigger, or the on-screen pedal.
+2. `Game.setInput` hands throttle and launch to the engine being looked at.
+3. `Game.tick` advances game time by the real elapsed time, so install jobs
+   finish while the tab is in the background. The engine simulation steps at
+   most 0.1 s per frame.
+4. `UiState.step` polls the engine's condition.
+5. `Stage.step` renders the 3D view.
+6. `AudioController.step` updates the mix.
+7. `Interface.step` updates the HUD and the open panel.
 
-## Simulation
+Steps 4 to 7 animate at most 0.1 s per frame.
 
-`EngineSimulation` is a mean-value engine model integrated at a fixed
-sub-step. Each step covers the throttle, the air path (filter, compressor,
-intercooler, throttle orifice, manifold filling), fuelling and cuts,
-combustion (timing vs. MBT and the knock limit), losses, crank dynamics,
-exhaust and turbo (`Turbo`), the thermal model, and damage. `BuildModel`
-turns an engine and its installed parts into one physical spec. `Ecu`
-resolves the tune into what the simulation uses. `Dyno` drives the same
-simulation through its phases.
+## Requests and rules
 
-- The **server** runs the authoritative instance per player
-  (`EngineService`). It streams packed snapshots at about 12 Hz
-  (`StateCodec`) and discrete events (start, stall, pops, blow-off,
-  wastegate, limiter, failure).
-- The **client** runs a predicted instance for its own engine
-  (`TelemetryFeed`), so revs and sound answer the pedal without network
-  delay. Each snapshot pulls it back toward the server state. Other engines
-  are smoothed and extrapolated from snapshots.
+Every player action goes through `game.request(action, payload)`. Examples
+are `BuyPart`, `Install`, `RunDyno` and `TunePatch`. The game:
 
-Damage (`Damage`) is deterministic. It depends only on the simulated
-conditions (cylinder pressure, knock, EGT, coolant and oil temperature, oil
-pressure, overspeed, boost) and the part strengths, so every failure has an
-explainable cause and can be repaired.
+- checks the payload's shape;
+- runs the same validating rules the original server ran: prices, fitment,
+  prerequisites, the engine being stopped, cooldowns and limits;
+- returns `{ ok, reason?, data? }`.
 
-## Request protocol
+The interface never changes the profile directly. A refused request becomes
+a toast with the reason. Pressing a disabled control shows why it is
+disabled.
 
-`Request(action, payload)` returns `{ ok: boolean, reason: string?, data: any? }`.
+Prices and performance always come from the data tables and the
+simulation, never from the request. Leaderboards take only valid dyno runs.
+A run is valid when it:
 
-| Area | Actions |
+- was not aborted;
+- returned finite numbers;
+- covered at least 80 % of the sweep;
+- used an engine that is allowed to start.
+
+Everything runs in the player's own browser, so the saved data can be edited
+there. The checks keep the game consistent; they are not anti-cheat.
+
+## Events and refreshes
+
+`Game.on(kind, fn)` delivers these events:
+
+| Event | What it carries |
 | --- | --- |
-| Profile | `GetProfile` |
-| Shop | `BuyEngine{engineId}`, `BuyPart{partId, engineId?}` |
-| Assembly | `Install{slot, partId, autoBuy?}`, `Remove{slot}`, `AssembleStock`, `Teardown`, `CancelJobs` |
-| Builds | `NewBuild{engineId, name?}`, `SelectBuild{buildId}`, `RenameBuild{buildId, name}`, `DuplicateBuild{buildId}`, `DeleteBuild{buildId}`, `SetPrivate{buildId, private}` |
-| Looks | `Paint{zone, color, finish}`, `SetWorkshop{key = floor or walls or lighting, value}` |
-| Engine | `StartEngine`, `StopEngine`, `Repair`, `Rebuild`, `RunDyno`, `AbortDyno`, `GetDetails` |
-| Tuning | `TunePatch{patch}`, `SelectTune{slot}`, `RenameTune{slot, name}`, `CopyTune{from, to}` |
-| Rewards | `ClaimDaily`, `ClaimChallenge{id}` |
-| Settings | `SetSettings{fastInstall?, units?, showHints?, reducedMotion?, volumes?}` |
-| Boards | `GetLeaderboards` |
+| `change` | which profile sections changed |
+| `jobs` | the install queue |
+| `dyno` | start, progress and result of a run |
+| `sim` | engine events: pops, bangs, blow-off, failures |
+| `note` | toast messages |
+| `focus` | the player switched between their own stand and the visitor stand |
+| `saved` | the profile was written |
 
-Tune patches are one of:
+`UiState` turns these events into dirty keys. The open panel is rebuilt only
+when a key it watches changes, and then:
 
-- `{kind = "reset"}`
-- `{kind = "set", key, value}`
-- `{kind = "cells", map = "ignition" or "afr", cells = {{row, col, value}}}`
-- `{kind = "row", map = "boost" or "dieselFuel", values}`
+- at most every 0.15 s;
+- never during a drag;
+- never while the player is typing in one of the panel's text boxes.
 
-Each patch is validated against the ECU tier's capabilities and the
-engine's limits (`Ecu.applyPatch`).
+## Saving
 
-Server-to-client streams (`Net`) are:
+`Game.save()` writes the profile as JSON to
+`localStorage["engineWorkshop:<profile>:save"]` and keeps the previous good
+copy as a backup. It runs:
 
-- **Reliable:** `Profile` (a full snapshot, then section patches), `Notify`
-  (toasts), `Station` (public bay views), `EngineEvents`, `Dyno` (phases,
-  live samples, results) and `Leaderboards`.
-- **Unreliable:** `EngineState` (packed snapshots).
+- about 1.5 s after a change;
+- every 30 s in any case;
+- when the page is hidden or closed.
 
-## Data
+A save that cannot be read falls back to the backup. Every loaded save is
+sanitised field by field.
 
-- A profile (`Profile.new`, sanitised on every load by `Profile.sanitize`)
-  holds:
-  - money, owned engines and parts;
-  - builds and their order, and the active build;
-  - statistics, the daily streak, today's challenges and achievements;
-  - each engine's best result and the recent dyno history;
-  - settings (units, volumes, fast install, hints, reduced motion);
-  - the bay look (`workshop = {floor, walls, lighting, owned}`).
-- A build holds:
-  - the engine id and installed parts;
-  - three tune slots with their names, the active slot and the slot of the
-    last run;
-  - component health and wear, paint, the privacy flag;
-  - its best result and the last six result summaries, including the
-    power curves.
-- Persistence (`Store`) uses `UpdateAsync` with a session lock. A lock is
-  considered abandoned after 30 minutes. Saves retry and back off, and a
-  server that lost its lock may not save. Profiles autosave every 120 s and
-  on leave. In Studio, the stores are suffixed with `_STUDIO`.
+`?profile=name` selects another save slot. Settings can export the save to a
+file and import it again.
 
-## Client
+## Share codes and the visitor stand
 
-`App` creates the state mirror, the request channel and the controllers,
-routes the server streams, and owns the shared modes (inspect a bay, engine
-control, exploded, cutaway, slow motion). `Main.client` adds the
-`Interface` and steps everything once per render frame.
+A share code is `EW1.` + base64url(JSON) + `.` + checksum. It carries one
+build: engine, parts, tune and paint. Loading a code validates every field
+and puts the build on a visitor stand with its own engine session. The
+player can:
 
-- `StationController` keeps one `EngineView` (code-built model, poses,
-  ghosts, paint, exploded and cutaway views), one `AssemblyAnimator` (timed
-  install animation from the server's jobs) and one `TelemetryFeed` per
-  occupied bay.
-- `AudioController` builds the audio graph (listener → compressor → master
-  → limiter → output). It also builds one `EngineAudio` rig per station.
-- `EffectsController` handles flames, smoke, steam and camera shake.
-  `InputController` reads throttle and launch from keyboard, gamepad or the
-  touch pedal.
-- `Interface`:
-  - builds the navigation and the panel host;
-  - gives each panel a `Ctx` (request, open, close, units, sound);
-  - refreshes the open panel when a state section it watches changes. A
-    refresh never happens during a drag, and the scroll position is kept;
-  - feeds the HUD.
+- switch between the two stands;
+- run the visitor's engine and put it on the dyno (visitor runs pay nothing
+  and are not saved);
+- copy its tune onto an own build with the same engine.
 
-  Panels rebuild their content from state on each refresh. Their pure parts
-  (`Parts.describe`, `Checklist.rows`, `Tune.applicable`, `Airflow.diagram`,
-  `Hud.indicators` and others) are unit-tested.
+## The 3D view
+
+`Stage` owns the three.js renderer, the workshop and `EngineView`. Every part
+is built procedurally from the engine geometry and the part data; there are
+no model files. `AssemblyAnimator` plays the timed installs from the job
+queue.
+
+The interface reports the screen area its menus cover through
+`Stage.setInsets`. The camera then uses a view offset to keep the engine
+centred in the uncovered area (`projectionFor`), framed as if that area were
+the whole window.
+
+## Packaging
+
+`scripts/build.mjs` works in three steps:
+
+1. It bundles `src/audio/synthWorker.ts` on its own and inlines it as a
+   string. The worker starts from a Blob URL, which also works from
+   `file://`.
+2. It bundles `src/main.ts` with esbuild, then inlines the JS, the CSS and
+   the three.js licence notice into `src/index.html`. The result is
+   `index.html` at the repository root.
+3. It zips that page with `PLAY.txt`, renamed `README.txt`, into
+   `EngineWorkshop.zip`.

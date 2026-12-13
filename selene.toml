@@ -1,5 +1,0 @@
-std = "roblox_lite"
-
-[lints]
-shadowing = "allow"
-unused_variable = "warn"

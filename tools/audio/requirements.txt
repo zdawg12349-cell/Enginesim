@@ -1,3 +1,0 @@
-# Offline audio tools (tools/audio/synth.py). ffmpeg with libvorbis must be on PATH.
-numpy>=1.26
-scipy>=1.11

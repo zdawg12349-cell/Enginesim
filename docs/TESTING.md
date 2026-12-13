@@ -2,100 +2,140 @@
 
 ## Automated
 
-Run the full check with `scripts/check.sh`. It runs StyLua, Selene, the
-luau-lsp type check with the official Roblox definitions, a Rojo build and
-then every suite. To run some suites only, name them:
+Run everything in order (type check, unit tests, build, browser test):
 
 ```bash
-scripts/check.sh ui audio
+npm run check
 ```
 
-The suites run the real ModuleScripts from the built place
-(`build/test.rbxl`) in Lune, with the Roblox datatypes and instance tree.
+### Unit tests
+
+```bash
+npm test
+```
+
+The unit tests run in Node with vitest. They need no browser and no GPU:
+the 3D tests build three.js scene objects, which need no renderer, and the
+sound tests render audio into plain arrays.
 
 | Suite | Tests | Covers |
 | --- | --- | --- |
-| `sim_core` | 14 | every engine starts, idles and completes a dyno pull; distinct curves; determinism; hostile inputs; limiter abuse; warm-up |
-| `parts_effects` | 8 | parts change behaviour: mufflers, NA versus single, twin and compound turbos, spool lag, intercooler, E85 with flex-fuel injectors, cams |
-| `compatibility` | 9 | slots, catalog and compatibility rules; every rejection explained |
-| `damage` | 7 | deterministic, explainable, repairable damage |
-| `ecu` | 13 | tune patch validation and tier gating, sanitising, timing, boost, overboost, rev limit, idle and launch control in the simulation, the advisor and tune diffs |
-| `geometry` | 7 | layouts, firing-order phasing, piston, rod and valve kinematics, rotary motion, stroker cranks |
-| `engine_models` | 16 | every part option in every slot of every engine builds; mechanism poses, clearances, turbo hardware, anchors, fasteners, paint zones |
-| `engine_view` | 20 | partial rebuilds, posing, telemetry animation, exploded view, private covers, paint, ghosts, the install and removal animation with bolts in torque order |
-| `codec_progression` | 8 | snapshot codec round trips; progression rules |
-| `server_core` | 37 | profile sanitising, purchases, rewards, builds, installs, tuning, repairs, paint, bay looks, persistence locking, rate limiting |
-| `client_core` | 14 | state mirror, requests, telemetry prediction, stations, input, camera, effects |
-| `audio` | 17 | banks and packs, no guessed ids, mix profiles, muffler levels, crossfades, turbo layers, events, the full graph around a station |
-| `ui` | 27 | panel helpers, every panel built and its buttons pressed through a recording app, no dead buttons, no handler leaks, HUD, touch controls, compact layout |
+| `port` | 107 | The TypeScript simulation against golden data exported from the original Luau version: stock specs for all 17 engines, install and remove verdicts with their reasons, default ECU calibrations, dyno results and transient traces for 23 scenarios, tune advice, deterministic failure, prices, rewards and the daily-challenge random numbers. |
+| `models` | 23 | Procedural models. Port fidelity: stock, variant, kit and turbo builds and slot options match the original builders. Also: every part option in every slot of every engine builds, the mechanism (crank, rods, pistons, valves, cams, rotors) poses and returns to rest, clearances, turbo hardware, anchors, fasteners, paint zones and rebuild rules. |
+| `game` | 16 | Game rules: a new game, rejected actions and payloads, purchases at the catalogue price, timed installs and cancelling, no work on a running engine, the throttle, a full dyno pull and its payout, daily and offline rewards, builds, saves with a backup and sanitising, save import, and share codes with the visitor stand. |
+| `audio` | 25 | DSP (filters, FFT, band-limited noise, seamless loops), the synthesiser (whole engine cycles, levels, distinct engines and variants, matching the original audio export) and the mix (RPM cross-fades, load, limiter, muffler, turbo layers, the high-lift cam, the equal-length boxer header, events, hostile telemetry, volume sliders). |
+| `view` | 21 | The 3D engine view: the station, partial rebuilds, posing on the stand, animation from telemetry, exhaust glow, exploded and cutaway views, paint, ghost previews, the dyno absorber, the camera focus, the install timeline (bolts in torque order, swaps, removals) and the assembly animator. |
+| `ui` | 36 | Interface logic: HUD text, warning lights and gauge scales; the start button and hints through a real game; throttle input; graph scales; map editing; the 13 sections, compact layout, shortcuts and what the menus cover; the camera projection; the audio status text; panel helpers (readings, curves, checklist, airflow diagram, tune ranges, rewards). |
+| `build` | 3 | The zip writer used for `EngineWorkshop.zip`: CRC-32, reading back every entry, and identical output for identical input. |
 
-Lune has no renderer, no physics, no audio output and no GUI input events.
-The UI tests therefore press buttons through the handlers recorded by
-`Kit.on`, and they cannot check layout, text fitting or touch feel.
+The golden data is in `tests/golden/`. It was exported with Lune from the
+Luau version:
 
-## Manual checklist in Roblox Studio
+- `tests/tools/export_web_golden.luau` wrote the simulation and rules files;
+- `tests/tools/export_web_models.luau` wrote `models.json.gz`;
+- `tests/tools/audio_params.luau` wrote `audio_engines.json`.
 
-Use an unpublished place, or a published test place with
-*Enable Studio Access to API Services*. Studio always uses the `_STUDIO`
-data stores.
+Those scripts and the Luau code are in the git history up to commit
+`8ce85e5`. A failing port test means the browser game no longer computes what
+the original computed. Change the golden data only together with a deliberate
+change to the rules.
 
-**Start and workshop**
-- [ ] The workshop hall, 8 bays and the dyno cell appear. You spawn at your
-      bay, and its name board shows your name.
-- [ ] The bay customisation (Paint → Bay) changes the floor, back wall and
-      light, and other players see it.
+### Type check
 
-**Building**
-- [ ] Engines: buy an engine; a locked or unaffordable engine explains why.
-- [ ] Builds: create, rename, duplicate, make private, delete (asks to
-      confirm).
-- [ ] Checklist → Assemble stock. Parts animate in one by one with ratchet
-      sounds, and the queue panel counts down. Fast install shortens it.
-- [ ] Parts: Preview shows a ghost and highlight on the engine. An
-      incompatible part shows its reason. Install queues a timed job.
-- [ ] G orbits your engine; drag and wheel work. X, C and Z toggle the
-      exploded view, cutaway and slow motion.
+```bash
+npm run typecheck
+```
 
-**Running and tuning**
-- [ ] Start: the starter cranks and the engine idles. With F (control), W
-      revs it and the limiter bounces at the rev limit.
-- [ ] Gauges show RPM, the redline zone, throttle, boost (turbo only),
-      temperatures and mixture, plus warning lights.
-- [ ] Tune with a Standalone ECU: change timing and see the advice update.
-      Edit map cells (select all, +/−); the selection survives each change.
-- [ ] Two-step (Space with launch enabled) gives bangs and flames.
-      Overrun gives pops.
-- [ ] Dyno: warm-up, stabilise, sweep and cool-down; live curves; the result
-      card shows the payout; the history compare works.
-- [ ] Abuse (lean mixture, too much timing or boost) produces warnings and
-      then damage with a named cause. Repair and rebuild are charged.
+The project uses strict TypeScript with unused locals and parameters
+reported as errors.
 
-**Sound** (after uploading the packs, see `docs/AUDIO.md`)
-- [ ] Each engine sounds different. Pitch follows RPM smoothly, with no
-      clicks at loop points.
-- [ ] Muffler order from quiet to loud: touring, stock, performance,
-      straight-through, delete. No muffler is as loud as delete.
-- [ ] Turbo whine follows boost. The blow-off sound matches the valve type,
-      and the wastegate chatters. Without a BOV, the compressor surges.
-- [ ] The six volume sliders work and are remembered after rejoining. A
-      full server of running engines does not clip.
-- [ ] Sound is positional: walking away from a bay fades it.
+### Browser test
 
-**Multiplayer** (Studio: *Test → Clients and Servers*, 2 players)
-- [ ] Each player sees the other's engine, installs and dyno runs live
-      (Boards → Visit).
-- [ ] A private build shows a covered engine to the other player, with no
-      sound or telemetry.
-- [ ] After a dyno run, the leaderboards update in the right categories
-      (Overall, NA, Stock Block, Diesel).
+The browser test opens the built `index.html` from disk (`file://`), the way
+a player does, in headless Chromium. Build first:
 
-**Progress and persistence**
-- [ ] Daily reward, challenges, achievements and milestones pay once.
-- [ ] Leave and rejoin: money, builds, tunes, paint, bay look and settings
-      are kept. Offline earnings appear after at least 5 minutes away.
+```bash
+npm run build
+```
 
-**Mobile** (Studio device emulator: a phone in landscape)
-- [ ] The navigation moves to a bottom bar and panels open as a bottom
-      sheet. Everything is reachable and readable.
-- [ ] In engine control, the throttle pedal revs the engine (slide up),
-      Launch holds the two-step, and both release when control ends.
+Then run it:
+
+```bash
+npm run e2e
+```
+
+It needs Playwright and its Chromium, which are not dependencies of the
+project. Install them once:
+
+```bash
+npm i -D playwright
+```
+
+```bash
+npx playwright install chromium
+```
+
+WebGL runs in software (SwiftShader), so no GPU is needed. A full run takes
+about 10 to 20 minutes, most of it in the every-engine section. It prints one
+line for each check and fails (exit code 1) on any failed check, uncaught
+page error or console error. Screenshots go to `test-results/e2e/`.
+
+| Section | Checks |
+| --- | --- |
+| Desktop (1400 × 860) | Start-up without errors. Sound starts after the first click. *Assemble* in the Checklist and fast-forward to a complete engine. Start the engine, rev it with W and the digit keys, and use the on-screen pedal. A dyno pull from the Dyno panel: valid, a sensible power figure, a payout, a drawn curve and an Overall board entry. A factory-ECU tune change, and a locked setting that explains itself. Buy and install the standalone ECU at its exact price. The map editor: unlocked cells, drag selection, and a nudge that changes only the selected cells. Parts preview, paint, a share code loaded onto the visitor stand and back, units, save export (a JSON download), every panel, Esc, the view-mode keys, and progress surviving a reload. |
+| Phone (iPhone 13) | Portrait: the compact layout, bottom bar and sheet, the touch pedal on by default, assembling, Start, a real touch slide on the pedal that revs the engine, releasing it, and holding LAUNCH. Landscape: the side sheet. |
+| Every engine | Each of the 17 engines is bought, assembled stock, started and revved. Its sound has at least three active layers, a screenshot is taken, and a dyno pull is valid. |
+| Without WebGL | The page shows a message in place of the 3D view, and the menus still work. |
+
+The test uses its own save names (`?profile=e2e…`) in a fresh browser
+context, so it never touches a player's save.
+
+## What the automated tests cannot check
+
+- Browsers other than Chromium. Firefox and Safari are not run
+  automatically.
+- Real graphics hardware: frame rate, shading and anti-aliasing on a real
+  GPU. Software WebGL is slow, so the browser test checks behaviour, not
+  smoothness.
+- How the sound actually sounds. The tests check levels, spectra and mixing,
+  not taste, and not real speakers or headphones.
+- Touch feel on a real phone or tablet, the on-screen keyboard and notches.
+- Opening the file by double-clicking it, and hosting on a web server.
+
+## Manual checklist
+
+Use a separate save for testing so a real save is not changed: add
+`?profile=test` to the address.
+
+1. **Unzip and open.** Unzip `EngineWorkshop.zip` on Windows and macOS.
+   Double-click `index.html`. The boot screen disappears and the workshop
+   shows the engine on its stand.
+2. **Browsers.** Repeat the steps below in current Chrome or Edge, Firefox
+   and Safari.
+3. **Core loop.** Checklist → *Assemble*. Watch a few parts go on with tool
+   sounds. Start the engine, hold W, check the gauges, let go, stop it.
+4. **Sound.** After the first click the sound status reads *Sound is on*.
+   Idle, revving, the limiter and shutdown sound like one engine. A diesel,
+   a rotary and the SHOGUN V12 sound clearly different. Removing the muffler
+   makes it much louder. A turbo engine whines, hisses and blows off. The
+   six volume sliders work.
+5. **Dyno.** Run a pull: warm-up, sweep and cool-down, a curve, peaks and a
+   payout.
+6. **Tuning.** With a standalone ECU, edit map cells, run the dyno again and
+   compare. A dangerous tune knocks and then fails with an explanation;
+   repair it.
+7. **Views.** X, C and Z, orbit, zoom, G to frame, and clicking a part.
+8. **Phone or tablet.** Open the page from a web server or GitHub Pages
+   (phones cannot open a local file easily). Check the bottom bar and sheet,
+   the touch pedal, LAUNCH, turning the device, and that nothing hides under
+   a notch.
+9. **Saving.** Reload: progress stays. Settings → *Export save*, then import
+   it in another browser. Close the tab during an install, reopen: the save
+   is intact.
+10. **Share codes.** Copy a build's share code, paste it in Boards in
+    another browser, and run the visitor's engine.
+11. **Performance.** On a mid-range laptop and phone, the view stays smooth
+    with the engine running and a panel open. Settings → *Graphics: Low*
+    (no shadows, lower resolution) helps on slow devices.
+12. **GitHub Pages.** Publish the root folder and open the page from its
+    address.
