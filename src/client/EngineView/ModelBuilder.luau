@@ -762,7 +762,9 @@ local function buildCams(sb: SlotBuild, ctx: Ctx)
 				end
 			end
 			-- Bearing caps.
-			for k = 0, #bank.cylinders do
+			-- One cap more than cylinders: between bores and at both ends.
+			for cap = 1, #bank.cylinders + 1 do
+				local k = cap - 1
 				local z = bank.zMin + k * (bank.zMax - bank.zMin) / #bank.cylinders
 				local capCenter = Vector3.new(pivot.X, pivot.Y, z) + bank.axis * (g.bore * 0.1)
 				Parts.box(

@@ -429,7 +429,9 @@ function Parts.flangeBolts(sb: SlotBuild, ports: { CFrame }, offset: number, dia
 		local up = row[1].UpVector
 		local mid = (first.Z + last.Z) / 2
 		local seats = {}
-		for k = 0, #row do
+		-- One seat more than the row: between neighbours and at both ends.
+		for seat = 1, #row + 1 do
+			local k = seat - 1
 			local z = first.Z - pitch / 2 + k * pitch
 			local sign = if k % 2 == 0 then 1 else -1
 			table.insert(seats, Vector3.new(first.X, first.Y, z) + up * (sign * offset))
