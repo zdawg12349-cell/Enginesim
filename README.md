@@ -68,6 +68,9 @@ from a branch* with the root folder: `index.html` is at the top level.
     temperature.
   - Pops, crackles, two-step bangs, blow-off and wastegate shots come from
     the simulation. Sound is spatial, and there are six volume sliders.
+- **Unlimited money** is on by default: every part and engine is free and
+  every engine is unlocked. Switching it off in Settings gives the normal
+  career game below; the career balance is kept either way.
 - **Progression**: money, engine unlocks, daily rewards with streaks, three
   daily challenges, achievements, playtime rewards, offline earnings (up to 8
   hours), dyno payouts and power milestones.

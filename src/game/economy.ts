@@ -62,11 +62,11 @@ export function grant(ctx: Ctx, amount: number, reason?: string): void {
   progress(ctx, "earn", amount);
 }
 
-/** Removes money for a purchase. */
+/** Removes money for a purchase (nothing in the sandbox: money is unlimited). */
 export function charge(ctx: Ctx, amount: number): Outcome {
   const profile = ctx.profile;
   amount = Math.floor(amount);
-  if (amount <= 0) return [true, undefined];
+  if (amount <= 0 || profile.settings?.sandbox === true) return [true, undefined];
   if (profile.money < amount) {
     return [false, `Not enough money: this costs ${money(amount)} and you have ${money(profile.money)}.`];
   }

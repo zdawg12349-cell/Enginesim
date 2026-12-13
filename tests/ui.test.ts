@@ -33,6 +33,8 @@ const T0 = 1_800_000_000;
 function newGame(): { game: Game; state: UiState; clock: { t: number } } {
   const clock = { t: T0 };
   const game = new Game({ store: new MemoryStore(), clock: () => clock.t });
+  // The panels are tested against the normal career economy (unlimited money is on by default).
+  expect(game.request("SetSettings", { sandbox: false }).ok).toBe(true);
   return { game, state: new UiState(game), clock };
 }
 
@@ -82,6 +84,18 @@ describe("HUD", () => {
     expect(indicators({ coolant: 112 }).map((l) => l.key)).toEqual(["hot"]);
     expect(indicators({ running: true, rpm: 3000, oilPressure: 0.2 }).map((l) => l.key)).toEqual(["oil"]);
     expect(indicators({ running: false, rpm: 0, oilPressure: 0 })).toEqual([]);
+  });
+
+  it("shows unlimited money in the sandbox and lets every price through", () => {
+    const { game, state } = newGame();
+    game.profile.money = 0;
+    expect(state.money()).toBe(0);
+    expect(game.request("SetSettings", { sandbox: true }).ok).toBe(true);
+    expect(state.unlimitedMoney()).toBe(true);
+    expect(topBar(state).money).toBe("$∞");
+    expect(state.money()).toBeGreaterThan(1e15);
+    expect(game.request("SetSettings", { sandbox: false }).ok).toBe(true);
+    expect(topBar(state).money).toBe(Fmt.money(0));
   });
 
   it("follows the core loop in the top bar, hint and Start button", () => {

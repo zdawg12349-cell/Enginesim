@@ -50,6 +50,10 @@ export interface Settings {
   showHints: boolean;
   reducedMotion: boolean;
   graphics: "High" | "Low";
+  /** Unlimited money (on by default): purchases are free and every engine is
+   *  unlocked. The real balance is kept, and the normal career economy comes
+   *  back when this is switched off. */
+  sandbox: boolean;
 }
 
 /** [rpm, hp, torque (Nm), boost (kPa)] */
@@ -183,7 +187,7 @@ function entries(v: unknown): [string, unknown][] {
 export function defaultSettings(): Settings {
   const volumes = {} as Record<VolumeKey, number>;
   for (const key of VOLUME_KEYS) volumes[key] = key === "master" ? 0.8 : 1;
-  return { fastInstall: false, units: "Metric", volumes, showHints: true, reducedMotion: false, graphics: "High" };
+  return { fastInstall: false, units: "Metric", volumes, showHints: true, reducedMotion: false, graphics: "High", sandbox: true };
 }
 
 function emptyBoards(): Record<Board, BoardEntry[]> {
@@ -524,6 +528,8 @@ export function sanitize(input: unknown, now: number): Profile {
     out.settings.showHints = s.showHints !== false;
     out.settings.reducedMotion = s.reducedMotion === true;
     out.settings.graphics = s.graphics === "Low" ? "Low" : "High";
+    // On unless switched off: saves from before the setting existed get unlimited money too.
+    out.settings.sandbox = s.sandbox !== false;
     if (isPlainObject(s.volumes)) {
       const volumes = s.volumes;
       for (const key of VOLUME_KEYS) out.settings.volumes[key] = num(volumes[key], out.settings.volumes[key], 0, 1);

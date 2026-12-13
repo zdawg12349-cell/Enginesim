@@ -169,6 +169,22 @@ async function desktop(browser) {
   const audioStatus = await page.evaluate(() => window.engineWorkshop.audio?.status());
   check(audioReady, "sound unlocks on the first click and the sound banks build", audioStatus);
 
+  // Unlimited money is on for a new player; the rest of this run plays the
+  // normal economy, so switch it off with the Settings toggle.
+  const unlimited = await page.evaluate(() => ({
+    on: window.engineWorkshop.game.profile.settings.sandbox,
+    text: document.querySelector(".top-money")?.textContent ?? "",
+  }));
+  check(unlimited.on === true && unlimited.text === "$∞", "unlimited money is on at the start and shows as $∞", unlimited);
+  await openPanel(page, "settings");
+  await page.click(`${inSheet("Toggle_sandbox")} .switch`);
+  await page.waitForTimeout(300);
+  const career = await page.evaluate(() => ({
+    on: window.engineWorkshop.game.profile.settings.sandbox,
+    text: document.querySelector(".top-money")?.textContent ?? "",
+  }));
+  check(career.on === false && /^\$[\d,]+$/.test(career.text), "the Settings toggle switches unlimited money off and shows the balance", career);
+
   // Assembly through the Checklist.
   await openPanel(page, "checklist");
   const before = await page.evaluate(() => window.engineWorkshop.game.profile.money);
@@ -454,6 +470,30 @@ async function desktop(browser) {
   }
   await shot(page, "desktop-10-settings");
 
+  // Unlimited money back on: everything is free and locked engines can be had.
+  await page.click(`${inSheet("Toggle_sandbox")} .switch`);
+  await page.waitForTimeout(300);
+  const freeBuy = await page.evaluate(() => {
+    const ew = window.engineWorkshop;
+    const g = ew.game;
+    const before = g.profile.money;
+    const previous = g.profile.activeBuild;
+    const locked = ["v12_shogun", "v10_na_52"].find((id) => !g.profile.ownedEngines[id]);
+    const r = locked ? g.request("BuyEngine", { engineId: locked }) : { ok: false, reason: "no locked engine left" };
+    // Back to the assembled build for the checks that follow.
+    g.request("StopEngine");
+    g.request("SelectBuild", { buildId: previous });
+    return {
+      on: g.profile.settings.sandbox,
+      text: document.querySelector(".top-money")?.textContent ?? "",
+      ok: r.ok,
+      reason: r.reason,
+      spent: before - g.profile.money,
+    };
+  });
+  check(freeBuy.on && freeBuy.text === "$∞", "switching unlimited money back on shows $∞", freeBuy);
+  check(freeBuy.ok && freeBuy.spent === 0, "with unlimited money a locked engine is free to get", freeBuy);
+
   // Every panel opens without errors.
   const panels = await page.$$eval(".nav-item", (els) => els.map((e) => e.dataset.name.replace("Nav_", "")));
   for (const id of panels) {
@@ -729,12 +769,17 @@ async function noWebgl(browser) {
   await context.close();
 }
 
+// E2E_ONLY=desktop,phone runs only the named sections (all of them by default).
+const SECTIONS = { desktop, phone, everyEngine, noWebgl };
+const only = (process.env.E2E_ONLY ?? "").split(",").filter(Boolean);
+for (const name of only) {
+  if (!(name in SECTIONS)) throw new Error(`Unknown E2E_ONLY section "${name}" (have ${Object.keys(SECTIONS).join(", ")}).`);
+}
 const browser = await chromium.launch({ args: ARGS });
 try {
-  await desktop(browser);
-  await phone(browser);
-  await everyEngine(browser);
-  await noWebgl(browser);
+  for (const [name, run] of Object.entries(SECTIONS)) {
+    if (only.length === 0 || only.includes(name)) await run(browser);
+  }
 } catch (err) {
   failures += 1;
   console.log(`  FAIL unexpected error: ${err && err.stack ? err.stack : err}`);

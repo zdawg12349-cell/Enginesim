@@ -156,11 +156,11 @@ export function dailyStatus(profile: { daily: { lastClaimDay: number; streak: nu
 
 /** Whether a profile may buy an engine: [unlocked, reason]. */
 export function engineUnlocked(
-  profile: { stats?: { bestHp?: number; buildsCompleted?: number } },
+  profile: { stats?: { bestHp?: number; buildsCompleted?: number }; settings?: { sandbox?: boolean } },
   engine: EngineDef,
 ): [boolean, string | undefined] {
   const unlock = engine.unlock;
-  if (!unlock) return [true, undefined];
+  if (!unlock || profile.settings?.sandbox === true) return [true, undefined];
   const stats = profile.stats ?? {};
   if (unlock.minBestHp !== undefined && (stats.bestHp ?? 0) < unlock.minBestHp) return [false, unlock.text];
   if (unlock.minBuildsCompleted !== undefined && (stats.buildsCompleted ?? 0) < unlock.minBuildsCompleted)

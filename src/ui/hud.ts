@@ -72,7 +72,7 @@ export interface TopBar {
 
 /** Top bar text for the own profile. */
 export function topBar(state: UiState): TopBar {
-  const out: TopBar = { money: Fmt.money(state.money()), build: "No build selected", progress: "", job: "" };
+  const out: TopBar = { money: state.unlimitedMoney() ? "$∞" : Fmt.money(state.money()), build: "No build selected", progress: "", job: "" };
   const info = activeBuild(state);
   if (info) {
     out.build = info.build.name === info.engine.name ? info.build.name : `${info.build.name}  ·  ${info.engine.name}`;

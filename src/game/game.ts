@@ -950,7 +950,7 @@ function settingsPatch(ctx: Ctx, p: Payload): Outcome {
     if (p.graphics !== "High" && p.graphics !== "Low") return [false, "Invalid setting."];
     settings.graphics = p.graphics;
   }
-  for (const key of ["showHints", "reducedMotion"] as const) {
+  for (const key of ["showHints", "reducedMotion", "sandbox"] as const) {
     const value = p[key];
     if (value !== undefined) {
       if (typeof value !== "boolean") return [false, "Invalid setting."];

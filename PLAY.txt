@@ -15,11 +15,14 @@ HOW TO PLAY
 
 GETTING STARTED
 ---------------
-You start with an inline-four on the stand and some money.
+You start with an inline-four on the stand and unlimited money: every part
+and engine is free and every engine is unlocked (the top bar shows $∞).
+For the normal career game, where dyno pulls earn the money and engines
+unlock with your records, switch off Settings > Unlimited money.
   * Checklist: "Assemble factory parts" queues every required part, or fit
     parts one at a time from Parts. Each install takes time and is animated.
   * Start the engine (Start button), rev it, then run the Dyno.
-  * Dyno pulls earn money and records. Spend it on new parts and engines.
+  * Dyno pulls earn money and set records.
   * Tune: the ECU maps (ignition, fuel, boost), rev limiter, launch control
     and more, depending on the ECU you fitted. The advisor points out knock,
     rich or lean cells after a run.

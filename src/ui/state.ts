@@ -168,8 +168,13 @@ export class UiState {
     return this.game.profile;
   }
 
+  /** The balance (Infinity in the sandbox, where money is unlimited). */
   money(): number {
-    return this.game.profile.money;
+    return this.unlimitedMoney() ? Number.POSITIVE_INFINITY : this.game.profile.money;
+  }
+
+  unlimitedMoney(): boolean {
+    return this.game.profile.settings.sandbox === true;
   }
 
   settings(): Settings {

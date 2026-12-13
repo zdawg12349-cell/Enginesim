@@ -53,7 +53,7 @@ export function describe(state: UiState, engine: EngineDef, build: Build, projec
       out.actionText = projected[slot] ? "Swap in" : "Install";
     } else {
       out.action = "buyInstall";
-      out.actionText = "Buy & install " + Fmt.money(price);
+      out.actionText = state.unlimitedMoney() ? "Install (free)" : "Buy & install " + Fmt.money(price);
       if (state.money() < price) {
         out.fits = false;
         out.reason = `Not enough money (${Fmt.money(price)}).`;

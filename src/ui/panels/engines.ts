@@ -92,7 +92,7 @@ export function create(ctx: Ctx): Panel {
       buttons.push(build);
     } else {
       const buy = button(
-        "Buy " + Fmt.money(engine.price),
+        state.unlimitedMoney() ? "Get (free)" : "Buy " + Fmt.money(engine.price),
         () => {
           const before = state.activeBuild()?.id;
           if (ctx.request("BuyEngine", { engineId: engine.id }).ok) {

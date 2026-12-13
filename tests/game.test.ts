@@ -13,9 +13,16 @@ import { money } from "../src/util/format";
 
 const T0 = 1_800_000_000;
 
-function newGame(store = new MemoryStore(), now = T0): { game: Game; store: MemoryStore; clock: { t: number } } {
+/** A new game. Most tests play the normal career economy, so unlimited money
+ *  (on by default) is switched off unless `sandbox` is set. */
+function newGame(
+  store = new MemoryStore(),
+  now = T0,
+  sandbox = false,
+): { game: Game; store: MemoryStore; clock: { t: number } } {
   const clock = { t: now };
   const game = new Game({ store, clock: () => clock.t });
+  if (!sandbox) expect(game.request("SetSettings", { sandbox: false }).ok).toBe(true);
   return { game, store, clock };
 }
 
@@ -304,6 +311,71 @@ describe("share codes", () => {
     expect(game.focus).toBe("own");
     expect(game.profile.stats.starts).toBe(0);
     expect(JSON.parse(before).b1.installed).toEqual(game.profile.builds.b1.installed);
+  });
+});
+
+describe("unlimited money (sandbox)", () => {
+  it("is on for new players and for saves from before the setting existed", () => {
+    const { game, store } = newGame(new MemoryStore(), T0, true);
+    expect(game.profile.settings.sandbox).toBe(true);
+    expect(Profile.defaultSettings().sandbox).toBe(true);
+    const raw = JSON.parse(JSON.stringify(game.profile));
+    delete raw.settings.sandbox;
+    expect(Profile.sanitize(raw, T0).settings.sandbox).toBe(true);
+    game.save();
+    expect(new Game({ store, clock: () => T0 }).profile.settings.sandbox).toBe(true);
+  });
+
+  it("makes everything free and unlocks every engine, then gives the real balance back", () => {
+    const { game, store, clock } = newGame();
+    const locked = ENGINES.find((e) => e.unlock && !Progression.engineUnlocked(game.profile, e)[0]);
+    expect(locked).toBeDefined();
+    game.profile.money = 0;
+    expect(game.request("BuyEngine", { engineId: locked!.id }).ok).toBe(false);
+
+    const on = game.request("SetSettings", { sandbox: true });
+    expect(on.ok, on.reason).toBe(true);
+    expect(game.profile.settings.sandbox).toBe(true);
+    const bought = game.request("BuyEngine", { engineId: locked!.id });
+    expect(bought.ok, bought.reason).toBe(true);
+    expect(game.activeBuild()!.engineId).toBe(locked!.id);
+    expect(game.profile.money).toBe(0);
+
+    // Parts (with autoBuy), paint and workshop upgrades cost nothing either.
+    const engine = locked!;
+    const part = PARTS.find((p) => p.slot === "Block" && fitsEngine(p, engine)[0] && priceFor(p, engine) > 0);
+    expect(part).toBeDefined();
+    const buyPart = game.request("BuyPart", { partId: part!.id });
+    expect(buyPart.ok, buyPart.reason).toBe(true);
+    expect(Profile.ownsPart(game.profile, part!.id, engine.id)).toBe(true);
+    expect(game.request("AssembleStock").ok).toBe(true);
+    advance(game, clock, 4000, () => !game.hasWork());
+    expect(game.hasWork()).toBe(false);
+    expect(game.profile.money).toBe(0);
+
+    // The setting is saved, and switching it off restores the normal economy.
+    game.save();
+    const reloaded = new Game({ store, clock: () => clock.t });
+    expect(reloaded.profile.settings.sandbox).toBe(true);
+    expect(reloaded.request("SetSettings", { sandbox: false }).ok).toBe(true);
+    reloaded.profile.money = 0;
+    const costly = PARTS.find(
+      (p) => priceFor(p, engine) > 0 && fitsEngine(p, engine)[0] && !Profile.ownsPart(reloaded.profile, p.id, engine.id),
+    );
+    expect(costly).toBeDefined();
+    expect(reloaded.request("BuyPart", { partId: costly!.id }).reason).toMatch(/Not enough money/);
+  });
+
+  it("only accepts a true or false setting, and only an explicit false in a save switches it off", () => {
+    const { game } = newGame();
+    expect(game.request("SetSettings", { sandbox: "yes" }).ok).toBe(false);
+    expect(game.profile.settings.sandbox).toBe(false);
+    const raw = JSON.parse(JSON.stringify(game.profile));
+    expect(Profile.sanitize(raw, T0).settings.sandbox).toBe(false);
+    raw.settings.sandbox = 0;
+    expect(Profile.sanitize(raw, T0).settings.sandbox).toBe(true);
+    raw.settings.sandbox = true;
+    expect(Profile.sanitize(raw, T0).settings.sandbox).toBe(true);
   });
 });
 

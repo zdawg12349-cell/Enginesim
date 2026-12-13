@@ -102,7 +102,8 @@ export function create(ctx: Ctx): Panel {
         "Graphics",
       ).el,
     );
-    const toggles: [keyof typeof settings & ("fastInstall" | "showHints" | "reducedMotion"), string][] = [
+    const toggles: [keyof typeof settings & ("fastInstall" | "showHints" | "reducedMotion" | "sandbox"), string][] = [
+      ["sandbox", "Unlimited money (sandbox): everything is free and every engine is unlocked"],
       ["fastInstall", "Fast install (shorter install animations)"],
       ["showHints", "Show hints"],
       ["reducedMotion", "Reduced motion (no camera shake, fewer sparks)"],
