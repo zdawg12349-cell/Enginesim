@@ -1,0 +1,5129 @@
+[
+  {
+    "cons": [
+      "Limited cylinder pressure capacity"
+    ],
+    "description": "The engine's original crankcase, honed and decked.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "block_stock",
+    "mods": {
+      "boreDelta": 0,
+      "heatRejection": 1,
+      "massMult": 1,
+      "strength": 1
+    },
+    "name": "Factory Block",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Qualifies for Stock Block leaderboard"
+    ],
+    "slot": "Block",
+    "tags": {
+      "StockBlock": true
+    },
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly worse heat transfer to coolant"
+    ],
+    "description": "Closed deck and a bolted girdle stop the cylinders walking under boost.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "block_reinforced",
+    "mods": {
+      "boreDelta": 0,
+      "heatRejection": 0.97,
+      "massMult": 1.05,
+      "strength": 1.35
+    },
+    "name": "Reinforced Closed-Deck Block",
+    "price": 4800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+35% cylinder pressure capacity"
+    ],
+    "slot": "Block",
+    "tier": 2,
+    "visual": {
+      "finish": "Machined"
+    }
+  },
+  {
+    "cons": [
+      "Iron sleeves hold heat (-5% heat rejection)",
+      "Expensive"
+    ],
+    "description": "Thick iron sleeves allow a 1 mm overbore and much higher pressures.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "block_sleeved",
+    "mods": {
+      "boreDelta": 1,
+      "heatRejection": 0.95,
+      "massMult": 1.08,
+      "strength": 1.6
+    },
+    "name": "Ductile-Iron Sleeved Block (+1.0 mm)",
+    "price": 9800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+1.0 mm bore (more displacement)",
+      "+60% cylinder pressure capacity"
+    ],
+    "slot": "Block",
+    "tier": 3,
+    "visual": {
+      "finish": "Machined"
+    }
+  },
+  {
+    "cons": [
+      "-10% cylinder pressure capacity"
+    ],
+    "description": "Thin-wall high-silicon alloy casting. Sheds heat superbly, but less forgiving under boost.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "block_alloy_light",
+    "mods": {
+      "boreDelta": 0,
+      "heatRejection": 1.15,
+      "massMult": 0.75,
+      "strength": 0.9
+    },
+    "name": "Lightweight Alloy Block",
+    "price": 7200,
+    "pricing": "PerEngine",
+    "pros": [
+      "-25% block mass",
+      "+15% heat rejection"
+    ],
+    "slot": "Block",
+    "tier": 2,
+    "visual": {
+      "finish": "Alloy"
+    }
+  },
+  {
+    "cons": [
+      "Very expensive"
+    ],
+    "description": "Machined from a solid forging. Built for four-digit horsepower.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "block_billet",
+    "mods": {
+      "boreDelta": 0.5,
+      "heatRejection": 1.05,
+      "massMult": 0.95,
+      "strength": 2.1
+    },
+    "name": "Billet Race Block",
+    "price": 26000,
+    "pricing": "PerEngine",
+    "pros": [
+      "+110% cylinder pressure capacity",
+      "+0.5 mm bore"
+    ],
+    "slot": "Block",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Housings can shift under high boost"
+    ],
+    "description": "Front, intermediate and rear iron plates sandwiching the rotor housings.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rblock_stock",
+    "mods": {
+      "boreDelta": 0,
+      "heatRejection": 1,
+      "massMult": 1,
+      "strength": 1
+    },
+    "name": "Factory Iron Housing Stack",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Qualifies for Stock Block leaderboard"
+    ],
+    "slot": "Block",
+    "tags": {
+      "StockBlock": true
+    },
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Machining cost"
+    ],
+    "description": "Extra hollow dowels lock the irons and housings together.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rblock_dowelled",
+    "mods": {
+      "boreDelta": 0,
+      "heatRejection": 1,
+      "massMult": 1.02,
+      "strength": 1.4
+    },
+    "name": "Dowelled Housing Stack",
+    "price": 5200,
+    "pricing": "PerEngine",
+    "pros": [
+      "+40% pressure capacity",
+      "Housings stay aligned under boost"
+    ],
+    "slot": "Block",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Very expensive"
+    ],
+    "description": "Billet steel plates for extreme boost on a rotary.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rblock_billet",
+    "mods": {
+      "boreDelta": 0,
+      "heatRejection": 1.04,
+      "massMult": 0.95,
+      "strength": 2
+    },
+    "name": "Billet Irons & Housings",
+    "price": 24000,
+    "pricing": "PerEngine",
+    "pros": [
+      "+100% pressure capacity"
+    ],
+    "slot": "Block",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Heavy: slower to rev",
+      "Moderate strength"
+    ],
+    "description": "Nodular cast crankshaft with the factory dual-mass flywheel.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "crank_stock",
+    "mods": {
+      "balance": 1,
+      "inertiaMult": 1,
+      "rpmRating": 1,
+      "strength": 1,
+      "strokeMult": 1
+    },
+    "name": "Factory Cast Crank & Flywheel",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Smooth idle from heavy flywheel"
+    ],
+    "slot": "Crankshaft",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "No change to inertia"
+    ],
+    "description": "Forged chromoly steel, nitrided journals, balanced.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "crank_forged",
+    "mods": {
+      "balance": 0.8,
+      "inertiaMult": 1,
+      "rpmRating": 1.04,
+      "strength": 1.5,
+      "strokeMult": 1
+    },
+    "name": "Forged 4340 Crank",
+    "price": 3600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+50% strength",
+      "Better balance reduces bearing load"
+    ],
+    "slot": "Crankshaft",
+    "tier": 2,
+    "visual": {
+      "finish": "Forged"
+    }
+  },
+  {
+    "cons": [
+      "Lumpier idle",
+      "Slightly more vibration"
+    ],
+    "description": "Knife-edged counterweights and a single-mass lightweight flywheel.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "crank_lightweight",
+    "mods": {
+      "balance": 0.95,
+      "idlePenalty": 0.1,
+      "inertiaMult": 0.72,
+      "rpmRating": 1.06,
+      "strength": 1.25,
+      "strokeMult": 1
+    },
+    "name": "Lightweight Knife-Edged Crank + Flywheel",
+    "price": 5400,
+    "pricing": "PerEngine",
+    "pros": [
+      "-28% rotating inertia: much faster revving",
+      "+25% strength"
+    ],
+    "slot": "Crankshaft",
+    "tier": 3,
+    "visual": {
+      "finish": "Machined"
+    }
+  },
+  {
+    "cons": [
+      "Higher piston speed lowers safe RPM",
+      "+8% inertia"
+    ],
+    "description": "Longer throws add displacement and midrange torque.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "crank_stroker",
+    "mods": {
+      "balance": 0.85,
+      "inertiaMult": 1.08,
+      "rpmRating": 0.95,
+      "strength": 1.35,
+      "strokeMult": 1.07
+    },
+    "name": "Forged Stroker Crank (+7% stroke)",
+    "price": 6400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+7% displacement",
+      "More torque everywhere",
+      "+35% strength"
+    ],
+    "slot": "Crankshaft",
+    "tier": 3,
+    "visual": {
+      "finish": "Forged"
+    }
+  },
+  {
+    "cons": [
+      "Very expensive"
+    ],
+    "description": "Machined from billet with gun-drilled pins. The strongest option available.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "crank_billet",
+    "mods": {
+      "balance": 0.6,
+      "inertiaMult": 0.82,
+      "rpmRating": 1.1,
+      "strength": 2,
+      "strokeMult": 1
+    },
+    "name": "Billet Race Crank",
+    "price": 14500,
+    "pricing": "PerEngine",
+    "pros": [
+      "+100% strength",
+      "-18% inertia",
+      "Best balance"
+    ],
+    "slot": "Crankshaft",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Flexes at very high RPM"
+    ],
+    "description": "Hardened steel e-shaft with one lobe per rotor and a stock flywheel.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "eshaft_stock",
+    "mods": {
+      "balance": 1,
+      "inertiaMult": 1,
+      "rpmRating": 1,
+      "strength": 1,
+      "strokeMult": 1
+    },
+    "name": "Factory Eccentric Shaft",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Smooth idle"
+    ],
+    "slot": "Crankshaft",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Lumpier idle"
+    ],
+    "description": "Lightened counterweights and a chromoly flywheel.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "eshaft_lightweight",
+    "mods": {
+      "balance": 0.95,
+      "idlePenalty": 0.08,
+      "inertiaMult": 0.78,
+      "rpmRating": 1.04,
+      "strength": 1.2,
+      "strokeMult": 1
+    },
+    "name": "Lightweight E-Shaft & Flywheel",
+    "price": 4200,
+    "pricing": "PerEngine",
+    "pros": [
+      "-22% inertia",
+      "+20% strength"
+    ],
+    "slot": "Crankshaft",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Billet shaft plus a front support bearing to stop flex above 10,000 RPM.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "eshaft_billet",
+    "mods": {
+      "balance": 0.7,
+      "inertiaMult": 0.85,
+      "rpmRating": 1.08,
+      "strength": 1.9,
+      "strokeMult": 1
+    },
+    "name": "Billet E-Shaft with Front Support",
+    "price": 11500,
+    "pricing": "PerEngine",
+    "pros": [
+      "+90% strength",
+      "+8% RPM capability"
+    ],
+    "slot": "Crankshaft",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Modest load capacity"
+    ],
+    "description": "OEM shells with cast main caps.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "bearings_stock",
+    "mods": {
+      "capStrength": 1,
+      "frictionMult": 1,
+      "loadCapacity": 1,
+      "oilDemand": 1
+    },
+    "name": "Factory Bi-Metal Bearings",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quiet and reliable at stock power"
+    ],
+    "slot": "MainBearings",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "None significant"
+    ],
+    "description": "Copper-lead intermediate layer for higher load tolerance.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "bearings_trimetal",
+    "mods": {
+      "capStrength": 1,
+      "frictionMult": 0.99,
+      "loadCapacity": 1.3,
+      "oilDemand": 1
+    },
+    "name": "Tri-Metal Performance Bearings",
+    "price": 900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+30% load capacity"
+    ],
+    "slot": "MainBearings",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Wider clearance needs more oil pressure"
+    ],
+    "description": "Dry-film coated shells with extra clearance for high RPM.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "bearings_coated",
+    "mods": {
+      "capStrength": 1,
+      "frictionMult": 0.95,
+      "loadCapacity": 1.2,
+      "oilDemand": 1.08
+    },
+    "name": "Coated Race Bearings",
+    "price": 1600,
+    "pricing": "PerEngine",
+    "pros": [
+      "-5% bearing friction",
+      "+20% load capacity"
+    ],
+    "slot": "MainBearings",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Billet steel caps tied together with a main girdle and race bearings.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "bearings_girdle",
+    "mods": {
+      "capStrength": 1.15,
+      "frictionMult": 0.98,
+      "loadCapacity": 1.6,
+      "oilDemand": 1.02
+    },
+    "name": "Billet Main Caps & Girdle",
+    "price": 3900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+60% load capacity",
+      "Stiffens the block (+15% strength)"
+    ],
+    "slot": "MainBearings",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Stock gears dislike big power"
+    ],
+    "description": "OEM main bearings pressed into the stationary gears.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rbearings_stock",
+    "mods": {
+      "capStrength": 1,
+      "frictionMult": 1,
+      "loadCapacity": 1,
+      "oilDemand": 1
+    },
+    "name": "Factory Main Bearings & Stationary Gears",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Reliable at stock power"
+    ],
+    "slot": "MainBearings",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Costly"
+    ],
+    "description": "Hardened steel stationary gears with race bearings.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rbearings_race",
+    "mods": {
+      "capStrength": 1.05,
+      "frictionMult": 0.99,
+      "loadCapacity": 1.4,
+      "oilDemand": 1
+    },
+    "name": "Race Bearings & Steel Stationary Gears",
+    "price": 2100,
+    "pricing": "PerEngine",
+    "pros": [
+      "+40% load capacity"
+    ],
+    "slot": "MainBearings",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Needs more oil pressure"
+    ],
+    "description": "Friction-reducing coating for high-RPM rotaries.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rbearings_coated",
+    "mods": {
+      "capStrength": 1,
+      "frictionMult": 0.95,
+      "loadCapacity": 1.2,
+      "oilDemand": 1.06
+    },
+    "name": "Coated Low-Friction Mains",
+    "price": 1500,
+    "pricing": "PerEngine",
+    "pros": [
+      "-5% friction",
+      "+20% load capacity"
+    ],
+    "slot": "MainBearings",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Weakest option: the usual failure point when over-revved"
+    ],
+    "description": "Cracked-cap sintered rods. Fine for stock power.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "rods_stock",
+    "mods": {
+      "massMult": 1,
+      "rpmMult": 1,
+      "strength": 1
+    },
+    "name": "Factory Powdered-Metal Rods",
+    "price": 0,
+    "pricing": "PerCylinder",
+    "pros": [
+      "Inexpensive"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Same mass as stock"
+    ],
+    "description": "Forged 4340 I-beam rods with upgraded bolts.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "rods_forged",
+    "mods": {
+      "massMult": 0.98,
+      "rpmMult": 1.03,
+      "strength": 1.45
+    },
+    "name": "Forged I-Beam Rods",
+    "price": 520,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+45% strength"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 2,
+    "visual": {
+      "finish": "Forged"
+    }
+  },
+  {
+    "cons": [
+      "Less boost-tolerant than heavy-duty rods"
+    ],
+    "description": "Lightened H-beam design for high-RPM naturally aspirated builds.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "rods_hbeam_light",
+    "mods": {
+      "massMult": 0.85,
+      "rpmMult": 1.07,
+      "strength": 1.3
+    },
+    "name": "Lightweight H-Beam Rods",
+    "price": 780,
+    "pricing": "PerCylinder",
+    "pros": [
+      "-15% reciprocating mass",
+      "+30% strength",
+      "Higher safe RPM"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 3,
+    "visual": {
+      "finish": "Machined"
+    }
+  },
+  {
+    "cons": [
+      "+10% reciprocating mass: lower RPM ceiling"
+    ],
+    "description": "Thick-section H-beams with 7/16in bolts for big boost and diesel torque.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "rods_hbeam_hd",
+    "mods": {
+      "massMult": 1.1,
+      "rpmMult": 0.97,
+      "strength": 2
+    },
+    "name": "Heavy-Duty H-Beam Rods",
+    "price": 820,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+100% strength"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 3,
+    "visual": {
+      "finish": "Forged"
+    }
+  },
+  {
+    "cons": [
+      "Very expensive"
+    ],
+    "description": "Titanium alloy rods: the lightest and among the strongest.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "rods_titanium",
+    "mods": {
+      "massMult": 0.7,
+      "rpmMult": 1.12,
+      "strength": 1.5
+    },
+    "name": "Titanium Race Rods",
+    "price": 1900,
+    "pricing": "PerCylinder",
+    "pros": [
+      "-30% reciprocating mass",
+      "+50% strength",
+      "Highest RPM ceiling"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 4,
+    "visual": {
+      "finish": "Titanium"
+    }
+  },
+  {
+    "cons": [
+      "Limited load capacity"
+    ],
+    "description": "Bearings pressed into each rotor, riding on the e-shaft lobes.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotorbrg_stock",
+    "mods": {
+      "massMult": 1,
+      "rpmMult": 1,
+      "strength": 1
+    },
+    "name": "Factory Rotor Bearings",
+    "price": 0,
+    "pricing": "PerCylinder",
+    "pros": [
+      "Inexpensive"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Costly"
+    ],
+    "description": "Higher load rating rotor bearings for boosted rotaries.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotorbrg_race",
+    "mods": {
+      "massMult": 1,
+      "rpmMult": 1.04,
+      "strength": 1.4
+    },
+    "name": "Race Rotor Bearings",
+    "price": 650,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+40% strength"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Modest gains"
+    ],
+    "description": "Low-friction coating for sustained high RPM.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotorbrg_coated",
+    "mods": {
+      "massMult": 1,
+      "rpmMult": 1.03,
+      "strength": 1.2
+    },
+    "name": "Coated Rotor Bearings",
+    "price": 480,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+20% strength",
+      "+3% RPM capability"
+    ],
+    "slot": "ConnectingRods",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Crack under sustained knock or high EGT"
+    ],
+    "description": "Hypereutectic cast pistons with standard rings.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "pistons_stock",
+    "mods": {
+      "crDelta": 0,
+      "egtLimit": 940,
+      "knockResist": 0,
+      "massMult": 1,
+      "ringFriction": 1,
+      "strength": 1
+    },
+    "name": "Factory Cast Pistons",
+    "price": 0,
+    "pricing": "PerCylinder",
+    "pros": [
+      "Quiet, low friction"
+    ],
+    "slot": "Pistons",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "-1.0 compression ratio (less NA power)",
+      "+5% mass"
+    ],
+    "description": "2618 forged pistons with a dished crown: built for boost.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "pistons_forged",
+    "mods": {
+      "crDelta": -1,
+      "egtLimit": 1000,
+      "knockResist": 1.5,
+      "massMult": 1.05,
+      "ringFriction": 1.02,
+      "strength": 1.6
+    },
+    "name": "Forged Low-Compression Pistons",
+    "price": 460,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+60% strength",
+      "+1.5 deg knock margin",
+      "Tolerates higher EGT"
+    ],
+    "slot": "Pistons",
+    "tier": 2,
+    "visual": {
+      "crown": "Dish",
+      "finish": "Forged"
+    }
+  },
+  {
+    "cons": [
+      "-1.0 deg knock margin",
+      "Poor choice for boost"
+    ],
+    "description": "Short-skirt domed pistons for naturally aspirated power.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "pistons_highcomp",
+    "mods": {
+      "crDelta": 1.2,
+      "egtLimit": 950,
+      "knockResist": -1,
+      "massMult": 0.88,
+      "ringFriction": 0.96,
+      "strength": 1.2
+    },
+    "name": "Lightweight High-Compression Pistons",
+    "price": 520,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+1.2 compression ratio",
+      "-12% mass"
+    ],
+    "slot": "Pistons",
+    "tier": 3,
+    "visual": {
+      "crown": "Dome",
+      "finish": "Machined"
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Forged, thermal-barrier coated crowns and low-tension rings.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "pistons_race",
+    "mods": {
+      "crDelta": 0.5,
+      "egtLimit": 1050,
+      "knockResist": 1,
+      "massMult": 0.92,
+      "ringFriction": 0.92,
+      "strength": 1.9
+    },
+    "name": "Coated Race Pistons",
+    "price": 980,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+90% strength",
+      "+1.0 deg knock margin",
+      "Low ring friction",
+      "+0.5 compression"
+    ],
+    "slot": "Pistons",
+    "tier": 4,
+    "visual": {
+      "crown": "Flat",
+      "finish": "Coated"
+    }
+  },
+  {
+    "cons": [
+      "Moderate peak pressure capacity"
+    ],
+    "description": "Cast pistons with a re-entrant combustion bowl and cooling gallery.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dpistons_stock",
+    "mods": {
+      "crDelta": 0,
+      "egtLimit": 780,
+      "knockResist": 0,
+      "massMult": 1,
+      "ringFriction": 1,
+      "strength": 1
+    },
+    "name": "Factory Diesel Pistons",
+    "price": 0,
+    "pricing": "PerCylinder",
+    "pros": [
+      "Designed for compression ignition"
+    ],
+    "slot": "Pistons",
+    "tier": 1,
+    "visual": {
+      "crown": "Bowl"
+    }
+  },
+  {
+    "cons": [
+      "-0.5 compression (harder cold starts)"
+    ],
+    "description": "Forged aluminium with a larger bowl and lowered compression.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dpistons_forged",
+    "mods": {
+      "crDelta": -0.5,
+      "egtLimit": 830,
+      "knockResist": 0.5,
+      "massMult": 1.04,
+      "ringFriction": 1,
+      "strength": 1.5
+    },
+    "name": "Forged Diesel Pistons",
+    "price": 620,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+50% strength",
+      "Higher EGT tolerance"
+    ],
+    "slot": "Pistons",
+    "tier": 2,
+    "visual": {
+      "crown": "Bowl",
+      "finish": "Forged"
+    }
+  },
+  {
+    "cons": [
+      "+25% mass (lower RPM ceiling)"
+    ],
+    "description": "One-piece forged steel pistons as used in heavy-duty racing diesels.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dpistons_steel",
+    "mods": {
+      "crDelta": 0,
+      "egtLimit": 860,
+      "knockResist": 1,
+      "massMult": 1.25,
+      "ringFriction": 1.03,
+      "strength": 2.2
+    },
+    "name": "Steel Monotherm Pistons",
+    "price": 1100,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+120% strength",
+      "+80 C EGT tolerance"
+    ],
+    "slot": "Pistons",
+    "tier": 4,
+    "visual": {
+      "crown": "Bowl",
+      "finish": "Steel"
+    }
+  },
+  {
+    "cons": [
+      "Hotter exhaust"
+    ],
+    "description": "Thermal barrier coated crowns keep heat in the gas, not the piston.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dpistons_coated",
+    "mods": {
+      "crDelta": 0,
+      "efficiency": 1.01,
+      "egtLimit": 830,
+      "knockResist": 0.5,
+      "massMult": 1,
+      "ringFriction": 0.98,
+      "strength": 1.3
+    },
+    "name": "Ceramic-Coated Diesel Pistons",
+    "price": 760,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+30% strength",
+      "+50 C EGT tolerance",
+      "Slightly more efficient"
+    ],
+    "slot": "Pistons",
+    "tier": 3,
+    "visual": {
+      "crown": "Bowl",
+      "finish": "Coated"
+    }
+  },
+  {
+    "cons": [
+      "Moderate detonation tolerance"
+    ],
+    "description": "Cast rotors with stock recesses.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotors_stock",
+    "mods": {
+      "crDelta": 0,
+      "egtLimit": 980,
+      "knockResist": 0,
+      "massMult": 1,
+      "ringFriction": 1,
+      "strength": 1
+    },
+    "name": "Factory Rotors",
+    "price": 0,
+    "pricing": "PerCylinder",
+    "pros": [
+      "Balanced from factory"
+    ],
+    "slot": "Pistons",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly weaker"
+    ],
+    "description": "Lightened, rebalanced rotors.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotors_light",
+    "mods": {
+      "crDelta": 0,
+      "egtLimit": 980,
+      "knockResist": 0,
+      "massMult": 0.85,
+      "ringFriction": 0.98,
+      "strength": 0.95
+    },
+    "name": "Lightweight Rotors",
+    "price": 1400,
+    "pricing": "PerCylinder",
+    "pros": [
+      "-15% rotating mass",
+      "Faster response"
+    ],
+    "slot": "Pistons",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "-1 deg knock margin"
+    ],
+    "description": "Shallow recesses raise compression for NA builds.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotors_highcomp",
+    "mods": {
+      "crDelta": 0.7,
+      "egtLimit": 980,
+      "knockResist": -1,
+      "massMult": 1,
+      "ringFriction": 1,
+      "strength": 1
+    },
+    "name": "High-Compression Rotors",
+    "price": 1200,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+0.7 compression"
+    ],
+    "slot": "Pistons",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Clearanced, hardened and race-balanced for boost.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rotors_race",
+    "mods": {
+      "crDelta": -0.3,
+      "egtLimit": 1040,
+      "knockResist": 1,
+      "massMult": 0.95,
+      "ringFriction": 0.97,
+      "strength": 1.6
+    },
+    "name": "Race-Balanced Rotors",
+    "price": 2200,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+60% strength",
+      "+1 deg knock margin"
+    ],
+    "slot": "Pistons",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Runs out of flow at high RPM",
+      "Supports up to street cams"
+    ],
+    "description": "As-cast ports and stock valves.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "head_stock",
+    "mods": {
+      "camTier": 2,
+      "crDelta": 0,
+      "flowMult": 1,
+      "knockResist": 0,
+      "maxRpmMult": 1,
+      "rpmShift": 0
+    },
+    "name": "Factory Cylinder Head",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Good low-RPM port velocity"
+    ],
+    "slot": "CylinderHead",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slight loss of low-RPM velocity"
+    ],
+    "description": "Hand-blended ports and a three-angle valve job.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "head_ported",
+    "mods": {
+      "camTier": 3,
+      "crDelta": 0,
+      "flowMult": 1.06,
+      "knockResist": 0,
+      "maxRpmMult": 1,
+      "rpmShift": 250
+    },
+    "name": "Ported & Polished Head",
+    "price": 3200,
+    "pricing": "PerEngine",
+    "pros": [
+      "+6% airflow",
+      "Power peak +250 RPM",
+      "Supports high-lift cams"
+    ],
+    "slot": "CylinderHead",
+    "tier": 2,
+    "visual": {
+      "finish": "Polished"
+    }
+  },
+  {
+    "cons": [
+      "Weaker low-RPM torque"
+    ],
+    "description": "Oversize valves, CNC ports, ready for individual throttle bodies.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "head_bigvalve",
+    "mods": {
+      "camTier": 4,
+      "crDelta": 0,
+      "flowMult": 1.12,
+      "knockResist": 0,
+      "lowEndLoss": 0.03,
+      "maxRpmMult": 1.03,
+      "rpmShift": 500
+    },
+    "name": "Big-Valve Head",
+    "price": 6800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+12% airflow",
+      "Power peak +500 RPM",
+      "Supports all cams",
+      "ITB-ready"
+    ],
+    "slot": "CylinderHead",
+    "tags": {
+      "ITBReady": true
+    },
+    "tier": 3,
+    "visual": {
+      "finish": "CNC"
+    }
+  },
+  {
+    "cons": [
+      "Very expensive",
+      "Weaker low-RPM torque"
+    ],
+    "description": "Fully CNC-machined ports and chambers with improved quench.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "head_race",
+    "mods": {
+      "camTier": 4,
+      "crDelta": 0.2,
+      "flowMult": 1.17,
+      "knockResist": 0.5,
+      "lowEndLoss": 0.04,
+      "maxRpmMult": 1.05,
+      "rpmShift": 700
+    },
+    "name": "CNC Race Head",
+    "price": 12500,
+    "pricing": "PerEngine",
+    "pros": [
+      "+17% airflow",
+      "Power peak +700 RPM",
+      "+0.5 deg knock margin (better chamber)",
+      "ITB-ready"
+    ],
+    "slot": "CylinderHead",
+    "tags": {
+      "ITBReady": true
+    },
+    "tier": 4,
+    "visual": {
+      "finish": "CNC"
+    }
+  },
+  {
+    "cons": [
+      "Restrictive above 3,500 RPM"
+    ],
+    "description": "Four-valve head with central injector bores and glow-plug ports.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dhead_stock",
+    "mods": {
+      "camTier": 2,
+      "crDelta": 0,
+      "flowMult": 1,
+      "knockResist": 0,
+      "maxRpmMult": 1,
+      "rpmShift": 0
+    },
+    "name": "Factory Diesel Head",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Strong swirl for clean combustion"
+    ],
+    "slot": "CylinderHead",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly less swirl at idle"
+    ],
+    "description": "Ports reshaped for flow while keeping swirl.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dhead_ported",
+    "mods": {
+      "camTier": 3,
+      "crDelta": 0,
+      "flowMult": 1.07,
+      "knockResist": 0,
+      "maxRpmMult": 1,
+      "rpmShift": 150
+    },
+    "name": "Ported Diesel Head",
+    "price": 3400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+7% airflow",
+      "Cooler EGT"
+    ],
+    "slot": "CylinderHead",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Big ports, fire-ringed for big boost and timing.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dhead_race",
+    "mods": {
+      "camTier": 4,
+      "crDelta": 0,
+      "flowMult": 1.14,
+      "knockResist": 0.5,
+      "maxRpmMult": 1.03,
+      "rpmShift": 300
+    },
+    "name": "Race Diesel Head (O-ringed)",
+    "price": 8200,
+    "pricing": "PerEngine",
+    "pros": [
+      "+14% airflow",
+      "+0.5 deg timing margin"
+    ],
+    "slot": "CylinderHead",
+    "tier": 4,
+    "visual": {
+      "finish": "CNC"
+    }
+  },
+  {
+    "cons": [
+      "Lining wears with heat and RPM"
+    ],
+    "description": "Chrome-lined trochoid housings with peripheral spark plug holes.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rhousing_stock",
+    "mods": {
+      "camTier": 4,
+      "crDelta": 0,
+      "flowMult": 1,
+      "knockResist": 0,
+      "maxRpmMult": 1,
+      "rpmShift": 0
+    },
+    "name": "Factory Rotor Housings",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Factory sealing"
+    ],
+    "slot": "CylinderHead",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "No airflow gain"
+    ],
+    "description": "Fresh hard-chrome lining for perfect apex seal contact.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rhousing_rechromed",
+    "mods": {
+      "camTier": 4,
+      "crDelta": 0.2,
+      "flowMult": 1.02,
+      "knockResist": 0,
+      "maxRpmMult": 1.02,
+      "rpmShift": 0,
+      "sealWear": 0.8
+    },
+    "name": "Re-Chromed Housings",
+    "price": 2600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+3% compression retention",
+      "Slower seal wear"
+    ],
+    "slot": "CylinderHead",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Ceramic coating resists heat and detonation damage.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "rhousing_ceramic",
+    "mods": {
+      "camTier": 4,
+      "crDelta": 0.2,
+      "flowMult": 1.02,
+      "knockResist": 1,
+      "maxRpmMult": 1.04,
+      "rpmShift": 0,
+      "sealWear": 0.6
+    },
+    "name": "Ceramic-Coated Housings",
+    "price": 6400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+1 deg knock margin",
+      "Slow seal wear",
+      "Higher EGT tolerance"
+    ],
+    "slot": "CylinderHead",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "First thing to fail with big boost or overheating"
+    ],
+    "description": "Composite gasket with single-use stretch bolts.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "gasket_stock",
+    "mods": {
+      "clamp": 1,
+      "crDelta": 0
+    },
+    "name": "Factory Gasket & Torque-to-Yield Bolts",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Seals well at stock pressure"
+    ],
+    "slot": "HeadGasket",
+    "tier": 1,
+    "visual": {
+      "fasteners": "Bolts"
+    }
+  },
+  {
+    "cons": [
+      "Needs a perfect deck finish"
+    ],
+    "description": "Multi-layer steel gasket.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "gasket_mls",
+    "mods": {
+      "clamp": 1.3,
+      "crDelta": 0
+    },
+    "name": "MLS Steel Gasket",
+    "price": 450,
+    "pricing": "PerEngine",
+    "pros": [
+      "+30% clamping capacity"
+    ],
+    "slot": "HeadGasket",
+    "tier": 2,
+    "visual": {
+      "fasteners": "Bolts"
+    }
+  },
+  {
+    "cons": [
+      "Costly"
+    ],
+    "description": "MLS gasket clamped with high-tensile studs and nuts.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "gasket_mls_studs",
+    "mods": {
+      "clamp": 1.7,
+      "crDelta": 0
+    },
+    "name": "MLS Gasket + Chromoly Head Studs",
+    "price": 1400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+70% clamping capacity",
+      "Studs install before the head"
+    ],
+    "slot": "HeadGasket",
+    "tier": 3,
+    "visual": {
+      "fasteners": "Studs"
+    }
+  },
+  {
+    "cons": [
+      "Lower NA efficiency"
+    ],
+    "description": "Thicker gasket lowers compression for big-boost builds.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "gasket_mls_thick",
+    "mods": {
+      "clamp": 1.75,
+      "crDelta": -0.6
+    },
+    "name": "Thick MLS Gasket + Studs (1.6 mm)",
+    "price": 1500,
+    "pricing": "PerEngine",
+    "pros": [
+      "+75% clamping capacity",
+      "-0.6 compression for more boost headroom"
+    ],
+    "slot": "HeadGasket",
+    "tier": 3,
+    "visual": {
+      "fasteners": "Studs"
+    }
+  },
+  {
+    "cons": [
+      "Slight coolant seep: -3% cooling",
+      "Expensive"
+    ],
+    "description": "Receiver-grooved block with copper gasket and wire rings.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "gasket_copper",
+    "mods": {
+      "clamp": 2.3,
+      "coolingPenalty": 0.03,
+      "crDelta": 0
+    },
+    "name": "O-Ringed Copper Gasket + Race Studs",
+    "price": 3200,
+    "pricing": "PerEngine",
+    "pros": [
+      "+130% clamping capacity"
+    ],
+    "slot": "HeadGasket",
+    "tier": 4,
+    "visual": {
+      "fasteners": "Studs"
+    }
+  },
+  {
+    "cons": [
+      "Coolant seals fail when overheated or over-boosted"
+    ],
+    "description": "Rubber coolant O-rings and stock tension bolts.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "seals_stock",
+    "mods": {
+      "clamp": 1,
+      "crDelta": 0
+    },
+    "name": "Factory Housing Seals & Tension Bolts",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Inexpensive"
+    ],
+    "slot": "HeadGasket",
+    "tier": 1,
+    "visual": {
+      "fasteners": "Bolts"
+    }
+  },
+  {
+    "cons": [
+      "None significant"
+    ],
+    "description": "High-temperature Viton coolant seals.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "seals_viton",
+    "mods": {
+      "clamp": 1.4,
+      "crDelta": 0,
+      "heatTolerance": 6
+    },
+    "name": "Viton Seals & Uprated Tension Bolts",
+    "price": 900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+40% clamping capacity",
+      "Tolerates higher coolant temps"
+    ],
+    "slot": "HeadGasket",
+    "tier": 2,
+    "visual": {
+      "fasteners": "Bolts"
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Studded housings with race seals for big boost.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "seals_race",
+    "mods": {
+      "clamp": 1.9,
+      "crDelta": 0,
+      "heatTolerance": 8
+    },
+    "name": "Race Tension Studs & Seals",
+    "price": 2400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+90% clamping capacity"
+    ],
+    "slot": "HeadGasket",
+    "tier": 4,
+    "visual": {
+      "fasteners": "Studs"
+    }
+  },
+  {
+    "cons": [
+      "Runs out of breath at high RPM"
+    ],
+    "description": "Mild lift and duration for a smooth idle and broad torque.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "cam_stock",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 1,
+      "lift": 1,
+      "rpmShift": 0,
+      "springReq": 1,
+      "widthMult": 1
+    },
+    "name": "Factory Camshafts",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Glass-smooth idle",
+      "Broad torque curve"
+    ],
+    "slot": "Camshaft",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly lumpier idle"
+    ],
+    "description": "A little more lift and duration. Still daily-driver friendly.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "cam_street",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.88,
+      "lift": 1.04,
+      "rpmShift": 400,
+      "springReq": 1,
+      "widthMult": 1
+    },
+    "name": "Street Performance Cams",
+    "price": 1300,
+    "pricing": "PerEngine",
+    "pros": [
+      "+4% airflow",
+      "Power peak +400 RPM"
+    ],
+    "slot": "Camshaft",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Noticeably lumpy idle",
+      "Needs uprated valve springs",
+      "Narrower powerband"
+    ],
+    "description": "Big lift and long duration. Needs uprated springs and a ported head.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "cam_highlift",
+    "mods": {
+      "headTier": 3,
+      "idleQuality": 0.68,
+      "lift": 1.09,
+      "rpmShift": 800,
+      "springReq": 2,
+      "widthMult": 0.95
+    },
+    "name": "High-Lift Performance Cams",
+    "price": 2600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+9% airflow",
+      "Power peak +800 RPM"
+    ],
+    "requires": {
+      "headTier": 3
+    },
+    "slot": "Camshaft",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Poor low-RPM torque",
+      "Needs race valve springs and a big-valve head",
+      "Lots of overrun pops"
+    ],
+    "description": "Wild overlap and lift. Idles like a race car and comes alive high in the rev range.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "cam_race",
+    "mods": {
+      "headTier": 4,
+      "idleQuality": 0.42,
+      "lift": 1.13,
+      "popBias": 0.25,
+      "rpmShift": 1300,
+      "springReq": 3,
+      "widthMult": 0.88
+    },
+    "name": "Aggressive Race Cams",
+    "price": 4200,
+    "pricing": "PerEngine",
+    "pros": [
+      "+13% airflow",
+      "Power peak +1,300 RPM",
+      "Aggressive lumpy idle sound"
+    ],
+    "requires": {
+      "headTier": 4
+    },
+    "slot": "Camshaft",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Specific to the Kestrel R head"
+    ],
+    "description": "A mild low-RPM lobe and a wild high-RPM lobe, switched by oil pressure at the crossover RPM.",
+    "engines": [
+      "i4_hr_20"
+    ],
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "cam_dual_stock",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.95,
+      "lift": 1,
+      "rpmShift": 0,
+      "springReq": 1,
+      "variable": {
+        "crossover": 5800,
+        "high": {
+          "lift": 1.08,
+          "rpmShift": 600,
+          "widthMult": 0.95
+        },
+        "low": {
+          "lift": 0.97,
+          "rpmShift": -900,
+          "widthMult": 1.1
+        }
+      },
+      "widthMult": 1
+    },
+    "name": "Factory Dual-Profile Cams",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Docile below crossover",
+      "Screams above it"
+    ],
+    "slot": "Camshaft",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Needs uprated springs",
+      "Lumpier idle"
+    ],
+    "description": "Aggressive high lobe with a retuned low lobe.",
+    "engines": [
+      "i4_hr_20"
+    ],
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "cam_dual_race",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.8,
+      "lift": 1,
+      "popBias": 0.15,
+      "rpmShift": 0,
+      "springReq": 3,
+      "variable": {
+        "crossover": 6200,
+        "high": {
+          "lift": 1.14,
+          "rpmShift": 1200,
+          "widthMult": 0.9
+        },
+        "low": {
+          "lift": 0.99,
+          "rpmShift": -700,
+          "widthMult": 1.05
+        }
+      },
+      "widthMult": 1
+    },
+    "name": "Race Dual-Profile Cams",
+    "price": 3400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+6% high-cam airflow",
+      "Crossover can run higher"
+    ],
+    "slot": "Camshaft",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Restrictive at the top end"
+    ],
+    "description": "Low overlap for strong swirl and cold starting.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dcam_stock",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 1,
+      "lift": 1,
+      "rpmShift": 0,
+      "springReq": 1,
+      "widthMult": 1
+    },
+    "name": "Factory Diesel Cams",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Clean, smooth idle"
+    ],
+    "slot": "Camshaft",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly more smoke at idle"
+    ],
+    "description": "More duration for better high-RPM breathing.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dcam_perf",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.92,
+      "lift": 1.04,
+      "rpmShift": 250,
+      "springReq": 1,
+      "widthMult": 1
+    },
+    "name": "Performance Diesel Cams",
+    "price": 1500,
+    "pricing": "PerEngine",
+    "pros": [
+      "+4% airflow",
+      "Power peak +250 RPM"
+    ],
+    "slot": "Camshaft",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Lumpy idle",
+      "Needs uprated springs",
+      "Needs a ported head"
+    ],
+    "description": "Built for compound-turbo pulling engines.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dcam_race",
+    "mods": {
+      "headTier": 3,
+      "idleQuality": 0.75,
+      "lift": 1.08,
+      "rpmShift": 500,
+      "springReq": 2,
+      "widthMult": 0.95
+    },
+    "name": "Race Diesel Cams",
+    "price": 2900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+8% airflow",
+      "Power peak +500 RPM"
+    ],
+    "requires": {
+      "headTier": 3
+    },
+    "slot": "Camshaft",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Limits top-end airflow"
+    ],
+    "description": "Stock side intake port timing.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "port_stock",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 1,
+      "lift": 1,
+      "rpmShift": 0,
+      "springReq": 0,
+      "widthMult": 1
+    },
+    "name": "Factory Side Ports",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Smooth idle",
+      "Good low-end"
+    ],
+    "slot": "Camshaft",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly choppier idle"
+    ],
+    "description": "Enlarged side ports with mild timing changes.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "port_street",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.82,
+      "lift": 1.05,
+      "rpmShift": 500,
+      "springReq": 0,
+      "widthMult": 1
+    },
+    "name": "Street Port",
+    "price": 1800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+5% airflow",
+      "Power peak +500 RPM"
+    ],
+    "slot": "Camshaft",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Weak below 4,000 RPM",
+      "Unstable idle"
+    ],
+    "description": "A second port opening bridged across the side housing: the famous 'brap brap' idle.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "port_bridge",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.4,
+      "lift": 1.12,
+      "popBias": 0.3,
+      "rpmShift": 1200,
+      "springReq": 0,
+      "widthMult": 0.9
+    },
+    "name": "Bridge Port",
+    "price": 3600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+12% airflow",
+      "Power peak +1,200 RPM",
+      "Iconic choppy idle"
+    ],
+    "slot": "Camshaft",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Almost no low-end torque",
+      "Barely idles"
+    ],
+    "description": "Intake ports through the rotor housing itself. Pure race engine.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "port_peripheral",
+    "mods": {
+      "headTier": 1,
+      "idleQuality": 0.25,
+      "lift": 1.18,
+      "popBias": 0.4,
+      "rpmShift": 2000,
+      "springReq": 0,
+      "widthMult": 0.8
+    },
+    "name": "Peripheral Port",
+    "price": 5800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+18% airflow",
+      "Power peak +2,000 RPM"
+    ],
+    "slot": "Camshaft",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Float near the stock redline with aggressive cams"
+    ],
+    "description": "Single springs with steel retainers.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "valves_stock",
+    "mods": {
+      "floatMult": 1,
+      "frictionMult": 1,
+      "springRate": 1
+    },
+    "name": "Factory Valves & Springs",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Low friction"
+    ],
+    "slot": "Valvetrain",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "+2% valvetrain friction"
+    ],
+    "description": "Higher seat pressure springs.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "valves_uprated",
+    "mods": {
+      "floatMult": 1.06,
+      "frictionMult": 1.02,
+      "springRate": 2
+    },
+    "name": "Uprated Valve Springs",
+    "price": 700,
+    "pricing": "PerEngine",
+    "pros": [
+      "+6% valve float RPM",
+      "Supports high-lift cams"
+    ],
+    "slot": "Valvetrain",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "+3% valvetrain friction",
+      "Louder valvetrain"
+    ],
+    "description": "Dual springs, titanium retainers and hardened keepers.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "valves_dual_ti",
+    "mods": {
+      "floatMult": 1.12,
+      "frictionMult": 1.03,
+      "noise": 0.15,
+      "springRate": 3
+    },
+    "name": "Dual Springs & Titanium Retainers",
+    "price": 1600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+12% valve float RPM",
+      "Supports race cams"
+    ],
+    "slot": "Valvetrain",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Lightweight titanium valves let lighter springs control them at very high RPM.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "valves_race",
+    "mods": {
+      "floatMult": 1.18,
+      "frictionMult": 1,
+      "springRate": 3
+    },
+    "name": "Titanium Valves & Beehive Springs",
+    "price": 3900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+18% valve float RPM",
+      "Supports race cams",
+      "Low friction"
+    ],
+    "slot": "Valvetrain",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Brittle under detonation"
+    ],
+    "description": "Cast iron apex seals with stock side and corner seals.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "apex_stock",
+    "mods": {
+      "floatMult": 1,
+      "frictionMult": 1,
+      "sealStrength": 1,
+      "springRate": 1
+    },
+    "name": "Factory 2-Piece Apex Seals",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Inexpensive"
+    ],
+    "slot": "Valvetrain",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly more friction"
+    ],
+    "description": "Three-piece design keeps better housing contact.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "apex_3piece",
+    "mods": {
+      "compressionBonus": 0.02,
+      "floatMult": 1,
+      "frictionMult": 1.02,
+      "sealStrength": 1.3,
+      "springRate": 1
+    },
+    "name": "3-Piece Apex Seals",
+    "price": 1300,
+    "pricing": "PerEngine",
+    "pros": [
+      "+30% seal strength",
+      "+2% compression"
+    ],
+    "slot": "Valvetrain",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Silicon-nitride seals that shrug off detonation.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "apex_ceramic",
+    "mods": {
+      "floatMult": 1.08,
+      "frictionMult": 0.98,
+      "sealStrength": 1.6,
+      "springRate": 1
+    },
+    "name": "Ceramic Apex Seals",
+    "price": 3200,
+    "pricing": "PerEngine",
+    "pros": [
+      "+60% seal strength",
+      "+8% RPM capability"
+    ],
+    "slot": "Valvetrain",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Wear faster on the street"
+    ],
+    "description": "Low-friction race seals for sustained 10,000 RPM.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "apex_race",
+    "mods": {
+      "floatMult": 1.12,
+      "frictionMult": 0.97,
+      "sealStrength": 1.4,
+      "springRate": 1
+    },
+    "name": "Race Apex & Side Seals",
+    "price": 2700,
+    "pricing": "PerEngine",
+    "pros": [
+      "+40% seal strength",
+      "+12% RPM capability",
+      "-3% friction"
+    ],
+    "slot": "Valvetrain",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Stretches if repeatedly over-revved"
+    ],
+    "description": "Factory chain or belt, guides, front cover and valve covers.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "timing_stock",
+    "mods": {
+      "frictionMult": 1,
+      "gearWhine": 0,
+      "rpmLimitMult": 1
+    },
+    "name": "Factory Timing Drive & Covers",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quiet"
+    ],
+    "slot": "Timing",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "+1% friction"
+    ],
+    "description": "Duplex chain, billet guides and a hydraulic tensioner.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "timing_hd",
+    "mods": {
+      "frictionMult": 1.01,
+      "gearWhine": 0,
+      "rpmLimitMult": 1.05
+    },
+    "name": "Heavy-Duty Chain & Tensioner",
+    "price": 950,
+    "pricing": "PerEngine",
+    "pros": [
+      "+5% timing drive RPM limit"
+    ],
+    "slot": "Timing",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "+2% friction",
+      "Loud"
+    ],
+    "description": "Straight-cut gear train in place of the chain. Unbreakable and wonderfully whiny.",
+    "fitment": "Engine",
+    "fits": "Piston",
+    "id": "timing_gear",
+    "mods": {
+      "frictionMult": 1.02,
+      "gearWhine": 1,
+      "rpmLimitMult": 1.15
+    },
+    "name": "Gear-Drive Timing Set",
+    "price": 3800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+15% timing drive RPM limit",
+      "Exact cam timing",
+      "Racing gear whine"
+    ],
+    "slot": "Timing",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Belt needs inspection"
+    ],
+    "description": "Kevlar belt with billet vernier pulleys.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "timing_race_belt",
+    "mods": {
+      "frictionMult": 0.98,
+      "gearWhine": 0,
+      "rpmLimitMult": 1.08
+    },
+    "name": "Race Belt & Adjustable Cam Gears",
+    "price": 1700,
+    "pricing": "PerEngine",
+    "pros": [
+      "+8% timing drive RPM limit",
+      "-2% friction",
+      "Lighter"
+    ],
+    "slot": "Timing",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Under-lubricates seals at sustained high RPM"
+    ],
+    "description": "Mechanical metering pump feeds oil to the apex seals.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "omp_stock",
+    "mods": {
+      "frictionMult": 1,
+      "gearWhine": 0,
+      "rpmLimitMult": 1,
+      "sealWear": 1
+    },
+    "name": "Factory Oil Metering Pump & Front Cover",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Reliable"
+    ],
+    "slot": "Timing",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Smokier exhaust"
+    ],
+    "description": "Two-stroke oil mixed into the fuel lubricates the seals directly.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "omp_premix",
+    "mods": {
+      "frictionMult": 0.98,
+      "gearWhine": 0,
+      "rpmLimitMult": 1.03,
+      "sealWear": 0.75
+    },
+    "name": "Premix Conversion & Front Cover",
+    "price": 600,
+    "pricing": "PerEngine",
+    "pros": [
+      "Better seal lubrication",
+      "-2% friction"
+    ],
+    "slot": "Timing",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Costly"
+    ],
+    "description": "ECU-controlled metering pump.",
+    "fitment": "Engine",
+    "fits": "Rotary",
+    "id": "omp_electronic",
+    "mods": {
+      "frictionMult": 0.99,
+      "gearWhine": 0,
+      "rpmLimitMult": 1.05,
+      "sealWear": 0.6
+    },
+    "name": "Electronic OMP & Billet Front Cover",
+    "price": 2100,
+    "pricing": "PerEngine",
+    "pros": [
+      "Optimal seal lubrication",
+      "+5% RPM capability"
+    ],
+    "slot": "Timing",
+    "tier": 3,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "No oil cooler"
+    ],
+    "description": "Gerotor pump, pressed-steel sump and spin-on filter.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "oil_stock",
+    "mods": {
+      "oilCooler": 0,
+      "pumpCapacity": 1,
+      "windage": 1
+    },
+    "name": "Factory Wet Sump & Pump",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Simple"
+    ],
+    "slot": "Lubrication",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "+1% parasitic loss"
+    ],
+    "description": "More flow and baffles to keep the pickup submerged.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "oil_highvolume",
+    "mods": {
+      "oilCooler": 0,
+      "pumpCapacity": 1.25,
+      "windage": 1.01
+    },
+    "name": "High-Volume Pump & Baffled Sump",
+    "price": 850,
+    "pricing": "PerEngine",
+    "pros": [
+      "+25% oil pressure"
+    ],
+    "slot": "Lubrication",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slower oil warm-up"
+    ],
+    "description": "Thermostatic oil cooler plumbed off the filter housing.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "oil_cooler",
+    "mods": {
+      "oilCooler": 0.35,
+      "pumpCapacity": 1.1,
+      "windage": 1
+    },
+    "name": "Baffled Sump + Oil Cooler",
+    "price": 1450,
+    "pricing": "PerEngine",
+    "pros": [
+      "Much lower oil temperatures",
+      "+10% oil pressure"
+    ],
+    "slot": "Lubrication",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "External multi-stage pump, tank and cooler. Removes crankcase windage.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "oil_drysump",
+    "mods": {
+      "oilCooler": 0.45,
+      "pumpCapacity": 1.4,
+      "windage": 0.96
+    },
+    "name": "Dry Sump System",
+    "price": 6800,
+    "pricing": "PerEngine",
+    "pros": [
+      "-4% friction (no windage)",
+      "+40% oil pressure",
+      "Oil cooler included"
+    ],
+    "slot": "Lubrication",
+    "tier": 4,
+    "visual": {
+      "finish": "Billet"
+    }
+  },
+  {
+    "cons": [
+      "Restricts high-RPM flow"
+    ],
+    "description": "Long runners for a strong midrange, single throttle body.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "intake_stock",
+    "mods": {
+      "flowMult": 1,
+      "plenum": 1,
+      "runnerShift": 0,
+      "throttleArea": 1,
+      "widthMult": 1
+    },
+    "name": "Factory Intake Manifold",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Strong low and mid-range torque"
+    ],
+    "slot": "IntakeManifold",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly softer throttle response"
+    ],
+    "description": "Larger plenum and throttle body.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "intake_perf",
+    "mods": {
+      "flowMult": 1.04,
+      "plenum": 1.25,
+      "runnerShift": 150,
+      "throttleArea": 1.18,
+      "widthMult": 1
+    },
+    "name": "Performance Plenum & 70 mm Throttle",
+    "price": 1300,
+    "pricing": "PerEngine",
+    "pros": [
+      "+4% airflow",
+      "Bigger throttle"
+    ],
+    "slot": "IntakeManifold",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Narrower powerband"
+    ],
+    "description": "Short runners tuned for top-end power.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "intake_shortrunner",
+    "mods": {
+      "flowMult": 1.07,
+      "plenum": 1.1,
+      "runnerShift": 600,
+      "throttleArea": 1.3,
+      "widthMult": 0.93
+    },
+    "name": "Short-Runner Race Manifold",
+    "price": 2400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+7% airflow",
+      "Torque peak +600 RPM"
+    ],
+    "slot": "IntakeManifold",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Naturally aspirated only",
+      "Needs an ITB-ready head"
+    ],
+    "description": "One throttle per cylinder. Razor-sharp response and a spine-tingling induction howl.",
+    "fitment": "Engine",
+    "fits": "PistonGas",
+    "id": "intake_itb",
+    "mods": {
+      "flowMult": 1.1,
+      "itb": true,
+      "plenum": 0.25,
+      "runnerShift": 400,
+      "throttleArea": 1.6,
+      "widthMult": 0.97
+    },
+    "name": "Individual Throttle Bodies",
+    "price": 5200,
+    "pricing": "PerCylinder",
+    "pros": [
+      "+10% airflow",
+      "Instant throttle response",
+      "Loud, raw intake sound"
+    ],
+    "requires": {
+      "naturallyAspirated": true,
+      "tag": "ITBReady"
+    },
+    "slot": "IntakeManifold",
+    "tags": {
+      "ITB": true
+    },
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Restrictive"
+    ],
+    "description": "Swirl-flap manifold. Diesels have no throttle: load is set by fuel quantity.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dintake_stock",
+    "mods": {
+      "flowMult": 1,
+      "plenum": 1,
+      "runnerShift": 0,
+      "throttleArea": 1,
+      "widthMult": 1
+    },
+    "name": "Factory Diesel Intake",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Good low-RPM swirl"
+    ],
+    "slot": "IntakeManifold",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly worse idle smoke"
+    ],
+    "description": "Swirl flaps deleted, larger runners.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dintake_perf",
+    "mods": {
+      "flowMult": 1.05,
+      "plenum": 1.2,
+      "runnerShift": 150,
+      "throttleArea": 1,
+      "widthMult": 1
+    },
+    "name": "Performance Diesel Intake",
+    "price": 1500,
+    "pricing": "PerEngine",
+    "pros": [
+      "+5% airflow"
+    ],
+    "slot": "IntakeManifold",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Fabricated plenum for compound-turbo builds.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dintake_race",
+    "mods": {
+      "flowMult": 1.09,
+      "plenum": 1.4,
+      "runnerShift": 300,
+      "throttleArea": 1,
+      "widthMult": 0.98
+    },
+    "name": "Race Diesel Intake & Plenum",
+    "price": 2900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+9% airflow"
+    ],
+    "slot": "IntakeManifold",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Most restrictive"
+    ],
+    "description": "Resonator-silenced airbox.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "air_stock",
+    "mods": {
+      "filtration": 1,
+      "iatDelta": 4,
+      "restriction": 1,
+      "sound": -6
+    },
+    "name": "Factory Airbox & Paper Filter",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quiet",
+      "Excellent filtration"
+    ],
+    "slot": "AirIntake",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Small gain"
+    ],
+    "description": "Oiled cotton panel in the stock box.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "air_panel",
+    "mods": {
+      "filtration": 1.05,
+      "iatDelta": 4,
+      "restriction": 0.8,
+      "sound": -3
+    },
+    "name": "Performance Panel Filter",
+    "price": 120,
+    "pricing": "Flat",
+    "pros": [
+      "-20% intake restriction"
+    ],
+    "slot": "AirIntake",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "None significant"
+    ],
+    "description": "Smooth mandrel-bent pipe to a cone filter in cool air.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "air_cai",
+    "mods": {
+      "filtration": 1.05,
+      "iatDelta": 0,
+      "restriction": 0.55,
+      "sound": 2
+    },
+    "name": "Cold Air Intake",
+    "price": 480,
+    "pricing": "Flat",
+    "pros": [
+      "-45% restriction",
+      "Cooler intake air",
+      "Louder induction"
+    ],
+    "slot": "AirIntake",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Draws warm engine air (+6 C)",
+      "Slightly worse filtration"
+    ],
+    "description": "Huge open filter. Maximum flow and maximum induction noise.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "air_cone",
+    "mods": {
+      "filtration": 1.15,
+      "iatDelta": 6,
+      "restriction": 0.45,
+      "sound": 5
+    },
+    "name": "Open Cone Filter",
+    "price": 260,
+    "pricing": "Flat",
+    "pros": [
+      "-55% restriction",
+      "Very loud induction"
+    ],
+    "slot": "AirIntake",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Requires individual throttle bodies"
+    ],
+    "description": "Trumpets on each throttle body, breathing straight from the airbox.",
+    "fitment": "Universal",
+    "fits": "PistonGas",
+    "id": "air_stacks",
+    "mods": {
+      "filtration": 1.2,
+      "iatDelta": 2,
+      "restriction": 0.35,
+      "sound": 8
+    },
+    "name": "Velocity Stacks & Filter Socks",
+    "price": 900,
+    "pricing": "Flat",
+    "pros": [
+      "-65% restriction",
+      "Spectacular induction howl"
+    ],
+    "requires": {
+      "tag": "ITB"
+    },
+    "slot": "AirIntake",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Runs out of fuel with big power"
+    ],
+    "description": "Stock pump, rail and injectors sized for factory power plus a small margin.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "fuel_stock",
+    "mods": {
+      "e85": false,
+      "injectorCc": "stock",
+      "pumpLph": "stock"
+    },
+    "name": "Factory Fuel System",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Precise idle"
+    ],
+    "slot": "FuelSystem",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Not E85 rated"
+    ],
+    "description": "First step for bolt-on and mild boost builds.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "fuel_550",
+    "mods": {
+      "e85": false,
+      "injectorCc": 550,
+      "pumpLph": 255
+    },
+    "name": "550 cc Injectors & 255 L/h Pump",
+    "price": 900,
+    "pricing": "PerEngine",
+    "pros": [
+      "More fuel headroom"
+    ],
+    "slot": "FuelSystem",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly coarser idle"
+    ],
+    "description": "Flex-fuel rated injectors and a big in-tank pump.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "fuel_1000",
+    "mods": {
+      "e85": true,
+      "idlePenalty": 0.03,
+      "injectorCc": 1000,
+      "pumpLph": 340
+    },
+    "name": "1000 cc Injectors & 340 L/h Pump",
+    "price": 1800,
+    "pricing": "PerEngine",
+    "pros": [
+      "Supports E85",
+      "Lots of headroom"
+    ],
+    "slot": "FuelSystem",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Coarse idle",
+      "Expensive"
+    ],
+    "description": "Race fuel system with a surge tank.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "fuel_1650",
+    "mods": {
+      "e85": true,
+      "idlePenalty": 0.06,
+      "injectorCc": 1650,
+      "pumpLph": 900
+    },
+    "name": "1650 cc Injectors & Dual 450 L/h Pumps",
+    "price": 3600,
+    "pricing": "PerEngine",
+    "pros": [
+      "Supports E85",
+      "Enough fuel for almost anything"
+    ],
+    "slot": "FuelSystem",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Limited injected quantity"
+    ],
+    "description": "1,800 bar common rail with piezo injectors.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dfuel_stock",
+    "mods": {
+      "injectorMg": "stock",
+      "pumpLph": "stock",
+      "railBar": 1800
+    },
+    "name": "Factory Common Rail",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quiet multi-pulse injection"
+    ],
+    "slot": "FuelSystem",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Louder combustion"
+    ],
+    "description": "Larger nozzles and a 2,000 bar rail setting.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dfuel_uprated",
+    "mods": {
+      "injectorMg": 1.3,
+      "pumpLph": 1.2,
+      "railBar": 2000
+    },
+    "name": "Uprated Injectors (+30%)",
+    "price": 1600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+30% fuel quantity",
+      "Better atomisation"
+    ],
+    "slot": "FuelSystem",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Smoky if under-boosted",
+      "Louder"
+    ],
+    "description": "Stroker high-pressure pump with large nozzles.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dfuel_large",
+    "mods": {
+      "injectorMg": 1.6,
+      "pumpLph": 1.6,
+      "railBar": 2200
+    },
+    "name": "Large Nozzles & Uprated CP Pump (+60%)",
+    "price": 3400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+60% fuel quantity",
+      "2,200 bar rail"
+    ],
+    "slot": "FuelSystem",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Needs a big turbo to stay clean",
+      "Expensive"
+    ],
+    "description": "Two high-pressure pumps feeding 2,500 bar race injectors.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dfuel_race",
+    "mods": {
+      "injectorMg": 2.1,
+      "pumpLph": 2.2,
+      "railBar": 2500
+    },
+    "name": "Dual CP Pumps & Race Injectors (+110%)",
+    "price": 6800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+110% fuel quantity",
+      "2,500 bar atomisation"
+    ],
+    "slot": "FuelSystem",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Spark blows out under high cylinder pressure"
+    ],
+    "description": "Coil-on-plug ignition with stock heat-range plugs.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "ign_stock",
+    "mods": {
+      "coilEnergy": 1,
+      "idleBonus": 0,
+      "knockResist": 0
+    },
+    "name": "Factory Coils & Plugs",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Clean idle"
+    ],
+    "slot": "Ignition",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "None significant"
+    ],
+    "description": "Higher-output coils.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "ign_perf",
+    "mods": {
+      "coilEnergy": 1.25,
+      "idleBonus": 0.02,
+      "knockResist": 0.3
+    },
+    "name": "Performance Coils & Iridium Plugs",
+    "price": 650,
+    "pricing": "PerEngine",
+    "pros": [
+      "+25% spark energy",
+      "+0.3 deg knock margin"
+    ],
+    "slot": "Ignition",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slightly rough cold idle"
+    ],
+    "description": "One step colder heat range to prevent pre-ignition under boost.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "ign_cold",
+    "mods": {
+      "coilEnergy": 1.25,
+      "idleBonus": -0.03,
+      "knockResist": 1
+    },
+    "name": "Colder Plugs & Performance Coils",
+    "price": 720,
+    "pricing": "PerEngine",
+    "pros": [
+      "+25% spark energy",
+      "+1.0 deg knock margin"
+    ],
+    "slot": "Ignition",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Capacitive-discharge ignition with race plugs.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "ign_race",
+    "mods": {
+      "coilEnergy": 1.7,
+      "idleBonus": 0.02,
+      "knockResist": 1
+    },
+    "name": "CDI Race Ignition",
+    "price": 2400,
+    "pricing": "PerEngine",
+    "pros": [
+      "+70% spark energy",
+      "+1.0 deg knock margin"
+    ],
+    "slot": "Ignition",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Slow pre-heat",
+      "Smoky, clattery cold idle"
+    ],
+    "description": "Metal-sheathed glow plugs, three-second pre-heat.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "glow_stock",
+    "mods": {
+      "coldIdle": 0,
+      "preheat": 3
+    },
+    "name": "Factory Glow Plugs",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Reliable"
+    ],
+    "slot": "Ignition",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Costly to replace"
+    ],
+    "description": "Reach temperature in about a second and stay on after start.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "glow_ceramic",
+    "mods": {
+      "coldIdle": 0.5,
+      "preheat": 1
+    },
+    "name": "Ceramic Fast-Heat Glow Plugs",
+    "price": 520,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quick starts",
+      "Smoother cold idle"
+    ],
+    "slot": "Ignition",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Draws heavy current"
+    ],
+    "description": "Adds an intake air heater for clean cold starts.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "glow_grid",
+    "mods": {
+      "coldIdle": 0.8,
+      "preheat": 0.6
+    },
+    "name": "Ceramic Plugs + Intake Grid Heater",
+    "price": 980,
+    "pricing": "PerEngine",
+    "pros": [
+      "Instant starts",
+      "Cleanest cold idle"
+    ],
+    "slot": "Ignition",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "No tuning access",
+      "Fuel-cut rev limiter only"
+    ],
+    "description": "OEM calibration. Safe and smooth, but not user-tunable.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ecu_stock",
+    "mods": {
+      "knockControl": 0.7,
+      "tier": 0
+    },
+    "name": "Factory ECU (Locked)",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Factory knock control"
+    ],
+    "slot": "ECU",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "No individual map cells"
+    ],
+    "description": "Intercepts sensor signals: global timing, fuel and boost offsets.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ecu_piggyback",
+    "mods": {
+      "knockControl": 0.7,
+      "tier": 1
+    },
+    "name": "Piggyback Controller",
+    "price": 1800,
+    "pricing": "PerEngine",
+    "pros": [
+      "Global timing/fuel/boost offsets",
+      "Raise the rev limit",
+      "Basic launch control"
+    ],
+    "slot": "ECU",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Bad tunes can destroy engines"
+    ],
+    "description": "Full control: ignition and fuel maps, boost by RPM, launch, overrun and limiter strategy.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ecu_standalone",
+    "mods": {
+      "knockControl": 0.85,
+      "tier": 2
+    },
+    "name": "Standalone ECU",
+    "price": 4500,
+    "pricing": "PerEngine",
+    "pros": [
+      "Full map editing",
+      "Two-step launch control",
+      "Pop & bang overrun",
+      "Ignition-cut limiter"
+    ],
+    "slot": "ECU",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Motorsport ECU with per-cylinder knock control and anti-lag.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ecu_race",
+    "mods": {
+      "knockControl": 1,
+      "tier": 3
+    },
+    "name": "Race ECU with Per-Cylinder Knock",
+    "price": 9800,
+    "pricing": "PerEngine",
+    "pros": [
+      "Everything in Standalone",
+      "Per-cylinder knock retard (keeps more power)",
+      "Anti-lag"
+    ],
+    "slot": "ECU",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Overheats with large power increases"
+    ],
+    "description": "Single-row radiator, mechanical water pump and one electric fan.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "cool_stock",
+    "mods": {
+      "fan": 1,
+      "radiator": 1,
+      "thermostat": 88
+    },
+    "name": "Factory Radiator & Fan",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Adequate for stock power"
+    ],
+    "slot": "Cooling",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "None significant"
+    ],
+    "description": "Two-row core with a high-flow water pump.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "cool_2row",
+    "mods": {
+      "fan": 1.1,
+      "radiator": 1.3,
+      "thermostat": 88
+    },
+    "name": "Aluminium 2-Row Radiator",
+    "price": 950,
+    "pricing": "PerEngine",
+    "pros": [
+      "+30% heat rejection"
+    ],
+    "slot": "Cooling",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Fans add accessory noise"
+    ],
+    "description": "Big core, shrouded twin fans.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "cool_3row",
+    "mods": {
+      "fan": 1.4,
+      "radiator": 1.6,
+      "thermostat": 86
+    },
+    "name": "3-Row Radiator & Twin Fans",
+    "price": 1900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+60% heat rejection",
+      "Strong fan airflow"
+    ],
+    "slot": "Cooling",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Dual-pass race radiator, electric water pump and low-temp thermostat.",
+    "fitment": "Engine",
+    "fits": "All",
+    "id": "cool_race",
+    "mods": {
+      "fan": 1.6,
+      "radiator": 2,
+      "thermostat": 78
+    },
+    "name": "Race Cooling Package",
+    "price": 3800,
+    "pricing": "PerEngine",
+    "pros": [
+      "+100% heat rejection",
+      "Low-temp thermostat (78 C)"
+    ],
+    "slot": "Cooling",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Restrictive at high RPM"
+    ],
+    "description": "Compact cast-iron log manifold.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_log",
+    "mods": {
+      "backpressure": 1,
+      "equalLength": false,
+      "flowMult": 1,
+      "heatRetention": 1,
+      "mount": "None",
+      "scavengeShift": 0
+    },
+    "name": "Factory Cast Manifold",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quick warm-up"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Louder"
+    ],
+    "description": "Stainless tri-Y headers tuned for midrange.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_tubular",
+    "mods": {
+      "backpressure": 0.8,
+      "equalLength": false,
+      "flowMult": 1.04,
+      "heatRetention": 0.95,
+      "mount": "None",
+      "scavengeShift": 100
+    },
+    "name": "Tubular 4-2-1 Headers",
+    "price": 1300,
+    "pricing": "PerEngine",
+    "pros": [
+      "+4% airflow",
+      "Less backpressure"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Boxer loses its rumble"
+    ],
+    "description": "Equal-length primaries for maximum scavenging. On a boxer they remove the off-beat rumble.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_longtube",
+    "mods": {
+      "backpressure": 0.65,
+      "equalLength": true,
+      "flowMult": 1.08,
+      "heatRetention": 0.9,
+      "mount": "None",
+      "scavengeShift": 300
+    },
+    "name": "Equal-Length Long-Tube Headers",
+    "price": 2600,
+    "pricing": "PerEngine",
+    "pros": [
+      "+8% airflow",
+      "Power peak +300 RPM",
+      "Smoother, crisper note"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Restrictive"
+    ],
+    "description": "Cast manifold with a single turbo flange. On boxers it uses unequal-length runners.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_turbo_cast",
+    "mods": {
+      "backpressure": 1,
+      "equalLength": false,
+      "flowMult": 1,
+      "heatRetention": 1.05,
+      "mount": "Single",
+      "scavengeShift": 0
+    },
+    "name": "Cast Turbo Manifold",
+    "price": 900,
+    "pricing": "PerEngine",
+    "pros": [
+      "Retains heat for quick spool"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Boxer loses its rumble"
+    ],
+    "description": "Equal-length divided manifold keeps pulses separated for better spool.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_turbo_tubular",
+    "mods": {
+      "backpressure": 0.85,
+      "equalLength": true,
+      "flowMult": 1.05,
+      "heatRetention": 1.1,
+      "mount": "Single",
+      "scavengeShift": 100,
+      "twinScroll": true
+    },
+    "name": "Tubular Twin-Scroll Turbo Manifold",
+    "price": 2400,
+    "pricing": "PerEngine",
+    "pros": [
+      "Faster spool",
+      "+5% airflow"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Not available on inline-fours"
+    ],
+    "description": "A turbo flange per bank (or front/rear cylinder group).",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_twin",
+    "mods": {
+      "backpressure": 0.9,
+      "equalLength": false,
+      "flowMult": 1.03,
+      "heatRetention": 1.05,
+      "mount": "Twin",
+      "scavengeShift": 0
+    },
+    "name": "Twin-Turbo Manifolds",
+    "price": 2800,
+    "pricing": "PerEngine",
+    "pros": [
+      "Mounts two parallel turbos"
+    ],
+    "requires": {
+      "twinCapable": true
+    },
+    "slot": "ExhaustManifold",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Complex plumbing"
+    ],
+    "description": "High-pressure turbine flange with an interstage bypass to the low-pressure turbo.",
+    "fitment": "Engine",
+    "fits": "Gas",
+    "id": "exman_compound",
+    "minCylinders": 6,
+    "mods": {
+      "backpressure": 0.95,
+      "equalLength": false,
+      "flowMult": 1.02,
+      "heatRetention": 1.08,
+      "mount": "Compound",
+      "scavengeShift": 0
+    },
+    "name": "Compound Turbo Manifold",
+    "price": 3600,
+    "pricing": "PerEngine",
+    "pros": [
+      "Mounts a two-stage compound system"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Restrictive"
+    ],
+    "description": "Cast manifold with a single turbo flange.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dexman_stock",
+    "mods": {
+      "backpressure": 1,
+      "equalLength": false,
+      "flowMult": 1,
+      "heatRetention": 1.05,
+      "mount": "Single",
+      "scavengeShift": 0
+    },
+    "name": "Factory Diesel Turbo Manifold",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Durable"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "None significant"
+    ],
+    "description": "Fabricated manifold with better flow.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dexman_tubular",
+    "mods": {
+      "backpressure": 0.85,
+      "equalLength": false,
+      "flowMult": 1.05,
+      "heatRetention": 1,
+      "mount": "Single",
+      "scavengeShift": 0
+    },
+    "name": "Tubular Diesel Manifold",
+    "price": 1900,
+    "pricing": "PerEngine",
+    "pros": [
+      "+5% airflow",
+      "Lower EGT"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Six cylinders or more"
+    ],
+    "description": "One turbo per bank or cylinder group.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dexman_twin",
+    "minCylinders": 6,
+    "mods": {
+      "backpressure": 0.9,
+      "equalLength": false,
+      "flowMult": 1.03,
+      "heatRetention": 1.05,
+      "mount": "Twin",
+      "scavengeShift": 0
+    },
+    "name": "Twin-Turbo Diesel Manifolds",
+    "price": 2900,
+    "pricing": "PerEngine",
+    "pros": [
+      "Mounts two parallel turbos"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Complex"
+    ],
+    "description": "Two-stage manifold with interstage bypass valve.",
+    "fitment": "Engine",
+    "fits": "Diesel",
+    "id": "dexman_compound",
+    "mods": {
+      "backpressure": 0.95,
+      "equalLength": false,
+      "flowMult": 1.02,
+      "heatRetention": 1.08,
+      "mount": "Compound",
+      "scavengeShift": 0
+    },
+    "name": "Compound Turbo Diesel Manifold",
+    "price": 3400,
+    "pricing": "PerEngine",
+    "pros": [
+      "Mounts a two-stage compound system"
+    ],
+    "slot": "ExhaustManifold",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "No boost"
+    ],
+    "description": "No turbocharger. Crisp, linear throttle response and an unfiltered exhaust note.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "turbo_none",
+    "mods": {
+      "config": "NA",
+      "turbos": {
+        
+      }
+    },
+    "name": "Naturally Aspirated",
+    "price": 0,
+    "pricing": "Flat",
+    "pros": [
+      "Instant response",
+      "Purest exhaust sound",
+      "Eligible for NA leaderboard"
+    ],
+    "slot": "Turbo",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Chokes at high RPM",
+      "Hot charge air when pushed"
+    ],
+    "description": "Compact single turbo: boost arrives early and the response is lively.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "turbo_small",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.72,
+          "flowMax": 0.21,
+          "inertia": 1,
+          "maxRpm": 220000,
+          "prMax": 2.5,
+          "turbineCap": 0.16,
+          "whine": "Small"
+        }
+      ]
+    },
+    "name": "Small Journal-Bearing Turbo",
+    "price": 2200,
+    "pricing": "Flat",
+    "pros": [
+      "Fast spool",
+      "Strong low-RPM boost"
+    ],
+    "slot": "Turbo",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Some lag below 3,000 RPM"
+    ],
+    "description": "The all-rounder: solid midrange and decent top-end.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "turbo_medium",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.74,
+          "flowMax": 0.31,
+          "inertia": 1.5,
+          "maxRpm": 190000,
+          "prMax": 2.9,
+          "turbineCap": 0.24,
+          "whine": "Medium"
+        }
+      ]
+    },
+    "name": "Medium Journal-Bearing Turbo",
+    "price": 3100,
+    "pricing": "Flat",
+    "pros": [
+      "Balanced spool and flow"
+    ],
+    "slot": "Turbo",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Significant turbo lag"
+    ],
+    "description": "Big compressor wheel for big power - once it wakes up.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "turbo_large",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.76,
+          "flowMax": 0.46,
+          "inertia": 2.4,
+          "maxRpm": 160000,
+          "prMax": 3.3,
+          "turbineCap": 0.36,
+          "whine": "Large"
+        }
+      ]
+    },
+    "name": "Large Journal-Bearing Turbo",
+    "price": 4400,
+    "pricing": "Flat",
+    "pros": [
+      "Huge top-end airflow",
+      "Low backpressure"
+    ],
+    "slot": "Turbo",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive"
+    ],
+    "description": "Dual ball-bearing cartridge: medium-large flow with sharp response.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "turbo_bb_perf",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Ball",
+          "effPeak": 0.77,
+          "flowMax": 0.38,
+          "inertia": 1.5,
+          "maxRpm": 180000,
+          "prMax": 3.1,
+          "turbineCap": 0.29,
+          "whine": "Medium"
+        }
+      ]
+    },
+    "name": "Ball-Bearing Performance Turbo",
+    "price": 5600,
+    "pricing": "Flat",
+    "pros": [
+      "Ball bearings: ~25% quicker spool",
+      "Strong top-end"
+    ],
+    "slot": "Turbo",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Lag below 4,500 RPM on small engines",
+      "Very expensive"
+    ],
+    "description": "A huge billet-wheel turbo for drag-strip power.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "turbo_bb_race",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Ball",
+          "effPeak": 0.78,
+          "flowMax": 0.62,
+          "inertia": 2.8,
+          "maxRpm": 150000,
+          "prMax": 3.7,
+          "turbineCap": 0.48,
+          "whine": "Large"
+        }
+      ]
+    },
+    "name": "Ball-Bearing Race Turbo",
+    "price": 8900,
+    "pricing": "Flat",
+    "pros": [
+      "Massive airflow",
+      "Ball-bearing response"
+    ],
+    "slot": "Turbo",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Needs twin-turbo manifolds"
+    ],
+    "description": "Two small turbos sharing the exhaust flow: each spools fast.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "twin_small",
+    "mods": {
+      "config": "Twin",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.73,
+          "flowMax": 0.19,
+          "inertia": 0.9,
+          "maxRpm": 230000,
+          "prMax": 2.6,
+          "turbineCap": 0.15,
+          "whine": "Small"
+        },
+        {
+          "bearing": "Journal",
+          "effPeak": 0.72,
+          "flowMax": 0.19,
+          "inertia": 0.92,
+          "maxRpm": 230000,
+          "prMax": 2.6,
+          "turbineCap": 0.15,
+          "whine": "Small"
+        }
+      ]
+    },
+    "name": "Parallel Twin Small Turbos",
+    "price": 4600,
+    "pricing": "Flat",
+    "pros": [
+      "Very fast spool",
+      "Two turbos = combined airflow",
+      "Distinct twin whistle"
+    ],
+    "slot": "Turbo",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Expensive",
+      "Needs twin-turbo manifolds"
+    ],
+    "description": "Two medium ball-bearing turbos for serious power.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "twin_medium_bb",
+    "mods": {
+      "config": "Twin",
+      "turbos": [
+        {
+          "bearing": "Ball",
+          "effPeak": 0.77,
+          "flowMax": 0.29,
+          "inertia": 1.4,
+          "maxRpm": 190000,
+          "prMax": 3.1,
+          "turbineCap": 0.23,
+          "whine": "Medium"
+        },
+        {
+          "bearing": "Ball",
+          "effPeak": 0.76,
+          "flowMax": 0.29,
+          "inertia": 1.42,
+          "maxRpm": 190000,
+          "prMax": 3.1,
+          "turbineCap": 0.23,
+          "whine": "Medium"
+        }
+      ]
+    },
+    "name": "Parallel Twin Ball-Bearing Turbos",
+    "price": 9400,
+    "pricing": "Flat",
+    "pros": [
+      "Huge combined airflow",
+      "Ball-bearing response"
+    ],
+    "slot": "Turbo",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Needs a compound manifold",
+      "Complex, heavy, expensive"
+    ],
+    "description": "A small high-pressure turbo feeds into a large low-pressure turbo. Pressure ratios multiply.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "compound_two_stage",
+    "mods": {
+      "config": "Compound",
+      "turbos": [
+        {
+          "bearing": "Ball",
+          "effPeak": 0.74,
+          "flowMax": 0.2,
+          "inertia": 0.8,
+          "maxRpm": 230000,
+          "prMax": 2.2,
+          "stage": "HP",
+          "turbineCap": 0.14,
+          "whine": "Small"
+        },
+        {
+          "bearing": "Journal",
+          "effPeak": 0.77,
+          "flowMax": 0.58,
+          "inertia": 2.6,
+          "maxRpm": 140000,
+          "prMax": 2.6,
+          "stage": "LP",
+          "turbineCap": 0.3,
+          "whine": "Large"
+        }
+      ]
+    },
+    "name": "Compound Two-Stage Turbos",
+    "price": 11800,
+    "pricing": "Flat",
+    "pros": [
+      "Instant low-RPM boost from the small stage",
+      "Huge high-RPM airflow from the large stage",
+      "Very high total pressure ratio"
+    ],
+    "slot": "Turbo",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Limited peak airflow"
+    ],
+    "description": "Movable turbine vanes act like a small turbo at low RPM and a large one at high RPM.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "dturbo_vgt",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.75,
+          "flowMax": 0.26,
+          "inertia": 1.2,
+          "maxRpm": 210000,
+          "prMax": 2.8,
+          "turbineCap": 0.2,
+          "vgt": true,
+          "whine": "Small"
+        }
+      ]
+    },
+    "name": "Variable-Geometry Turbo",
+    "price": 2600,
+    "pricing": "Flat",
+    "pros": [
+      "Little lag",
+      "Broad boost curve"
+    ],
+    "slot": "Turbo",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Laggy on small engines"
+    ],
+    "description": "Heavy-duty VGT for big displacement diesels.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "dturbo_vgt_large",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.76,
+          "flowMax": 0.52,
+          "inertia": 2.4,
+          "maxRpm": 150000,
+          "prMax": 3,
+          "turbineCap": 0.4,
+          "vgt": true,
+          "whine": "Large"
+        }
+      ]
+    },
+    "name": "Large Variable-Geometry Turbo",
+    "price": 4800,
+    "pricing": "Flat",
+    "pros": [
+      "Big airflow with good response"
+    ],
+    "slot": "Turbo",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Heavy lag",
+      "Black smoke while spooling"
+    ],
+    "description": "Huge fixed turbine for maximum airflow. Smoky and laggy until it lights.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "dturbo_fixed_large",
+    "mods": {
+      "config": "Single",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.77,
+          "flowMax": 0.66,
+          "inertia": 3,
+          "maxRpm": 140000,
+          "prMax": 3.4,
+          "turbineCap": 0.54,
+          "whine": "Large"
+        }
+      ]
+    },
+    "name": "Large Fixed-Geometry Race Turbo",
+    "price": 5200,
+    "pricing": "Flat",
+    "pros": [
+      "Maximum single-turbo airflow"
+    ],
+    "slot": "Turbo",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Needs twin-turbo manifolds"
+    ],
+    "description": "One variable-geometry turbo per bank.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "dtwin_vgt",
+    "mods": {
+      "config": "Twin",
+      "turbos": [
+        {
+          "bearing": "Journal",
+          "effPeak": 0.75,
+          "flowMax": 0.27,
+          "inertia": 1.2,
+          "maxRpm": 210000,
+          "prMax": 2.9,
+          "turbineCap": 0.21,
+          "vgt": true,
+          "whine": "Small"
+        },
+        {
+          "bearing": "Journal",
+          "effPeak": 0.74,
+          "flowMax": 0.27,
+          "inertia": 1.22,
+          "maxRpm": 210000,
+          "prMax": 2.9,
+          "turbineCap": 0.21,
+          "vgt": true,
+          "whine": "Small"
+        }
+      ]
+    },
+    "name": "Parallel Twin VGTs",
+    "price": 6200,
+    "pricing": "Flat",
+    "pros": [
+      "Fast response",
+      "Large combined airflow"
+    ],
+    "slot": "Turbo",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Very hot intake air: knock and power loss"
+    ],
+    "description": "Direct pipe from compressor to throttle. Light and quick, but the charge air stays hot.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ic_pipes",
+    "mods": {
+      "airToWater": false,
+      "effectiveness": 0,
+      "pressureDrop": 0.3,
+      "volume": 0.35
+    },
+    "name": "Charge Pipes Only (No Intercooler)",
+    "price": 350,
+    "pricing": "Flat",
+    "pros": [
+      "Fastest boost response",
+      "Cheap"
+    ],
+    "slot": "Intercooler",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Heat-soaks from the engine"
+    ],
+    "description": "Compact core sitting on top of the engine.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ic_topmount",
+    "mods": {
+      "airToWater": false,
+      "effectiveness": 0.55,
+      "pressureDrop": 1,
+      "volume": 0.7
+    },
+    "name": "Top-Mount Intercooler",
+    "price": 700,
+    "pricing": "Flat",
+    "pros": [
+      "Short piping: good response"
+    ],
+    "slot": "Intercooler",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Long piping adds a little lag"
+    ],
+    "description": "Bar-and-plate core in front of the radiator.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ic_fmic",
+    "mods": {
+      "airToWater": false,
+      "effectiveness": 0.75,
+      "pressureDrop": 0.9,
+      "volume": 1.3
+    },
+    "name": "Front-Mount Intercooler",
+    "price": 1100,
+    "pricing": "Flat",
+    "pros": [
+      "Good cooling (75% effective)"
+    ],
+    "slot": "Intercooler",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Most piping volume: noticeable lag"
+    ],
+    "description": "Huge core and 3in piping for big flow.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ic_fmic_large",
+    "mods": {
+      "airToWater": false,
+      "effectiveness": 0.86,
+      "pressureDrop": 0.65,
+      "volume": 2
+    },
+    "name": "Large Front-Mount Intercooler",
+    "price": 1700,
+    "pricing": "Flat",
+    "pros": [
+      "Excellent cooling (86% effective)",
+      "Low pressure drop"
+    ],
+    "slot": "Intercooler",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Adds heat to the engine coolant",
+      "Expensive"
+    ],
+    "description": "Water-cooled core in the intake plenum. Tiny volume, but its heat goes into the cooling system.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "ic_a2w",
+    "mods": {
+      "airToWater": true,
+      "effectiveness": 0.82,
+      "pressureDrop": 0.6,
+      "volume": 0.45
+    },
+    "name": "Air-to-Water Charge Cooler",
+    "price": 2600,
+    "pricing": "Flat",
+    "pros": [
+      "Very effective (82%)",
+      "Smallest volume: sharpest response"
+    ],
+    "slot": "Intercooler",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Small flapper: boost creep on big power",
+      "No solenoid: boost fixed at spring pressure"
+    ],
+    "description": "Integrated flapper with a factory actuator.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "wg_stock",
+    "mods": {
+      "capacity": 0.35,
+      "external": false,
+      "solenoid": false,
+      "spring": 55,
+      "vented": false
+    },
+    "name": "Internal Wastegate (0.55 bar spring)",
+    "price": 0,
+    "pricing": "Flat",
+    "pros": [
+      "Simple"
+    ],
+    "slot": "Wastegate",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Still limited at very high flow"
+    ],
+    "description": "Enlarged wastegate port, 0.7 bar actuator and an electronic boost control solenoid.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "wg_ported_ebc",
+    "mods": {
+      "capacity": 0.5,
+      "external": false,
+      "solenoid": true,
+      "spring": 70,
+      "vented": false
+    },
+    "name": "Ported Internal Wastegate + Boost Solenoid",
+    "price": 650,
+    "pricing": "Flat",
+    "pros": [
+      "ECU boost control",
+      "Less creep"
+    ],
+    "slot": "Wastegate",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "More plumbing"
+    ],
+    "description": "Separate wastegate plumbed back into the downpipe.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "wg_ext44",
+    "mods": {
+      "capacity": 0.72,
+      "external": true,
+      "solenoid": true,
+      "spring": 50,
+      "vented": false
+    },
+    "name": "44 mm External Wastegate (Recirculated)",
+    "price": 1250,
+    "pricing": "Flat",
+    "pros": [
+      "Precise boost control",
+      "No boost creep"
+    ],
+    "slot": "Wastegate",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Very loud"
+    ],
+    "description": "Big wastegate venting straight to atmosphere. Loud, fluttering and gloriously antisocial.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "wg_ext_screamer",
+    "mods": {
+      "capacity": 0.82,
+      "external": true,
+      "solenoid": true,
+      "spring": 50,
+      "vented": true
+    },
+    "name": "50 mm External Wastegate + Screamer Pipe",
+    "price": 1550,
+    "pricing": "Flat",
+    "pros": [
+      "Highest bypass capacity",
+      "Loud wastegate flutter"
+    ],
+    "slot": "Wastegate",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Compressor surge stresses the turbo",
+      "Turbo slows on every lift"
+    ],
+    "description": "Trapped boost reverses through the compressor on lift-off: the classic flutter.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "bov_none",
+    "mods": {
+      "capacity": 0,
+      "kind": "None"
+    },
+    "name": "No Valve (Compressor Surge)",
+    "price": 0,
+    "pricing": "Flat",
+    "pros": [
+      "Turbo flutter sound"
+    ],
+    "slot": "BlowOff",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Subtle sound"
+    ],
+    "description": "Returns pressure to the intake before the compressor: a soft, quiet whoosh.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "bov_recirc",
+    "mods": {
+      "capacity": 0.8,
+      "kind": "Recirculating"
+    },
+    "name": "Factory Recirculating Valve",
+    "price": 0,
+    "pricing": "Flat",
+    "pros": [
+      "Quiet",
+      "Keeps metered air in the system"
+    ],
+    "slot": "BlowOff",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Brief rich stumble on lift-off (metered air lost)"
+    ],
+    "description": "Vents to the air with a sharp 'pssh'.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "bov_vented",
+    "mods": {
+      "capacity": 1,
+      "kind": "Vented"
+    },
+    "name": "Atmospheric Blow-Off Valve",
+    "price": 380,
+    "pricing": "Flat",
+    "pros": [
+      "Loud blow-off sound",
+      "Fast pressure release"
+    ],
+    "slot": "BlowOff",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Middle-ground sound"
+    ],
+    "description": "Recirculates at low boost, vents at high boost.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "bov_hybrid",
+    "mods": {
+      "capacity": 1,
+      "kind": "Hybrid"
+    },
+    "name": "Dual-Port Hybrid Valve",
+    "price": 520,
+    "pricing": "Flat",
+    "pros": [
+      "Good drivability",
+      "Audible at high boost"
+    ],
+    "slot": "BlowOff",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Rich stumble on lift-off"
+    ],
+    "description": "Huge piston valve with a stiff spring: a loud, sharp chirp.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "bov_race",
+    "mods": {
+      "capacity": 1.4,
+      "kind": "Race"
+    },
+    "name": "Large-Bore Race BOV",
+    "price": 690,
+    "pricing": "Flat",
+    "pros": [
+      "Highest venting capacity",
+      "Very loud"
+    ],
+    "slot": "BlowOff",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Most backpressure"
+    ],
+    "description": "Catalytic converter and chambered resonator.",
+    "fitment": "Universal",
+    "fits": "Gas",
+    "id": "pipe_stock",
+    "mods": {
+      "backpressure": 1,
+      "catalyst": "Stock",
+      "diameter": 2.25,
+      "resonator": "Chambered"
+    },
+    "name": "Factory 2.25in Pipe, Cat & Resonator",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quiet, drone-free"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "A little louder"
+    ],
+    "description": "Mandrel-bent 2.5in with a straight-through resonator.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "pipe_25",
+    "mods": {
+      "backpressure": 0.75,
+      "catalyst": "HighFlow",
+      "diameter": 2.5,
+      "resonator": "StraightThrough"
+    },
+    "name": "2.5in Pipe, High-Flow Cat & Resonator",
+    "price": 900,
+    "pricing": "PerEngine",
+    "pros": [
+      "-25% backpressure",
+      "Fuller tone"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 2,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Louder"
+    ],
+    "description": "Large-bore system with a resonator to kill drone.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "pipe_3",
+    "mods": {
+      "backpressure": 0.5,
+      "catalyst": "HighFlow",
+      "diameter": 3,
+      "resonator": "Helmholtz"
+    },
+    "name": "3in Pipe, High-Flow Cat & Resonator",
+    "price": 1400,
+    "pricing": "PerEngine",
+    "pros": [
+      "-50% backpressure",
+      "Deep tone without drone"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Drone",
+      "Raspy"
+    ],
+    "description": "No resonator: raspier, with cabin drone at cruise.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "pipe_3_nores",
+    "mods": {
+      "backpressure": 0.45,
+      "catalyst": "HighFlow",
+      "diameter": 3,
+      "resonator": "None"
+    },
+    "name": "3in Pipe, Resonator Delete",
+    "price": 1100,
+    "pricing": "PerEngine",
+    "pros": [
+      "-55% backpressure",
+      "Raspy, aggressive tone"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 3,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Very loud"
+    ],
+    "description": "Catalyst-free competition pipe for track use.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "pipe_35_race",
+    "mods": {
+      "backpressure": 0.3,
+      "catalyst": "None",
+      "diameter": 3.5,
+      "resonator": "None"
+    },
+    "name": "3.5in Race Pipe (Test Pipe)",
+    "price": 1700,
+    "pricing": "PerEngine",
+    "pros": [
+      "-70% backpressure",
+      "Raw sound",
+      "More overrun crackle"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Very loud",
+      "Overkill for small engines"
+    ],
+    "description": "For big turbos, big diesels and the V12.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "pipe_4_race",
+    "mods": {
+      "backpressure": 0.25,
+      "catalyst": "None",
+      "diameter": 4,
+      "resonator": "None"
+    },
+    "name": "4in Race Pipe",
+    "price": 2200,
+    "pricing": "PerEngine",
+    "pros": [
+      "-75% backpressure",
+      "Deepest tone"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 4,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "High backpressure"
+    ],
+    "description": "Oxidation catalyst and diesel particulate filter. Very quiet, quite restrictive.",
+    "fitment": "Universal",
+    "fits": "Diesel",
+    "id": "pipe_dpf",
+    "mods": {
+      "backpressure": 1.25,
+      "catalyst": "DPF",
+      "diameter": 2.5,
+      "resonator": "Chambered"
+    },
+    "name": "Factory Diesel Pipe with DPF",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Very quiet",
+      "No smoke"
+    ],
+    "slot": "ExhaustPiping",
+    "tier": 1,
+    "visual": {
+      
+    }
+  },
+  {
+    "cons": [
+      "Restrictive"
+    ],
+    "description": "Reflective chambers cancel pulses. Quiet and smooth.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "muffler_stock",
+    "mods": {
+      "attenuation": 15,
+      "backpressure": 1,
+      "highCut": 1600,
+      "kind": "Stock"
+    },
+    "name": "Factory Chambered Muffler",
+    "price": 0,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quiet, refined"
+    ],
+    "slot": "Muffler",
+    "tier": 1,
+    "visual": {
+      "tips": "SingleRound"
+    }
+  },
+  {
+    "cons": [
+      "Heavy",
+      "Muted pops"
+    ],
+    "description": "A bigger chambered case: the quietest option.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "muffler_touring",
+    "mods": {
+      "attenuation": 19,
+      "backpressure": 0.9,
+      "highCut": 1200,
+      "kind": "Touring"
+    },
+    "name": "Large-Case Touring Muffler",
+    "price": 450,
+    "pricing": "PerEngine",
+    "pros": [
+      "Quietest",
+      "Less restrictive than stock"
+    ],
+    "slot": "Muffler",
+    "tier": 1,
+    "visual": {
+      "caseScale": 1.3,
+      "tips": "DualRound"
+    }
+  },
+  {
+    "cons": [
+      "Louder"
+    ],
+    "description": "Perforated core wrapped in packing: louder and freer-flowing.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "muffler_perf",
+    "mods": {
+      "attenuation": 9,
+      "backpressure": 0.6,
+      "highCut": 3400,
+      "kind": "Performance"
+    },
+    "name": "Performance Absorptive Muffler",
+    "price": 650,
+    "pricing": "PerEngine",
+    "pros": [
+      "-40% backpressure",
+      "Sporty tone"
+    ],
+    "slot": "Muffler",
+    "tier": 2,
+    "visual": {
+      "tips": "DualRound"
+    }
+  },
+  {
+    "cons": [
+      "Loud"
+    ],
+    "description": "Open perforated core with minimal packing.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "muffler_straight",
+    "mods": {
+      "attenuation": 5,
+      "backpressure": 0.35,
+      "highCut": 6500,
+      "kind": "StraightThrough"
+    },
+    "name": "Straight-Through Muffler",
+    "price": 780,
+    "pricing": "PerEngine",
+    "pros": [
+      "-65% backpressure",
+      "Aggressive tone",
+      "Pronounced crackles"
+    ],
+    "slot": "Muffler",
+    "tier": 3,
+    "visual": {
+      "tips": "QuadRound"
+    }
+  },
+  {
+    "cons": [
+      "Very loud",
+      "Expensive"
+    ],
+    "description": "Thin-wall titanium race can with burnt tips.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "muffler_titanium",
+    "mods": {
+      "attenuation": 6,
+      "backpressure": 0.3,
+      "highCut": 5200,
+      "kind": "Titanium"
+    },
+    "name": "Titanium Race Muffler",
+    "price": 2400,
+    "pricing": "PerEngine",
+    "pros": [
+      "-70% backpressure",
+      "Sharp metallic rasp",
+      "Light"
+    ],
+    "slot": "Muffler",
+    "tier": 4,
+    "visual": {
+      "tips": "TitaniumBurnt"
+    }
+  },
+  {
+    "cons": [
+      "Extremely loud",
+      "Harsh"
+    ],
+    "description": "No muffler at all. Substantially louder and rawer, with fully exposed combustion.",
+    "fitment": "Universal",
+    "fits": "All",
+    "id": "muffler_delete",
+    "mods": {
+      "attenuation": 0,
+      "backpressure": 0.1,
+      "highCut": 16000,
+      "kind": "Delete"
+    },
+    "name": "Muffler Delete (Straight Pipe)",
+    "price": 150,
+    "pricing": "PerEngine",
+    "pros": [
+      "Least backpressure",
+      "Maximum volume and crackle"
+    ],
+    "slot": "Muffler",
+    "tier": 2,
+    "visual": {
+      "tips": "Straight"
+    }
+  }
+]
