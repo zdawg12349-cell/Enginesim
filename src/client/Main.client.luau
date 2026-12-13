@@ -30,6 +30,7 @@ local app = App.new({
 	serverNow = function()
 		return Workspace:GetServerTimeNow()
 	end,
+	isStudio = RunService:IsStudio(),
 })
 
 app:connect()

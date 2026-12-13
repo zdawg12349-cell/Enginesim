@@ -20,6 +20,7 @@ local StationController = require(Client.Controllers.StationController)
 local InputController = require(Client.Controllers.InputController)
 local CameraController = require(Client.Controllers.CameraController)
 local EffectsController = require(Client.Controllers.EffectsController)
+local AudioController = require(Client.Audio.AudioController)
 
 local App = {}
 App.__index = App
@@ -31,6 +32,7 @@ export type Options = {
 	camera: Camera,
 	playerGui: PlayerGui,
 	serverNow: () -> number,
+	isStudio: boolean?,
 }
 
 export type Modes = {
@@ -70,6 +72,13 @@ function App.new(options: Options)
 		parent = options.parent,
 		reducedMotion = reducedMotion,
 	})
+	local audio = AudioController.new({
+		stations = stations,
+		state = state,
+		camera = options.camera,
+		parent = options.parent,
+		isStudio = options.isStudio,
+	})
 	-- Set by the interface: whether a screen point is over a panel (the
 	-- orbit camera ignores drags that start there).
 	local guiHit: { fn: ((Vector2) -> boolean)? } = { fn = nil }
@@ -89,6 +98,7 @@ function App.new(options: Options)
 		input = input,
 		stations = stations,
 		effects = effects,
+		audio = audio,
 		cameraController = cameraController,
 		guiHit = guiHit,
 		camera = options.camera,
@@ -121,6 +131,7 @@ export type App = typeof(App.new(...))
 function App.connect(self: App)
 	self.stations:bind()
 	self.effects:bind()
+	self.audio:bind()
 	self.cameraController:bind()
 	local events = self.remotes.events
 	local state = self.state
@@ -349,6 +360,7 @@ function App.step(self: App, dt: number)
 	local focus = self.camera.CFrame.Position
 	self.stations:step(dt, focus)
 	self.effects:step(dt)
+	self.audio:step(dt)
 	local inspected = self:inspectedStation()
 	-- Keep following the focused part as the engine changes (rebuilt,
 	-- exploded) without overriding the player's zoom and angle.

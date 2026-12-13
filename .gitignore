@@ -10,3 +10,6 @@ __pycache__/
 tools/audio/out/*.wav
 tools/audio/.cache/
 .DS_Store
+
+# Audio masters (regenerate with tools/audio/synth.py --wav)
+assets/audio/*.wav
