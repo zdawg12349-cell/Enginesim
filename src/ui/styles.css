@@ -1415,6 +1415,7 @@ select {
   --rail: 0px;
   --nav-h: calc(56px + env(safe-area-inset-bottom));
   --left: 0px;
+  --gauges-w: min(250px, calc(100vw - 12px));
 }
 
 .ui.compact.sheet-open {
@@ -1553,7 +1554,7 @@ select {
 .ui.compact .gauges {
   top: calc(max(6px, env(safe-area-inset-top)) + 64px);
   right: 6px;
-  width: min(250px, calc(100vw - 12px));
+  width: var(--gauges-w);
   padding: 8px 10px;
   gap: 5px;
 }
@@ -1605,13 +1606,28 @@ select {
   top: calc(max(10px, env(safe-area-inset-top)) + 136px);
 }
 
+.hud.visiting .toasts {
+  top: calc(max(10px, env(safe-area-inset-top)) + 98px);
+}
+
+/* Below the visitor bar, which is taller with touch-sized buttons. */
 .ui.compact .hud.visiting .gauges {
-  top: calc(max(6px, env(safe-area-inset-top)) + 112px);
+  top: calc(max(6px, env(safe-area-inset-top)) + 130px);
+}
+
+/* Small screens: toasts start below the visitor bar, and keep to the left
+   of the gauges while those show (at least 124px wide on tiny screens). */
+.ui.compact .hud.visiting .toasts {
+  top: calc(max(6px, env(safe-area-inset-top)) + 130px);
+}
+
+.ui.compact .hud.gauges-on .toasts {
+  right: min(calc(var(--gauges-w) + 14px), calc(100vw - 132px));
 }
 
 @media (max-width: 420px) {
-  .ui.compact .gauges {
-    width: 200px;
+  .ui.compact {
+    --gauges-w: 200px;
   }
 
   .ui.compact .readouts {
@@ -1620,6 +1636,87 @@ select {
 
   .ui.compact .meter-label {
     width: 48px;
+  }
+}
+
+@media (max-width: 340px) {
+  .ui.compact {
+    --gauges-w: 180px;
+  }
+}
+
+/* Landscape phones are short, so the HUD goes in columns: the gauges on the
+   left under the top bar, the touch controls on the right edge, and the
+   visitor bar, toasts and hint between them. */
+@media (orientation: landscape) and (max-height: 540px) {
+  .ui.compact .hud {
+    --touch-room: 0px;
+    --gauge-room: 0px;
+  }
+
+  .ui.compact .hud.pedal-on {
+    --touch-room: 190px;
+  }
+
+  .ui.compact .hud.gauges-on {
+    --gauge-room: calc(var(--gauges-w) + 8px);
+  }
+
+  /* The state classes repeat the portrait selectors so these win. */
+  .ui.compact .hud .gauges,
+  .ui.compact .hud.visiting .gauges {
+    top: calc(max(6px, env(safe-area-inset-top)) + 34px);
+    left: max(6px, env(safe-area-inset-left));
+    right: auto;
+  }
+
+  .ui.compact .hud .hud-visitor,
+  .ui.compact .hud .toasts,
+  .ui.compact .hud.gauges-on .toasts,
+  .ui.compact .hud .hud-hint,
+  .ui.compact .hud.pedal-on .hud-hint {
+    left: calc(max(6px, env(safe-area-inset-left)) + var(--gauge-room) + 2px);
+    right: calc(var(--touch-room) + 8px);
+  }
+
+  .ui.compact .hud .hud-visitor,
+  .ui.compact .hud .toasts {
+    top: calc(max(6px, env(safe-area-inset-top)) + 34px);
+  }
+
+  .ui.compact .hud.visiting .toasts {
+    top: calc(max(6px, env(safe-area-inset-top)) + 100px);
+  }
+
+  /* Room for two toasts above the buttons: show the newest two. */
+  .ui.compact .toast:nth-last-child(n + 3) {
+    display: none;
+  }
+
+  /* The side sheet covers the left: keep these beside it. */
+  .ui.compact.sheet-open .hud .hud-visitor,
+  .ui.compact.sheet-open .hud .toasts {
+    left: calc(min(440px, 56vw) + 8px);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 720px) {
+  .ui.compact {
+    --gauges-w: 220px;
+  }
+}
+
+/* Too narrow for the hint between the gauges and the pedal; the pedal and
+   LAUNCH are labelled. */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 600px) {
+  .ui.compact .hud.gauges-on.pedal-on .hud-hint {
+    display: none;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .ui.compact .pedal {
+    height: 160px;
   }
 }
 

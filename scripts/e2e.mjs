@@ -107,6 +107,33 @@ async function shot(page, name) {
   await page.screenshot({ path: join(shots, `${name}.png`) });
 }
 
+/** Pairs of HUD parts that overlap on screen. Toasts may pass over the hint. */
+async function hudClashes(page) {
+  return page.evaluate(() => {
+    const parts = [".hud-top", ".hud-visitor", ".toast", ".gauges", ".hud-hint", ".modes", ".touch-controls"];
+    const boxes = [];
+    for (const sel of parts) {
+      for (const el of document.querySelectorAll(sel)) {
+        if (el.closest(".hidden")) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && getComputedStyle(el).display !== "none") boxes.push({ sel, r });
+      }
+    }
+    const out = new Set();
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i];
+        const b = boxes[j];
+        if (a.sel === b.sel) continue;
+        const pair = [a.sel, b.sel].sort().join(" x ");
+        if (pair === ".hud-hint x .toast") continue;
+        if (a.r.left < b.r.right && b.r.left < a.r.right && a.r.top < b.r.bottom && b.r.top < a.r.bottom) out.add(pair);
+      }
+    }
+    return [...out];
+  });
+}
+
 const telemetry = (page) => page.evaluate(() => window.engineWorkshop.state.telemetry() ?? null);
 
 // ---------------------------------------------------------------------------
@@ -191,6 +218,8 @@ async function desktop(browser) {
     throttle: document.querySelector('[data-name="Throttle"] .meter-value').textContent,
   }));
   await shot(page, "desktop-04-revving");
+  const desktopClashes = await hudClashes(page);
+  check(desktopClashes.length === 0, "nothing on the HUD overlaps while revving beside an open panel", desktopClashes);
   await page.keyboard.up("w");
   check(revving && revving.throttle > 0.9, "W opens the throttle", revving && revving.throttle);
   check(revving && revving.rpm > (idle?.rpm ?? 0) + 1500, "engine revs up", revving && Math.round(revving.rpm));
@@ -399,6 +428,8 @@ async function desktop(browser) {
   await waitFor(page, () => window.engineWorkshop.game.focus === "visitor", undefined, 3000);
   await page.waitForTimeout(800);
   await shot(page, "desktop-09-visitor");
+  const visitorClashes = await hudClashes(page);
+  check(visitorClashes.length === 0, "nothing on the HUD overlaps on the visitor stand", visitorClashes);
   await page.click(`.hud-visitor ${byName("LeaveVisitor")}`);
   const left = await waitFor(page, () => window.engineWorkshop.game.visitor === undefined && window.engineWorkshop.game.focus === "own", undefined, 3000);
   check(left, "Leave clears the visitor stand");
@@ -510,6 +541,8 @@ async function phone(browser) {
   const running = await waitFor(page, () => window.engineWorkshop.state.telemetry()?.running === true, undefined, 20000);
   check(running, "engine starts from a tap");
   await page.waitForTimeout(1200);
+  const portraitClashes = await hudClashes(page);
+  check(portraitClashes.length === 0, "nothing on the HUD overlaps while running (portrait, with toasts)", portraitClashes);
   const pedalBox = await page.evaluate(() => {
     const el = document.querySelector('[data-name="Pedal"]');
     const r = el.getBoundingClientRect();
@@ -549,6 +582,23 @@ async function phone(browser) {
 
   await page.setViewportSize({ width: 844, height: 390 });
   await page.waitForTimeout(500);
+  const landscapeClashes = await hudClashes(page);
+  check(landscapeClashes.length === 0, "nothing on the HUD overlaps while running (landscape)", landscapeClashes);
+  // The visitor stand adds a bar and its own gauges.
+  const visitorRunning = await page.evaluate(async () => {
+    const g = window.engineWorkshop.game;
+    const code = g.request("ShareCode").data;
+    const loaded = g.request("LoadShareCode", { code }).ok && g.request("Focus", { focus: "visitor" }).ok;
+    return loaded && g.request("StartEngine").ok;
+  });
+  const visitorTurning = visitorRunning && (await waitFor(page, () => window.engineWorkshop.state.telemetry()?.running === true, undefined, 20000));
+  await page.waitForTimeout(800);
+  const visitorClashes = await hudClashes(page);
+  check(visitorTurning && visitorClashes.length === 0, "nothing on the HUD overlaps on the visitor stand (landscape)", { visitorTurning, visitorClashes });
+  await shot(page, "phone-04-landscape-visitor");
+  const left = await page.evaluate(() => window.engineWorkshop.game.request("LeaveVisitor").ok);
+  check(left, "leaves the visitor stand");
+  await page.waitForTimeout(300);
   await page.tap(byName("Nav_dyno"));
   await page.waitForSelector('.sheet[data-panel="dyno"]:not(.hidden)');
   await page.waitForTimeout(400);
@@ -557,7 +607,7 @@ async function phone(browser) {
     return { left: r.left, width: r.width, top: r.top, w: innerWidth };
   });
   check(side.left === 0 && side.width < side.w * 0.6 && side.top <= 1, "landscape phones get a side sheet", side);
-  await shot(page, "phone-04-landscape");
+  await shot(page, "phone-05-landscape-sheet");
 
   check(problems.length === 0, "no page or console errors (phone)", problems.slice(0, 5).join(" | "));
   await context.close();

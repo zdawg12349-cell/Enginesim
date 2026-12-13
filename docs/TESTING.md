@@ -76,14 +76,14 @@ npx playwright install chromium
 ```
 
 WebGL runs in software (SwiftShader), so no GPU is needed. A full run takes
-about 10 to 20 minutes, most of it in the every-engine section. It prints one
+about 10 minutes, most of it in the every-engine section. It prints one
 line for each check and fails (exit code 1) on any failed check, uncaught
 page error or console error. Screenshots go to `test-results/e2e/`.
 
 | Section | Checks |
 | --- | --- |
-| Desktop (1400 × 860) | Start-up without errors. Sound starts after the first click. *Assemble* in the Checklist and fast-forward to a complete engine. Start the engine, rev it with W and the digit keys, and use the on-screen pedal. A dyno pull from the Dyno panel: valid, a sensible power figure, a payout, a drawn curve and an Overall board entry. A factory-ECU tune change, and a locked setting that explains itself. Buy and install the standalone ECU at its exact price. The map editor: unlocked cells, drag selection, and a nudge that changes only the selected cells. Parts preview, paint, a share code loaded onto the visitor stand and back, units, save export (a JSON download), every panel, Esc, the view-mode keys, and progress surviving a reload. |
-| Phone (iPhone 13) | Portrait: the compact layout, bottom bar and sheet, the touch pedal on by default, assembling, Start, a real touch slide on the pedal that revs the engine, releasing it, and holding LAUNCH. Landscape: the side sheet. |
+| Desktop (1400 × 860) | Start-up without errors. Sound starts after the first click. *Assemble* in the Checklist and fast-forward to a complete engine. Start the engine, rev it with W and the digit keys, and use the on-screen pedal. Nothing on the HUD overlaps while revving beside an open panel, or on the visitor stand. A dyno pull from the Dyno panel: valid, a sensible power figure, a payout, a drawn curve and an Overall board entry. A factory-ECU tune change, and a locked setting that explains itself. Buy and install the standalone ECU at its exact price. The map editor: unlocked cells, drag selection, and a nudge that changes only the selected cells. Parts preview, paint, a share code loaded onto the visitor stand and back, units, save export (a JSON download), every panel, Esc, the view-mode keys, and progress surviving a reload. |
+| Phone (iPhone 13) | Portrait: the compact layout, bottom bar and sheet, the touch pedal on by default, assembling, Start, a real touch slide on the pedal that revs the engine, releasing it, and holding LAUNCH. Landscape: the side sheet. In both orientations, and on the visitor stand, the top bar, visitor bar, toasts, gauges, hint, buttons and touch controls do not overlap (toasts may pass over the hint). |
 | Every engine | Each of the 17 engines is bought, assembled stock, started and revved. Its sound has at least three active layers, a screenshot is taken, and a dyno pull is valid. |
 | Without WebGL | The page shows a message in place of the 3D view, and the menus still work. |
 

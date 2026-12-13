@@ -368,7 +368,10 @@ export class Hud {
 
     // Gauges for the engine on the stand while it turns.
     const turning = t !== undefined && (t.running || t.cranking || t.rpm > 30);
-    this.gauges.classList.toggle("hidden", !turning || this.covered());
+    const showGauges = turning && !this.covered();
+    this.gauges.classList.toggle("hidden", !showGauges);
+    // Lets the layout keep toasts clear of the gauges while they show.
+    this.el.classList.toggle("gauges-on", showGauges);
     if (turning && t && info) {
       const engine = info.engine;
       const redline = engine.redline;
