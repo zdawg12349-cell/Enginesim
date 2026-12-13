@@ -330,6 +330,11 @@ describe("panel helpers", () => {
     expect(metric.Coolant).toBe("90 °C");
     expect(imperial.Coolant).toBe("194 °F");
     expect(Fmt.powerShort(145.6)).toBe("146 hp");
+    // The simulation reports lambda 99 when no fuel is injected.
+    expect(Fmt.lambda(99, true)).toBe("No fuel (cut)");
+    expect(Fmt.lambdaShort(99)).toBe("cut");
+    expect(Fmt.lambdaShort(0.92)).toBe("λ 0.92");
+    expect(Fmt.lambda(1, false)).toBe("λ 1.00 (14.7:1)");
   });
 
   it("builds dyno curves and finds their peaks", () => {

@@ -25,6 +25,12 @@ export function power(hp: number, units?: UnitSystem): string {
   return `${v.toFixed(1)} hp (${(v / Units.KW_TO_HP).toFixed(0)} kW)`;
 }
 
+/** Lambda for tight spaces (the HUD). */
+export function lambdaShort(value: number): string {
+  if (!Number.isFinite(value)) return "—";
+  return value >= NO_FUEL_LAMBDA ? "cut" : `λ ${value.toFixed(2)}`;
+}
+
 /** Whole horsepower, for tight spaces (the HUD). */
 export function powerShort(hp: number): string {
   return `${Math.round(finite(hp))} hp`;
@@ -65,8 +71,12 @@ export function pressureBar(bar: number, units?: UnitSystem): string {
 }
 
 /** Lambda with the gasoline AFR equivalent. */
+/** The simulation reports lambda 99 for a cycle with no fuel injected (fuel cut). */
+export const NO_FUEL_LAMBDA = 50;
+
 export function lambda(value: number, diesel?: boolean): string {
   const v = finite(value);
+  if (v >= NO_FUEL_LAMBDA) return "No fuel (cut)";
   if (diesel) return `λ ${v.toFixed(2)}`;
   return `λ ${v.toFixed(2)} (${(v * 14.7).toFixed(1)}:1)`;
 }

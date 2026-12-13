@@ -563,6 +563,99 @@ async function phone(browser) {
   await context.close();
 }
 
+async function everyEngine(browser) {
+  console.log("Every engine (build, start, rev, dyno, sound, 3D)");
+  const context = await browser.newContext({ viewport: { width: 1200, height: 760 } });
+  const page = await context.newPage();
+  const problems = watch(page, "engines");
+  await page.goto(url("profile=e2e-engines&debug=1"));
+  await page.waitForFunction(() => window.engineWorkshop !== undefined, undefined, { timeout: 20000 });
+  await page.mouse.click(700, 300);
+  await waitFor(page, () => window.engineWorkshop.audio?.status().state === "ready", undefined, 45000);
+  await page.evaluate(() => {
+    // Enough money and history to buy every engine, the special included.
+    const p = window.engineWorkshop.game.profile;
+    p.money = 50_000_000;
+    p.stats.bestHp = 5000;
+    p.stats.buildsCompleted = 50;
+  });
+  const all =JSON.parse(readFileSync(join(root, "src", "data", "generated", "engines.json"), "utf8")).map((e) => e.id);
+  check(all.length === 17, "17 engines in the data", all.length);
+  for (const id of all) {
+    const prepared = await page.evaluate((id) => {
+      const ew = window.engineWorkshop;
+      const g = ew.game;
+      if (ew.state.dyno) g.request("AbortDyno");
+      g.request("StopEngine");
+      // The workshop keeps up to 8 builds: clear out the earlier ones.
+      for (const buildId of [...g.profile.buildOrder]) {
+        if (buildId !== g.profile.activeBuild) {
+          const removed = g.request("DeleteBuild", { buildId });
+          if (!removed.ok) return { ok: false, step: "delete old build", reason: removed.reason };
+        }
+      }
+      if (!g.profile.ownedEngines[id]) {
+        const bought = g.request("BuyEngine", { engineId: id });
+        if (!bought.ok) return { ok: false, step: "buy", reason: bought.reason };
+      }
+      const made = g.request("NewBuild", { engineId: id });
+      if (!made.ok) return { ok: false, step: "new build", reason: made.reason };
+      const assembled = g.request("AssembleStock");
+      if (!assembled.ok) return { ok: false, step: "assemble", reason: assembled.reason };
+      for (let i = 0; i < 20000 && g.hasWork(); i++) g.tick(1);
+      const started = g.request("StartEngine");
+      if (!started.ok) return { ok: false, step: "start", reason: started.reason };
+      return { ok: true };
+    }, id);
+    if (!check(prepared.ok, `${id}: bought, assembled and started`, prepared)) continue;
+    const idle = await waitFor(page, () => {
+      const t = window.engineWorkshop.state.telemetry();
+      return t?.running === true && t.rpm > 400;
+    }, undefined, 20000);
+    // Rev it through the real input path (keyboard), then let the sound settle.
+    await page.focus(".stage-canvas");
+    await page.keyboard.down("w");
+    await page.waitForTimeout(900);
+    const rev = await telemetry(page);
+    const layers = await page.evaluate(() => window.engineWorkshop.audio?.playing().length ?? 0);
+    await page.keyboard.up("w");
+    await page.waitForTimeout(300);
+    await page.evaluate(() => window.engineWorkshop.stage.resetCamera());
+    await page.waitForTimeout(600);
+    await shot(page, `engine-${id}`);
+    check(idle && rev && rev.rpm > 1500, `${id}: idles and revs`, rev && Math.round(rev.rpm));
+    check(layers >= 3, `${id}: engine sound plays`, layers);
+    const result = await page.evaluate(() => {
+      const ew = window.engineWorkshop;
+      const g = ew.game;
+      const started = g.request("RunDyno");
+      if (!started.ok) return { ok: false, reason: started.reason };
+      for (let i = 0; i < 60 * 240; i++) {
+        g.tick(1 / 60);
+        ew.state.step(1 / 60);
+        if (ew.state.lastDyno?.result && !ew.state.dyno) break;
+      }
+      const r = ew.state.lastDyno?.result;
+      return r ? { ok: r.valid, reason: r.reason, hp: Math.round(r.summary?.peakHp ?? 0), tq: Math.round(r.summary?.peakTorque ?? 0), failure: r.failure } : { ok: false, reason: "no result" };
+    });
+    check(result.ok && result.hp > 50, `${id}: valid dyno pull`, result);
+    // Stop and let it spin down: the game refuses work on a turning engine.
+    const stopped = await page.evaluate(() => {
+      const ew = window.engineWorkshop;
+      ew.game.request("StopEngine");
+      for (let i = 0; i < 30 * 30; i++) {
+        ew.game.tick(1 / 30);
+        const t = ew.state.telemetry();
+        if (!t || (!t.running && !t.cranking && t.rpm < 1)) return true;
+      }
+      return false;
+    });
+    check(stopped, `${id}: stops and spins down`);
+  }
+  check(problems.length === 0, "no page or console errors (every engine)", problems.slice(0, 5).join(" | "));
+  await context.close();
+}
+
 async function noWebgl(browser) {
   console.log("Without WebGL");
   const context = await browser.newContext({ viewport: { width: 1100, height: 700 } });
@@ -590,6 +683,7 @@ const browser = await chromium.launch({ args: ARGS });
 try {
   await desktop(browser);
   await phone(browser);
+  await everyEngine(browser);
   await noWebgl(browser);
 } catch (err) {
   failures += 1;

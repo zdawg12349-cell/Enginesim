@@ -396,7 +396,7 @@ export class Hud {
       g.readouts.Oil.style.color = t.oil > 135 ? colors.danger : "";
       g.readouts.EGT.textContent = Fmt.temp(t.egt, units);
       g.readouts.EGT.style.color = t.egt > 950 ? colors.danger : "";
-      g.readouts.Mixture.textContent = `λ ${Number.isFinite(t.lambda) ? t.lambda.toFixed(2) : "—"}`;
+      g.readouts.Mixture.textContent = Fmt.lambdaShort(t.lambda);
       g.readouts.Mixture.title = Fmt.lambda(t.lambda, engine.fuel === "Diesel");
       const lights = indicators(t);
       const key = lights.map((l) => l.key).join(",");
