@@ -713,6 +713,49 @@ function EngineView.setVisible(_self: View, entry: Entry, visible: boolean)
 	entry.dirty = true
 end
 
+-- Engine-space bounding box of a set of entries' parts at their home poses.
+local function entryBounds(entries: { Entry }): (Vector3?, Vector3?)
+	local lo: Vector3? = nil
+	local hi: Vector3? = nil
+	for _, entry in entries do
+		for _, part in entry.build.parts do
+			local home = entry.build.home[part]
+			if home then
+				local half = part.Size.Magnitude / 2
+				local p = home.Position
+				local a = p - Vector3.new(half, half, half)
+				local b = p + Vector3.new(half, half, half)
+				lo = if lo then lo:Min(a) else a
+				hi = if hi then hi:Max(b) else b
+			end
+		end
+	end
+	return lo, hi
+end
+
+-- World-space centre and radius of a slot's parts (camera focus), or of the
+-- whole engine when slot is nil. nil when there is nothing to frame.
+function EngineView.focusOf(self: View, slot: string?): (Vector3?, number)
+	local list: { Entry } = {}
+	if slot then
+		local entry = self.entries[slot]
+		if entry then
+			table.insert(list, entry)
+		end
+	else
+		for _, entry in self.entries do
+			table.insert(list, entry)
+		end
+	end
+	local lo, hi = entryBounds(list)
+	if not lo or not hi then
+		return nil, 0
+	end
+	local center = (lo + hi) / 2
+	local radius = (hi - lo).Magnitude / 2
+	return (self.mount * self.rock * CFrame.new(center)).Position, radius
+end
+
 -- Workbench top in engine space (where parts are picked up and set down).
 function EngineView.benchCFrame(self: View): CFrame
 	local bench = self.options.bench

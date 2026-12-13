@@ -427,7 +427,7 @@ local function buildBay(root: Model, index: number): Model
 		collide = false,
 	})
 	engineStand(m, bay)
-	workbench(m, bay * CFrame.new(-12, 0, 16))
+	workbench(m, bay * WorkshopLayout.BENCH_OFFSET)
 	toolChest(m, bay * CFrame.new(12, 0, 15))
 	shelving(m, bay * CFrame.new(18, 0, 4) * CFrame.Angles(0, math.rad(-90), 0), index)
 	tireStack(m, bay * CFrame.new(-18, 0, 4), 2 + index % 3)

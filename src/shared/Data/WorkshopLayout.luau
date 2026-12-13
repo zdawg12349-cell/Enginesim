@@ -40,6 +40,15 @@ function WorkshopLayout.standCFrame(bayIndex: number): CFrame
 	return bay * CFrame.new(0, WorkshopLayout.STAND_HEIGHT, 4) * CFrame.Angles(0, math.rad(90), 0)
 end
 
+-- Workbench of a bay (bay-local placement of the bench model) and the top
+-- surface where parts wait before they are installed.
+WorkshopLayout.BENCH_OFFSET = CFrame.new(-12, 0, 16)
+WorkshopLayout.BENCH_TOP_HEIGHT = 3.65
+
+function WorkshopLayout.benchTop(bayIndex: number): CFrame
+	return bays[bayIndex] * WorkshopLayout.BENCH_OFFSET * CFrame.new(0, WorkshopLayout.BENCH_TOP_HEIGHT, 0)
+end
+
 -- Dyno cell at the +X end of the building.
 WorkshopLayout.DYNO_CELL = CFrame.new(96, 0, 0) * CFrame.Angles(0, math.rad(-90), 0)
 WorkshopLayout.SPAWN = CFrame.new(-96, 0.5, 0)
