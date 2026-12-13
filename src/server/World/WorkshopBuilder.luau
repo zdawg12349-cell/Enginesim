@@ -248,18 +248,19 @@ local function engineStand(parent: Instance, bay: CFrame)
 		color = COLORS.stand,
 		material = Enum.Material.Metal,
 	})
-	-- Upright post with the rotating mount head.
+	-- Upright post with the rotating mount head. The engine bolts to it by
+	-- its rear (bellhousing) face, which points along the bay's +X.
 	part(stand, {
 		name = "Post",
 		size = Vector3.new(0.7, WorkshopLayout.STAND_HEIGHT - 0.6, 0.7),
-		cframe = base * CFrame.new(-3.2, (WorkshopLayout.STAND_HEIGHT + 0.6) / 2, 0),
+		cframe = base * CFrame.new(WorkshopLayout.STAND_POST_X, (WorkshopLayout.STAND_HEIGHT + 0.6) / 2, 0),
 		color = COLORS.stand,
 		material = Enum.Material.Metal,
 	})
 	part(stand, {
 		name = "MountHead",
 		size = Vector3.new(1.2, 1.4, 1.4),
-		cframe = base * CFrame.new(-3.2, WorkshopLayout.STAND_HEIGHT, 0),
+		cframe = base * CFrame.new(WorkshopLayout.STAND_POST_X, WorkshopLayout.STAND_HEIGHT, 0),
 		color = COLORS.darkSteel,
 		material = Enum.Material.Metal,
 	})

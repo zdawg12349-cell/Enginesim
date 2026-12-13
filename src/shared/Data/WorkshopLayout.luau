@@ -10,6 +10,12 @@ WorkshopLayout.SIZE = Vector3.new(220, 34, 140)
 WorkshopLayout.BAY_COUNT = 8
 WorkshopLayout.BAY_SIZE = Vector3.new(44, 0, 38)
 WorkshopLayout.STAND_HEIGHT = 4.2 -- crank centreline above the bay floor
+-- Stand post offset along the bay's X axis. Engine model space (see
+-- Engine/EngineGeometry) has the crank along Z with the rear at +Z, which the
+-- stand frame maps to the bay's +X, so the rear face meets the post's mount
+-- head and the exhaust side (+X) faces the aisle.
+WorkshopLayout.STAND_POST_X = 3.2
+WorkshopLayout.MOUNT_FACE_Z = WorkshopLayout.STAND_POST_X - 0.6 -- mount head face, engine model space
 WorkshopLayout.METRES_PER_STUD = 0.2
 
 -- Bays: two rows of four facing a central aisle. Each bay CFrame sits on the
@@ -26,7 +32,9 @@ for i = 1, WorkshopLayout.BAY_COUNT do
 end
 WorkshopLayout.BAYS = bays
 
--- Engine stand mount point (crank axis along the bay's right vector).
+-- Engine stand mount point: the engine model's origin (crank centreline,
+-- mid-length). Model +Z (rear) maps to the bay's +X, model +X (exhaust side)
+-- to the bay's -Z, toward the aisle.
 function WorkshopLayout.standCFrame(bayIndex: number): CFrame
 	local bay = bays[bayIndex]
 	return bay * CFrame.new(0, WorkshopLayout.STAND_HEIGHT, 4) * CFrame.Angles(0, math.rad(90), 0)
