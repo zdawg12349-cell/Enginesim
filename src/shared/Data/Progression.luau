@@ -71,6 +71,40 @@ function Progression.dayNumber(unixTime: number): number
 	return math.floor(unixTime / 86400)
 end
 
+-- Daily reward state for a profile at `now` (server time): whether today's
+-- reward can be claimed, the streak it would continue and its amount.
+function Progression.dailyStatus(profile: any, now: number): { [string]: any }
+	local today = Progression.dayNumber(now)
+	local last = profile.daily.lastClaimDay
+	local canClaim = last ~= today
+	local streak = if last == today - 1
+		then profile.daily.streak + 1
+		elseif last == today then profile.daily.streak
+		else 1
+	return {
+		canClaim = canClaim,
+		nextStreak = streak,
+		reward = Progression.dailyReward(streak),
+		secondsUntilReset = (today + 1) * 86400 - now,
+	}
+end
+
+-- Whether a profile may buy an engine: (unlocked, reason).
+function Progression.engineUnlocked(profile: any, engine: any): (boolean, string?)
+	local unlock = engine.unlock
+	if not unlock then
+		return true, nil
+	end
+	local stats = profile.stats or {}
+	if unlock.minBestHp and (stats.bestHp or 0) < unlock.minBestHp then
+		return false, unlock.text
+	end
+	if unlock.minBuildsCompleted and (stats.buildsCompleted or 0) < unlock.minBuildsCompleted then
+		return false, unlock.text
+	end
+	return true, nil
+end
+
 Progression.PLAYTIME_INTERVAL = 15 * 60
 Progression.PLAYTIME_REWARD = 600
 
@@ -474,6 +508,153 @@ end
 function Progression.paintColor(id: string): Color3
 	local entry = Progression.paintById[id] or Progression.paintById.Natural
 	return Color3.fromRGB(entry.rgb[1], entry.rgb[2], entry.rgb[3])
+end
+
+--------------------------------------------------------------------------------
+-- Bay look (workshop customisation). Each option is bought once and can then
+-- be switched back to for free; the first option of each list is free. The
+-- server applies the look to the player's bay (floor, back wall, light).
+--------------------------------------------------------------------------------
+export type WorkshopOption = {
+	id: string,
+	name: string,
+	price: number,
+	material: string, -- Enum.Material item name (floor / wall)
+	rgb: { number },
+	reflectance: number?,
+	brightness: number?, -- lighting only
+}
+
+Progression.WORKSHOP_KEYS = { "floor", "walls", "lighting" }
+Progression.WORKSHOP_LABELS = { floor = "Bay floor", walls = "Back wall", lighting = "Lighting" }
+Progression.WORKSHOP = {
+	floor = {
+		{
+			id = "Concrete",
+			name = "Sealed concrete",
+			price = 0,
+			material = "Concrete",
+			rgb = { 70, 74, 80 },
+			reflectance = 0.04,
+		},
+		{
+			id = "Epoxy",
+			name = "Grey epoxy",
+			price = 1500,
+			material = "SmoothPlastic",
+			rgb = { 92, 98, 106 },
+			reflectance = 0.12,
+		},
+		{
+			id = "RedEpoxy",
+			name = "Red epoxy",
+			price = 2500,
+			material = "SmoothPlastic",
+			rgb = { 128, 30, 34 },
+			reflectance = 0.12,
+		},
+		{
+			id = "DiamondPlate",
+			name = "Diamond plate",
+			price = 4000,
+			material = "DiamondPlate",
+			rgb = { 150, 154, 160 },
+			reflectance = 0.08,
+		},
+		{
+			id = "RubberMat",
+			name = "Rubber matting",
+			price = 2000,
+			material = "Rubber",
+			rgb = { 32, 34, 36 },
+			reflectance = 0,
+		},
+		{
+			id = "Planks",
+			name = "Wood planks",
+			price = 3000,
+			material = "WoodPlanks",
+			rgb = { 120, 86, 56 },
+			reflectance = 0,
+		},
+	} :: { WorkshopOption },
+	walls = {
+		{ id = "Brick", name = "Red brick", price = 0, material = "Brick", rgb = { 150, 92, 72 } },
+		{ id = "Block", name = "Painted block", price = 1500, material = "Concrete", rgb = { 214, 214, 206 } },
+		{
+			id = "Steel",
+			name = "Weathered steel",
+			price = 2500,
+			material = "CorrodedMetal",
+			rgb = { 128, 118, 108 },
+		},
+		{ id = "Tiles", name = "White tiles", price = 2000, material = "CeramicTiles", rgb = { 226, 228, 226 } },
+		{ id = "RaceBlue", name = "Race blue panels", price = 3000, material = "SmoothPlastic", rgb = { 26, 64, 150 } },
+		{ id = "Graphite", name = "Graphite panels", price = 3000, material = "Metal", rgb = { 46, 48, 54 } },
+	} :: { WorkshopOption },
+	lighting = {
+		{ id = "Warm", name = "Warm white", price = 0, material = "Neon", rgb = { 255, 244, 222 }, brightness = 2.4 },
+		{
+			id = "Daylight",
+			name = "Daylight",
+			price = 1000,
+			material = "Neon",
+			rgb = { 236, 244, 255 },
+			brightness = 2.6,
+		},
+		{ id = "Cool", name = "Cool blue", price = 1500, material = "Neon", rgb = { 196, 218, 255 }, brightness = 2.4 },
+		{ id = "Amber", name = "Amber", price = 1500, material = "Neon", rgb = { 255, 186, 112 }, brightness = 2.2 },
+		{
+			id = "Showroom",
+			name = "Showroom",
+			price = 5000,
+			material = "Neon",
+			rgb = { 255, 255, 255 },
+			brightness = 3.4,
+		},
+	} :: { WorkshopOption },
+}
+
+Progression.workshopById = {} :: { [string]: { [string]: WorkshopOption } }
+for key, options in Progression.WORKSHOP :: { [string]: { WorkshopOption } } do
+	local byId: { [string]: WorkshopOption } = {}
+	for _, option in options do
+		byId[option.id] = option
+	end
+	Progression.workshopById[key] = byId
+end
+
+-- The option for key/id, or nil when either is unknown.
+function Progression.workshopOption(key: any, id: any): WorkshopOption?
+	if type(key) ~= "string" or type(id) ~= "string" then
+		return nil
+	end
+	local byId = Progression.workshopById[key]
+	return byId and byId[id]
+end
+
+-- The default (free) look.
+function Progression.defaultWorkshop(): { [string]: any }
+	return {
+		floor = Progression.WORKSHOP.floor[1].id,
+		walls = Progression.WORKSHOP.walls[1].id,
+		lighting = Progression.WORKSHOP.lighting[1].id,
+		owned = {},
+	}
+end
+
+-- Whether switching to the option costs money (free options and options
+-- bought before cost nothing). Returns the price to pay.
+function Progression.workshopPrice(workshop: any, key: string, id: string): number
+	local option = Progression.workshopOption(key, id)
+	if not option or option.price <= 0 then
+		return 0
+	end
+	local owned = type(workshop) == "table" and workshop.owned
+	if type(owned) == "table" and owned[key .. ":" .. id] then
+		return 0
+	end
+	return option.price
 end
 
 return Progression

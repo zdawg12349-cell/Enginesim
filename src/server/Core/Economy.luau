@@ -64,20 +64,8 @@ end
 -- Purchases
 --------------------------------------------------------------------------------
 
--- Returns unlocked, reason.
-function Economy.engineUnlocked(profile: any, engine: any): (boolean, string?)
-	local unlock = engine.unlock
-	if not unlock then
-		return true, nil
-	end
-	if unlock.minBestHp and profile.stats.bestHp < unlock.minBestHp then
-		return false, unlock.text
-	end
-	if unlock.minBuildsCompleted and profile.stats.buildsCompleted < unlock.minBuildsCompleted then
-		return false, unlock.text
-	end
-	return true, nil
-end
+-- Returns unlocked, reason (shared with the client's engine shop).
+Economy.engineUnlocked = Progression.engineUnlocked
 
 -- Buys an engine (with its factory parts). Returns ok, reason.
 function Economy.buyEngine(ctx: any, engineId: any): (boolean, string?)
@@ -143,25 +131,36 @@ function Economy.buyPart(ctx: any, partId: any, engineId: any): (boolean, string
 	return true, nil
 end
 
+-- Changes one part of the bay's look. Paid options are bought once; free
+-- and previously bought options switch for nothing. Returns ok, reason.
+function Economy.setWorkshop(ctx: any, key: any, id: any): (boolean, string?)
+	local option = Progression.workshopOption(key, id)
+	if not option then
+		return false, "Unknown bay option."
+	end
+	local workshop = ctx.profile.workshop
+	if workshop[key] == id then
+		return true, nil
+	end
+	local price = Progression.workshopPrice(workshop, key, id)
+	if price > 0 then
+		local ok, reason = Economy.charge(ctx, price)
+		if not ok then
+			return false, reason
+		end
+		workshop.owned[key .. ":" .. id] = true
+		note(ctx, "Purchase", string.format("Bought %s for your bay (%s).", option.name, money(price)))
+	end
+	workshop[key] = id
+	ctx.dirty.workshop = true
+	return true, nil
+end
+
 --------------------------------------------------------------------------------
 -- Daily reward, playtime, offline earnings
 --------------------------------------------------------------------------------
 
-function Economy.dailyStatus(profile: any, now: number): { [string]: any }
-	local today = Progression.dayNumber(now)
-	local last = profile.daily.lastClaimDay
-	local canClaim = last ~= today
-	local streak = if last == today - 1
-		then profile.daily.streak + 1
-		elseif last == today then profile.daily.streak
-		else 1
-	return {
-		canClaim = canClaim,
-		nextStreak = streak,
-		reward = Progression.dailyReward(streak),
-		secondsUntilReset = (today + 1) * 86400 - now,
-	}
-end
+Economy.dailyStatus = Progression.dailyStatus
 
 function Economy.claimDaily(ctx: any): (boolean, string?)
 	local profile = ctx.profile

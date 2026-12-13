@@ -103,7 +103,7 @@ function Profile.new(now: number): { [string]: any }
 		lastOnline = now,
 		created = now,
 		settings = Profile.defaultSettings(),
-		workshop = { floor = "Concrete", walls = "Brick", lighting = "Warm" },
+		workshop = Progression.defaultWorkshop(),
 	}
 end
 
@@ -433,9 +433,29 @@ function Profile.sanitize(raw: any, now: number): { [string]: any }
 		end
 	end
 	if type(raw.workshop) == "table" then
-		out.workshop.floor = str(raw.workshop.floor, "Concrete", 24)
-		out.workshop.walls = str(raw.workshop.walls, "Brick", 24)
-		out.workshop.lighting = str(raw.workshop.lighting, "Warm", 24)
+		-- Only known options survive; ownership keys are "key:id".
+		for _, key in Progression.WORKSHOP_KEYS do
+			if Progression.workshopOption(key, raw.workshop[key]) then
+				out.workshop[key] = raw.workshop[key]
+			end
+		end
+		if type(raw.workshop.owned) == "table" then
+			for ownedKey, value in raw.workshop.owned do
+				if value == true and type(ownedKey) == "string" then
+					local key, id = string.match(ownedKey, "^(%a+):(%w+)$")
+					if Progression.workshopOption(key, id) then
+						out.workshop.owned[ownedKey] = true
+					end
+				end
+			end
+		end
+		-- An equipped paid option is owned.
+		for _, key in Progression.WORKSHOP_KEYS do
+			local option = Progression.workshopOption(key, out.workshop[key])
+			if option and option.price > 0 then
+				out.workshop.owned[key .. ":" .. option.id] = true
+			end
+		end
 	end
 	-- Everyone owns the free starter engine.
 	if not out.ownedEngines[Progression.STARTER_ENGINE] then

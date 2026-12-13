@@ -3,6 +3,8 @@
 -- installation planning, tuning, repairs, persistence locking and rate
 -- limiting. These run the real server ModuleScripts from the built place.
 
+local roblox = require("@lune/roblox")
+local Enum = roblox.Enum
 local T = require("../TestLib")
 local F = require("../Fixtures")
 local expect = T.expect
@@ -804,6 +806,91 @@ T.it("paint is validated and charged only for real changes", function()
 	expect.equal(p.money, 1000 - Progression.PAINT_PRICE, "same paint is free")
 	p.money = 0
 	expect.falsy(BuildOps.paint(ctx, b.id, "Head", color, "Gloss"), "cannot afford")
+end)
+
+T.it("bay looks are validated, bought once and switched back for free", function()
+	for _, key in Progression.WORKSHOP_KEYS do
+		local options = Progression.WORKSHOP[key]
+		expect.truthy(#options >= 4, key .. " has choices")
+		expect.equal(options[1].price, 0, key .. " default is free")
+		local seen = {}
+		for _, option in options do
+			expect.falsy(seen[option.id], key .. " ids unique")
+			seen[option.id] = true
+			expect.truthy(#option.rgb == 3, option.id .. " colour")
+			expect.truthy(Enum.Material[option.material] ~= nil, option.id .. " material exists")
+		end
+	end
+	local p = fresh(10000)
+	local ctx = ctxFor(p)
+	expect.equal(p.workshop.floor, Progression.WORKSHOP.floor[1].id, "default floor")
+	expect.falsy(Economy.setWorkshop(ctx, "roof", "Concrete"), "unknown key")
+	expect.falsy(Economy.setWorkshop(ctx, "floor", "Lava"), "unknown option")
+	expect.falsy(Economy.setWorkshop(ctx, "floor", 5), "non-string option")
+	expect.equal(p.money, 10000, "nothing charged for invalid requests")
+
+	local epoxy = Progression.workshopOption("floor", "Epoxy")
+	expect.truthy(Economy.setWorkshop(ctx, "floor", "Epoxy"), "bought")
+	expect.equal(p.money, 10000 - epoxy.price, "charged once")
+	expect.equal(p.workshop.floor, "Epoxy", "applied")
+	expect.truthy(p.workshop.owned["floor:Epoxy"], "owned")
+	expect.truthy(ctx.dirty.workshop and ctx.dirty.money, "synced to the client")
+	expect.truthy(Economy.setWorkshop(ctx, "floor", "Concrete"), "back to the free default")
+	expect.truthy(Economy.setWorkshop(ctx, "floor", "Epoxy"), "back to the bought option")
+	expect.equal(p.money, 10000 - epoxy.price, "switching back is free")
+	expect.equal(Progression.workshopPrice(p.workshop, "floor", "Epoxy"), 0, "owned option is free")
+
+	p.money = 100
+	expect.falsy(Economy.setWorkshop(ctx, "lighting", "Showroom"), "cannot afford")
+	expect.equal(p.workshop.lighting, "Warm", "unchanged when refused")
+	expect.falsy(p.workshop.owned["lighting:Showroom"], "not owned when refused")
+end)
+
+T.it("bay looks in saves are sanitised against the option lists", function()
+	local p = Profile.sanitize({
+		workshop = {
+			floor = "Lava",
+			walls = "RaceBlue",
+			lighting = 12,
+			owned = { ["floor:Lava"] = true, ["walls:Graphite"] = true, ["x"] = true, ["lighting:Amber"] = "yes" },
+		},
+	}, NOW)
+	expect.equal(p.workshop.floor, "Concrete", "unknown floor reset")
+	expect.equal(p.workshop.walls, "RaceBlue", "known wall kept")
+	expect.equal(p.workshop.lighting, "Warm", "non-string lighting reset")
+	expect.truthy(p.workshop.owned["walls:Graphite"], "valid ownership kept")
+	expect.truthy(p.workshop.owned["walls:RaceBlue"], "an equipped paid option is owned")
+	expect.falsy(p.workshop.owned["floor:Lava"], "unknown ownership dropped")
+	expect.falsy(p.workshop.owned["x"], "malformed key dropped")
+	expect.falsy(p.workshop.owned["lighting:Amber"], "non-true value dropped")
+end)
+
+T.it("applies a bay look to the bay's floor, back wall and light", function()
+	local WorkshopBuilder = req(Harness.find(F.game, "ServerScriptService/Server/World/WorkshopBuilder"))
+	local root, bays = WorkshopBuilder.build()
+	expect.equal(#bays, 8, "eight bays")
+	local bay = bays[2]
+	local floor = bay:FindFirstChild("BayFloor")
+	local wall = bay:FindFirstChild("BayBackdrop")
+	local fixture = bay:FindFirstChild("LightFixture")
+	expect.truthy(floor and wall and fixture, "bay parts exist")
+	expect.equal(floor.Material, Enum.Material.Concrete, "default floor applied at build")
+	local applied = WorkshopBuilder.applyBayLook(bay, { floor = "DiamondPlate", walls = "RaceBlue", lighting = "Cool" })
+	expect.equal(applied.floor.id, "DiamondPlate", "floor option")
+	expect.equal(floor.Material, Enum.Material.DiamondPlate, "floor material")
+	local blue = Progression.workshopOption("walls", "RaceBlue").rgb
+	expect.near(wall.Color.R * 255, blue[1], 1, "wall colour")
+	expect.near(wall.Color.B * 255, blue[3], 1, "wall colour (blue)")
+	local light = fixture:FindFirstChildOfClass("SpotLight")
+	expect.truthy(light, "spot light")
+	local cool = Progression.workshopOption("lighting", "Cool")
+	expect.near(light.Brightness, cool.brightness, 1e-6, "light brightness")
+	expect.near(light.Color.B * 255, cool.rgb[3], 1, "light colour")
+	-- Unknown ids fall back to the defaults (an open bay or a stale save).
+	WorkshopBuilder.applyBayLook(bay, { floor = "Lava" })
+	expect.equal(floor.Material, Enum.Material.Concrete, "fallback floor")
+	expect.equal(wall.Material, Enum.Material.Brick, "fallback wall")
+	root:Destroy()
 end)
 
 T.it("records real dyno results compactly, keeps the best and caps history", function()

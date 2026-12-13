@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local WorkshopLayout = require(Shared.Data.WorkshopLayout)
+local Progression = require(Shared.Data.Progression)
 
 local WorkshopBuilder = {}
 
@@ -426,6 +427,14 @@ local function buildBay(root: Model, index: number): Model
 		material = Enum.Material.SmoothPlastic,
 		collide = false,
 	})
+	-- Back wall panel behind the bench (its finish is the owner's choice).
+	part(m, {
+		name = "BayBackdrop",
+		size = Vector3.new(size.X - 2, 22, 0.4),
+		cframe = bay * CFrame.new(0, 11, size.Z / 2 + 0.3),
+		color = COLORS.wall,
+		material = Enum.Material.Brick,
+	})
 	engineStand(m, bay)
 	workbench(m, bay * WorkshopLayout.BENCH_OFFSET)
 	toolChest(m, bay * CFrame.new(12, 0, 15))
@@ -444,6 +453,46 @@ local function buildBay(root: Model, index: number): Model
 	mount.CanQuery = false
 	mount.CanTouch = false
 	return m
+end
+
+-- Applies an owner's look (profile.workshop) to a bay: floor material and
+-- colour, back wall finish and the bay light's colour and brightness.
+-- Unknown ids fall back to the free defaults. Returns the options applied.
+function WorkshopBuilder.applyBayLook(bay: Model, look: { [string]: any }?): { [string]: Progression.WorkshopOption }
+	local applied: { [string]: Progression.WorkshopOption } = {}
+	for _, key in Progression.WORKSHOP_KEYS do
+		applied[key] = Progression.workshopOption(key, look and look[key]) or Progression.WORKSHOP[key][1]
+	end
+	local function material(name: string): Enum.Material
+		local ok, item = pcall(function()
+			return (Enum.Material :: any)[name]
+		end)
+		return if ok and item then item else Enum.Material.SmoothPlastic
+	end
+	local function rgb(option: Progression.WorkshopOption): Color3
+		return Color3.fromRGB(option.rgb[1], option.rgb[2], option.rgb[3])
+	end
+	local floor = bay:FindFirstChild("BayFloor")
+	if floor and floor:IsA("BasePart") then
+		floor.Material = material(applied.floor.material)
+		floor.Color = rgb(applied.floor)
+		floor.Reflectance = applied.floor.reflectance or 0
+	end
+	local wall = bay:FindFirstChild("BayBackdrop")
+	if wall and wall:IsA("BasePart") then
+		wall.Material = material(applied.walls.material)
+		wall.Color = rgb(applied.walls)
+	end
+	local fixture = bay:FindFirstChild("LightFixture")
+	if fixture and fixture:IsA("BasePart") then
+		fixture.Color = rgb(applied.lighting)
+		local light = fixture:FindFirstChildOfClass("SpotLight")
+		if light then
+			light.Color = rgb(applied.lighting)
+			light.Brightness = applied.lighting.brightness or 2.4
+		end
+	end
+	return applied
 end
 
 --------------------------------------------------------------------------------
@@ -575,6 +624,7 @@ function WorkshopBuilder.build(): (Model, { Model })
 	local bays = {}
 	for i = 1, WorkshopLayout.BAY_COUNT do
 		bays[i] = buildBay(root, i)
+		WorkshopBuilder.applyBayLook(bays[i], nil)
 	end
 	buildDynoCell(root)
 	root.Parent = Workspace

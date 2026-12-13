@@ -254,6 +254,12 @@ local handlers: { [string]: Handler } = {
 		end)
 	end,
 
+	SetWorkshop = function(player, p)
+		return PlayerDataService.run(player, function(ctx)
+			return Economy.setWorkshop(ctx, p.key, p.value)
+		end)
+	end,
+
 	GetLeaderboards = function()
 		return true, LeaderboardService.snapshot()
 	end,

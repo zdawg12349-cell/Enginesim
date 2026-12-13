@@ -962,6 +962,7 @@ local ENGINES: { EngineDef } = {
 	----------------------------------------------------------------------------
 	{
 		id = "v12_shogun",
+		category = "Special",
 		name = "SHOGUN V12",
 		tagline = "60-degree 6.5L naturally aspirated V12",
 		description = "The flagship. Twelve cylinders, perfect balance, individual-throttle-ready heads and a deep, silken scream that builds to 9,000 RPM.",
@@ -1033,6 +1034,8 @@ EngineDefinitions.byId = {} :: { [string]: EngineDef }
 
 for index, engine in ENGINES do
 	engine.order = index
+	-- Shop category: "Gasoline", "Diesel" or "Special".
+	engine.category = engine.category or engine.fuel
 	-- Default bank assignment: inline and rotary engines have a single bank.
 	if not engine.bankOf then
 		local banks = {}

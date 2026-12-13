@@ -47,6 +47,16 @@ local function setBoard(index: number, text: string)
 	end
 end
 
+-- Applies the owner's bay look (or the default for an open bay).
+local function applyLook(index: number, player: Player?)
+	local bay = bayModels[index]
+	if not bay then
+		return
+	end
+	local profile = player and PlayerDataService.get(player)
+	WorkshopBuilder.applyBayLook(bay, profile and profile.workshop)
+end
+
 -- Public view of a player's station.
 function WorkshopService.view(player: Player): { [string]: any }?
 	local bay = playerBay[player]
@@ -123,6 +133,7 @@ local function assign(player: Player)
 			bayOwner[i] = player
 			playerBay[player] = i
 			player:SetAttribute("Bay", i)
+			applyLook(i, player)
 			moveToBay(player)
 			WorkshopService.BayAssigned:Fire(player, i)
 			sendAll(player)
@@ -141,6 +152,7 @@ local function release(player: Player)
 		bayOwner[bay] = nil
 		playerBay[player] = nil
 		setBoard(bay, string.format("BAY %d  ·  OPEN", bay))
+		applyLook(bay, nil)
 		if remotes then
 			remotes.events.Station:FireAllClients({ kind = "remove", userId = player.UserId, bay = bay })
 		end
@@ -160,6 +172,10 @@ function WorkshopService.start()
 	PlayerDataService.Changed:Connect(function(player: Player, dirty: any)
 		if dirty.activeBuild or dirty.builds then
 			WorkshopService.broadcast(player)
+		end
+		local bay = playerBay[player]
+		if dirty.workshop and bay then
+			applyLook(bay, player)
 		end
 	end)
 	Players.PlayerRemoving:Connect(release)
