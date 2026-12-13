@@ -11,17 +11,35 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const watch = process.argv.includes("--watch");
 
+const target = ["es2020", "chrome90", "firefox90", "safari15"];
+
+// The sound synthesiser runs in a worker; its bundle is inlined into the page
+// as a string (started from a Blob URL, which also works from file://).
+async function workerSource() {
+  const result = await build({
+    entryPoints: [join(root, "src/audio/synthWorker.ts")],
+    bundle: true,
+    format: "iife",
+    target,
+    minify: !watch,
+    legalComments: "none",
+    write: false,
+    logLevel: "warning",
+  });
+  return result.outputFiles[0].text;
+}
+
 const options = {
   entryPoints: [join(root, "src/main.ts")],
   bundle: true,
   format: "iife",
-  target: ["es2020", "chrome90", "firefox90", "safari15"],
+  target,
   minify: !watch,
   sourcemap: false,
   legalComments: "none",
   write: false,
   logLevel: "warning",
-  define: { "process.env.NODE_ENV": '"production"' },
+  define: { "process.env.NODE_ENV": '"production"', __SYNTH_WORKER__: JSON.stringify(await workerSource()) },
 };
 
 function page(js, css) {
