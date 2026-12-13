@@ -25,8 +25,9 @@ export type Look = {
 
 export type Fastener = {
 	parts: { BasePart },
+	seat: Vector3, -- engine-local point where it seats (spins about axis here)
 	axis: Vector3, -- engine-local direction the bolt backs out along
-	length: number,
+	length: number, -- how far it backs out when loosened
 }
 
 export type SlotBuild = {
@@ -191,15 +192,17 @@ local function apply(sb: SlotBuild, p: BasePart, cf: CFrame, look: Look, opts: P
 	if o.cut then
 		p:SetAttribute("Cut", true)
 	end
-	if o.paint then
-		p:SetAttribute("PaintZone", o.paint)
+	if o.paint or o.glow then
+		-- Paint and exhaust glow restore the part's own look from these.
 		p:SetAttribute("BaseColor", look.color)
 		p:SetAttribute("BaseMaterial", look.material.Name)
 		p:SetAttribute("BaseReflectance", look.reflectance or 0)
 	end
+	if o.paint then
+		p:SetAttribute("PaintZone", o.paint)
+	end
 	if o.glow then
 		p:SetAttribute("Glow", true)
-		p:SetAttribute("BaseColor", look.color)
 	end
 	p.Parent = sb.folder
 	table.insert(sb.parts, p)
@@ -368,7 +371,7 @@ function Parts.bolt(
 			)
 		)
 	end
-	local fastener: Fastener = { parts = parts, axis = dir, length = diameter * 3 }
+	local fastener: Fastener = { parts = parts, seat = seat, axis = dir, length = diameter * 3 }
 	table.insert(sb.fasteners, fastener)
 	return fastener
 end
@@ -376,7 +379,8 @@ end
 -- Registers parts that thread in themselves (spark and glow plugs) as a
 -- fastener for the install animation.
 function Parts.fastener(sb: SlotBuild, parts: { BasePart }, axis: Vector3, length: number): Fastener
-	local fastener: Fastener = { parts = parts, axis = axis.Unit, length = length }
+	local seat = sb.home[parts[1]].Position
+	local fastener: Fastener = { parts = parts, seat = seat, axis = axis.Unit, length = length }
 	table.insert(sb.fasteners, fastener)
 	return fastener
 end

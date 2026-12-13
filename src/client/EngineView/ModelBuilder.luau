@@ -2490,7 +2490,77 @@ ModelBuilder.PLUMBING = {
 	Muffler = true,
 	Lubrication = true,
 	Cooling = true,
-}
+} :: { [string]: boolean }
+
+-- Slots whose model reads another slot's part (the head's fasteners follow
+-- the gasket: studs for MLS/race gaskets).
+ModelBuilder.DEPENDS = {
+	CylinderHead = { "HeadGasket" },
+} :: { [string]: { string } }
+
+-- Internal slots and the slots that hide them. Their moving parts only need
+-- animating when one of the covers is missing or the cutaway/exploded view
+-- shows them.
+ModelBuilder.COVERED_BY = {
+	Crankshaft = { "Lubrication", "CylinderHead" },
+	MainBearings = { "Lubrication" },
+	ConnectingRods = { "Lubrication", "CylinderHead" },
+	Pistons = { "Lubrication", "CylinderHead" },
+	Camshaft = { "Timing" },
+	Valvetrain = { "Timing" },
+} :: { [string]: { string } }
+ModelBuilder.ROTARY_COVERED_BY = {
+	Crankshaft = { "CylinderHead" },
+	MainBearings = { "CylinderHead" },
+	ConnectingRods = { "CylinderHead" },
+	Pistons = { "CylinderHead" },
+	Valvetrain = { "CylinderHead" },
+} :: { [string]: { string } }
+
+-- Key of everything the engine's geometry (EngineGeometry.layout) depends
+-- on: a change rebuilds the whole model.
+function ModelBuilder.geometryKey(layout: EngineGeometry.Layout): string
+	return string.format("%s|%.5f|%.5f|%.5f", layout.engineId, layout.bore, layout.stroke, layout.rodLength)
+end
+
+-- Which slots must be rebuilt (or removed) going from one installed map to
+-- another with the same geometry.
+function ModelBuilder.slotsToRebuild(old: { [string]: string }, new: { [string]: string }): { [string]: boolean }
+	local changed: { [string]: boolean } = {}
+	for slot, partId in new do
+		if old[slot] ~= partId then
+			changed[slot] = true
+		end
+	end
+	for slot in old do
+		if new[slot] == nil then
+			changed[slot] = true
+		end
+	end
+	local out: { [string]: boolean } = {}
+	local plumbing = false
+	for slot in changed do
+		out[slot] = true
+		if ModelBuilder.PLUMBING[slot] then
+			plumbing = true
+		end
+	end
+	if plumbing then
+		for slot in ModelBuilder.PLUMBING do
+			if new[slot] or old[slot] then
+				out[slot] = true
+			end
+		end
+	end
+	for slot, deps in ModelBuilder.DEPENDS do
+		for _, dep in deps do
+			if changed[dep] and (new[slot] or old[slot]) then
+				out[slot] = true
+			end
+		end
+	end
+	return out
+end
 
 -- Builds one slot. Returns the SlotBuild (parts parented to its folder).
 function ModelBuilder.buildSlot(
