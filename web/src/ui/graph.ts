@@ -28,7 +28,7 @@ export function ticks(min: number, max: number, count: number): number[] {
     }
   }
   const out: number[] = [];
-  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6);
+  for (let v = Math.ceil(min / step - 1e-9) * step; v <= max + 1e-9; v += step) out.push(Math.round(v * 1e6) / 1e6 + 0); // + 0 turns -0 into 0
   return out;
 }
 
@@ -44,6 +44,12 @@ export function niceMax(value: number): number {
 
 const PAD = { left: 46, right: 46, top: 18, bottom: 26 };
 
+/** Axis label for a tick value (whole numbers, one decimal for small steps). */
+export function tickLabel(value: number): string {
+  if (Math.abs(value) >= 1000) return `${(value / 1000).toFixed(1)}k`;
+  return Number.isInteger(value) ? String(value) : value.toFixed(1);
+}
+
 export class Graph {
   readonly el: HTMLDivElement;
   readonly canvas: HTMLCanvasElement;
@@ -52,6 +58,8 @@ export class Graph {
   leftMax = 1;
   rightMax = 0;
   xLabel = "";
+  /** Shown in the middle of the plot while there are no points. */
+  emptyText = "";
   leftLabel = "";
   rightLabel = "";
   /** Line segments drawn on the last redraw (tests). */
@@ -118,7 +126,7 @@ export class Graph {
       g.moveTo(x, PAD.top);
       g.lineTo(x, PAD.top + plotH);
       g.stroke();
-      g.fillText(tick >= 1000 ? `${(tick / 1000).toFixed(1)}k` : String(Math.floor(tick)), x, height - 10);
+      g.fillText(tickLabel(tick), x, height - 10);
     }
     // Horizontal grid + left axis.
     g.textAlign = "right";
@@ -129,12 +137,12 @@ export class Graph {
       g.moveTo(PAD.left, y);
       g.lineTo(PAD.left + plotW, y);
       g.stroke();
-      g.fillText(String(Math.round(tick)), PAD.left - 6, y);
+      g.fillText(tickLabel(tick), PAD.left - 6, y);
     }
     if (this.rightMax > 0) {
       g.textAlign = "left";
       g.fillStyle = colors.torque;
-      for (const tick of ticks(0, this.rightMax, 4)) g.fillText(String(Math.round(tick)), PAD.left + plotW + 6, py(tick, this.rightMax));
+      for (const tick of ticks(0, this.rightMax, 4)) g.fillText(tickLabel(tick), PAD.left + plotW + 6, py(tick, this.rightMax));
     }
     g.textBaseline = "top";
     g.textAlign = "left";
@@ -171,6 +179,13 @@ export class Graph {
       g.restore();
     }
     this.segments = count;
+    if (count === 0 && this.emptyText) {
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillStyle = colors.muted;
+      g.font = "13px system-ui, sans-serif";
+      g.fillText(this.emptyText, PAD.left + plotW / 2, PAD.top + plotH / 2);
+    }
   }
 
   dispose(): void {

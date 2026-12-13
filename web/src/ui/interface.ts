@@ -67,6 +67,33 @@ export function needsRefresh(watches: ReadonlySet<string>, dirty: ReadonlySet<st
   return false;
 }
 
+interface Box {
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * Screen area covered from the left and from the bottom by the navigation
+ * and the open sheet ([left, bottom] in CSS pixels). A bar along the bottom
+ * covers from the bottom; a column down the left covers from the left.
+ */
+export function coveredInsets(nav: Box, sheet: Box | undefined, width: number, height: number): [number, number] {
+  let left = 0;
+  let bottom = 0;
+  for (const box of sheet ? [nav, sheet] : [nav]) {
+    if (box.width <= 0 || box.height <= 0) continue;
+    const bar = box.width >= width * 0.9 && box.bottom >= height - 1 - bottom;
+    const column = !bar && box.height >= height * 0.6 && box.left <= 1 + left;
+    if (bar) bottom = Math.max(bottom, height - box.top);
+    else if (column) left = Math.max(left, box.right);
+  }
+  return [left, bottom];
+}
+
 /** Shortcut keys (KeyboardEvent.code) and what they do. */
 export const SHORTCUTS: Record<string, string> = {
   KeyG: "frame",
@@ -79,7 +106,7 @@ export const SHORTCUTS: Record<string, string> = {
 
 /** Whether keyboard focus is in a text field (shortcuts and throttle keys are off). */
 export function typing(target: EventTarget | null): boolean {
-  if (!target || !(target instanceof HTMLElement)) return false;
+  if (!target || typeof HTMLElement === "undefined" || !(target instanceof HTMLElement)) return false;
   if (target.isContentEditable) return true;
   const tag = target.tagName;
   if (tag === "TEXTAREA" || tag === "SELECT") return true;
@@ -124,6 +151,8 @@ export class Interface {
   private sinceRefresh = 0;
   private badgeClock = 0;
   private compact = false;
+  /** False until the first frame, when the page layout can be measured. */
+  private laidOut = false;
   private readonly cleanup: (() => void)[] = [];
 
   constructor(options: InterfaceOptions) {
@@ -238,7 +267,16 @@ export class Interface {
       document.body.classList.toggle("compact", compact);
     }
     this.hud.layout(this.compact, this.current !== undefined);
+    this.updateInsets(true);
   };
+
+  /** Tells the 3D view which part of the screen the menu and the open panel cover. */
+  private updateInsets(instant = false): void {
+    const stage = this.options.stage;
+    if (!stage) return;
+    const [left, bottom] = coveredInsets(this.nav.getBoundingClientRect(), this.current ? this.sheet.getBoundingClientRect() : undefined, window.innerWidth, window.innerHeight);
+    stage.setInsets(left, bottom, instant);
+  }
 
   private onKey = (e: KeyboardEvent): void => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -310,6 +348,7 @@ export class Interface {
     this.sheet.classList.remove("hidden");
     this.el.classList.add("sheet-open");
     this.hud.layout(this.compact, true);
+    this.updateInsets();
     // Bring the chosen nav item into view (the bottom bar scrolls).
     const nav = this.navItems.get(id);
     if (nav && this.compact) nav.button.scrollIntoView?.({ block: "nearest", inline: "nearest" });
@@ -324,6 +363,7 @@ export class Interface {
     this.sheet.classList.add("hidden");
     this.el.classList.remove("sheet-open");
     delete this.sheet.dataset.panel;
+    this.updateInsets();
     for (const item of this.navItems.values()) {
       item.button.classList.remove("on");
       item.button.setAttribute("aria-pressed", "false");
@@ -368,6 +408,10 @@ export class Interface {
   }
 
   step(dt: number): void {
+    if (!this.laidOut) {
+      this.laidOut = true;
+      this.onResize();
+    }
     this.hud.step(dt);
     this.sinceRefresh += dt;
     const panel = this.current;

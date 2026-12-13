@@ -38,6 +38,42 @@ export const DEFAULT_YAW = yawToward(new V3(-0.45, 0, -1));
 export const DEFAULT_PITCH = (22 * Math.PI) / 180;
 const FOCUS_REFRESH = 0.3;
 
+/** Vertical field of view (degrees) for a view of this aspect: wider on tall, narrow views so the engine still fits. */
+export function fovFor(aspect: number): number {
+  return 50 + 12 * clamp((1 - aspect) / 0.45, 0, 1);
+}
+
+export interface Projection {
+  /** Aspect of the whole (virtual) image the camera projects. */
+  aspect: number;
+  /** Vertical field of view of the whole image (degrees). */
+  fov: number;
+  /** undefined: no offset (the view is centred). */
+  offset?: { fullWidth: number; fullHeight: number; x: number; y: number };
+}
+
+/**
+ * Projection that centres the view in the part of a width x height canvas not
+ * covered by the interface (left and bottom insets, CSS pixels), framed as if
+ * that part were the whole window.
+ */
+export function projectionFor(width: number, height: number, left: number, bottom: number): Projection {
+  const l = clamp(left, 0, width * 0.75);
+  const b = clamp(bottom, 0, height * 0.8);
+  const visibleW = width - l;
+  const visibleH = height - b;
+  const baseFov = fovFor(visibleW / visibleH);
+  if (l < 0.5 && b < 0.5) return { aspect: width / height, fov: baseFov };
+  const cx = l + visibleW / 2;
+  const cy = visibleH / 2;
+  const fullWidth = 2 * Math.max(cx, width - cx);
+  const fullHeight = 2 * Math.max(cy, height - cy);
+  // The visible part spans baseFov vertically: scale up for the larger virtual image.
+  const tan = Math.tan(((baseFov / 2) * Math.PI) / 180) * (fullHeight / visibleH);
+  const fov = (2 * Math.atan(tan) * 180) / Math.PI;
+  return { aspect: fullWidth / fullHeight, fov, offset: { fullWidth, fullHeight, x: fullWidth / 2 - cx, y: fullHeight / 2 - cy } };
+}
+
 export class Stage {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
@@ -61,6 +97,10 @@ export class Stage {
   private framedRadius = 0;
   private focusClock = 0;
   private graphics: "High" | "Low" = "High";
+  private size = { width: 1, height: 1 };
+  /** Screen area covered by the interface (CSS px), eased towards insetGoal. */
+  private inset = { left: 0, bottom: 0 };
+  private insetGoal = { left: 0, bottom: 0 };
   private environment?: THREE.Texture;
   private disposed = false;
 
@@ -297,10 +337,46 @@ export class Stage {
     const width = Math.max(1, this.container.clientWidth);
     const height = Math.max(1, this.container.clientHeight);
     this.renderer.setSize(width, height, false);
-    this.camera.aspect = width / height;
-    // Narrow (portrait) screens: widen the view so the engine still fits.
-    this.camera.fov = this.camera.aspect < 1 ? 62 : 50;
-    this.camera.updateProjectionMatrix();
+    this.size = { width, height };
+    this.applyProjection();
+  }
+
+  /**
+   * Tells the stage how much of it the interface covers (CSS pixels from the
+   * left and bottom edges): the engine is kept centred in the rest.
+   */
+  setInsets(left: number, bottom: number, instant = false): void {
+    this.insetGoal = { left: Math.max(0, left || 0), bottom: Math.max(0, bottom || 0) };
+    if (instant) {
+      this.inset = { ...this.insetGoal };
+      this.applyProjection();
+    }
+  }
+
+  private applyProjection(): void {
+    const { width, height } = this.size;
+    const p = projectionFor(width, height, this.inset.left, this.inset.bottom);
+    const camera = this.camera;
+    camera.aspect = p.aspect;
+    camera.fov = p.fov;
+    if (p.offset) camera.setViewOffset(p.offset.fullWidth, p.offset.fullHeight, p.offset.x, p.offset.y, width, height);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
+
+  private easeInsets(dt: number): void {
+    const goal = this.insetGoal;
+    const cur = this.inset;
+    if (Math.abs(goal.left - cur.left) < 0.5 && Math.abs(goal.bottom - cur.bottom) < 0.5) {
+      if (goal.left !== cur.left || goal.bottom !== cur.bottom) {
+        this.inset = { ...goal };
+        this.applyProjection();
+      }
+      return;
+    }
+    const k = 1 - Math.exp(-dt * 9);
+    this.inset = { left: cur.left + (goal.left - cur.left) * k, bottom: cur.bottom + (goal.bottom - cur.bottom) * k };
+    this.applyProjection();
   }
 
   /** Advances the animation and renders one frame (dt in seconds). */
@@ -323,6 +399,7 @@ export class Stage {
     let shake = 0;
     if (snap && snap.running) shake = clamp(snap.rpm / 9000, 0, 1) * 0.5 + (snap.limiter ? 0.4 : 0);
     this.orbit.setShake(shake);
+    this.easeInsets(dt);
     this.orbit.step(dt);
     this.renderer.render(this.scene, this.camera);
   }

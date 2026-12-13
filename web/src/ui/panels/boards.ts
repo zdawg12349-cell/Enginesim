@@ -32,7 +32,7 @@ export function create(ctx: Ctx): Panel {
       );
       el.appendChild(muted("You can start the visiting engine, rev it and run it on the dyno. Copy its tune to a build with the same engine from the Tune tab."));
     }
-    const field = h("textarea", { class: "code-box", name: "CodeInput", attrs: { rows: "3", placeholder: "Paste a build code (EW1-…)", spellcheck: "false", "aria-label": "Build code" } });
+    const field = h("textarea", { class: "code-box", name: "CodeInput", attrs: { rows: "3", placeholder: "Paste a build code (EW1.…)", spellcheck: "false", "aria-label": "Build code" } });
     field.value = code;
     field.addEventListener("input", () => (code = field.value));
     field.addEventListener("keydown", (e) => e.stopPropagation());

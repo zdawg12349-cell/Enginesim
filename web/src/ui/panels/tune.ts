@@ -367,7 +367,7 @@ export function create(ctx: Ctx): Panel {
       return;
     }
     // Header: ECU, tune slots, sections.
-    header.appendChild(muted(`${Ecu.TIER_NAMES[tier] ?? "?"} ECU  ·  ${partName(build.installed.ECU)}  ·  ${build.name}`));
+    header.appendChild(muted(`${partName(build.installed.ECU)}  ·  ${build.name}`));
     const slots = choice(
       build.tunes.map((_, i) => ({ value: i, text: build.tuneNames[i] ?? `Tune ${i + 1}` })),
       slot,

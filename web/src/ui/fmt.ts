@@ -25,6 +25,11 @@ export function power(hp: number, units?: UnitSystem): string {
   return `${v.toFixed(1)} hp (${(v / Units.KW_TO_HP).toFixed(0)} kW)`;
 }
 
+/** Whole horsepower, for tight spaces (the HUD). */
+export function powerShort(hp: number): string {
+  return `${Math.round(finite(hp))} hp`;
+}
+
 export function torque(nm: number, units?: UnitSystem): string {
   const v = finite(nm);
   if (units === "Imperial") return `${Units.lbft(v).toFixed(0)} lb-ft`;

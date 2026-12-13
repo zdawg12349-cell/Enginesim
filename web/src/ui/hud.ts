@@ -362,6 +362,9 @@ export class Hud {
     const units = this.ctx.units();
     const t = state.telemetry();
     const info = focusedBuild(state);
+    this.refreshClock -= dt;
+    const refresh = this.refreshClock <= 0;
+    if (refresh) this.refreshClock = REFRESH;
 
     // Gauges for the engine on the stand while it turns.
     const turning = t !== undefined && (t.running || t.cranking || t.rpm > 30);
@@ -385,7 +388,7 @@ export class Hud {
         g.boostValue.textContent = Fmt.boost(boost, units);
       }
       const hp = t.rpm > 0 ? Units.hpFromTorque(Math.max(t.torque, 0), t.rpm) : 0;
-      g.readouts.Power.textContent = Fmt.power(hp, units);
+      g.readouts.Power.textContent = Fmt.powerShort(hp);
       g.readouts.Torque.textContent = Fmt.torque(t.torque, units);
       g.readouts.Coolant.textContent = Fmt.temp(t.coolant, units);
       g.readouts.Coolant.style.color = t.coolant > 108 ? colors.danger : "";
@@ -393,7 +396,8 @@ export class Hud {
       g.readouts.Oil.style.color = t.oil > 135 ? colors.danger : "";
       g.readouts.EGT.textContent = Fmt.temp(t.egt, units);
       g.readouts.EGT.style.color = t.egt > 950 ? colors.danger : "";
-      g.readouts.Mixture.textContent = Fmt.lambda(t.lambda, engine.fuel === "Diesel");
+      g.readouts.Mixture.textContent = `λ ${Number.isFinite(t.lambda) ? t.lambda.toFixed(2) : "—"}`;
+      g.readouts.Mixture.title = Fmt.lambda(t.lambda, engine.fuel === "Diesel");
       const lights = indicators(t);
       const key = lights.map((l) => l.key).join(",");
       if (key !== this.lightsKey) {
@@ -405,7 +409,7 @@ export class Hud {
           g.lights.appendChild(p);
         }
       }
-      if (this.refreshClock <= 0) {
+      if (refresh) {
         const owner = state.visiting() ? "Visitor" : "Your engine";
         const dyno = state.focusedDyno();
         let status: string;
@@ -426,9 +430,7 @@ export class Hud {
       }
     }
 
-    this.refreshClock -= dt;
-    if (this.refreshClock > 0) return;
-    this.refreshClock = REFRESH;
+    if (!refresh) return;
 
     const bar = topBar(state);
     this.top.money.textContent = bar.money;

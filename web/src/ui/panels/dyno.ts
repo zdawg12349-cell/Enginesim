@@ -56,7 +56,7 @@ export function create(ctx: Ctx): Panel {
   let liveLabel: HTMLElement | undefined;
   let wasActive = false;
 
-  const draw = (main: CurvePoint[], other: CurvePoint[] | undefined, redline: number): void => {
+  const draw = (main: CurvePoint[], other: CurvePoint[] | undefined, redline: number, empty = "No run yet: press Run dyno"): void => {
     const units = ctx.units();
     const series: Series[] = [];
     const add = (points: CurvePoint[], dim: boolean): void => {
@@ -91,7 +91,9 @@ export function create(ctx: Ctx): Panel {
     minRpm = Math.floor(minRpm / 500) * 500;
     maxRpm = Math.max(Math.ceil(maxRpm / 500) * 500, minRpm + 1000);
     graph.setLabels("RPM", "hp", Fmt.torqueUnit(units));
-    graph.set(series, [minRpm, maxRpm], niceMax(maxHp), niceMax(maxTq));
+    // Before the first run: a sensible empty scale and a prompt.
+    graph.emptyText = main.length === 0 && !other ? empty : "";
+    graph.set(series, [minRpm, maxRpm], niceMax(maxHp > 0 ? maxHp : 200), niceMax(maxTq > 0 ? maxTq : 200));
   };
 
   const resultCard = (run: DynoView): HTMLElement | undefined => {
@@ -159,7 +161,7 @@ export function create(ctx: Ctx): Panel {
 
     body.appendChild(graph.el);
     const results = build.results;
-    if (running) draw(curve(run.samples), undefined, engine.redline);
+    if (running) draw(curve(run.samples), undefined, engine.redline, "The curve is drawn during the full-throttle sweep");
     else if (results[showIndex]) {
       const other = compareIndex !== undefined && compareIndex !== showIndex ? results[compareIndex] : undefined;
       draw(curve(results[showIndex]), other ? curve(other) : undefined, engine.redline);
@@ -246,7 +248,7 @@ export function create(ctx: Ctx): Panel {
       if (run.samples.length !== liveCount) {
         liveCount = run.samples.length;
         const info = focusedBuild(state);
-        draw(curve(run.samples), undefined, info ? info.engine.redline : 7000);
+        draw(curve(run.samples), undefined, info ? info.engine.redline : 7000, "The curve is drawn during the full-throttle sweep");
       }
     },
     watches: set("builds", "activeBuild", "dyno", "settings", "focus", "jobs", "engine"),
