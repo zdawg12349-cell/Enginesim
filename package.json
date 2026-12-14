@@ -1,0 +1,29 @@
+{
+  "name": "engine-workshop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Engine building and tuning simulator that runs in one HTML file.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
+    "check": "npm run typecheck && npm test && npm run build && npm run e2e"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

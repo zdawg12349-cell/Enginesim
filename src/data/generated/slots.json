@@ -1,0 +1,354 @@
+[
+  {
+    "description": "The foundation every other component bolts to. Sets how much cylinder pressure the engine can contain.",
+    "group": "Bottom End",
+    "index": 1,
+    "key": "Block",
+    "name": "Engine Block & Crankcase",
+    "names": {
+      "Rotary": "Housing Stack (Iron Plates)"
+    },
+    "paintZone": "Block",
+    "prerequisites": {
+      
+    },
+    "requirement": "Always"
+  },
+  {
+    "description": "Converts combustion force into rotation. Stroke, strength and rotating inertia live here.",
+    "group": "Bottom End",
+    "index": 2,
+    "key": "Crankshaft",
+    "name": "Crankshaft & Flywheel",
+    "names": {
+      "Rotary": "Eccentric Shaft & Flywheel"
+    },
+    "prerequisites": [
+      "Block"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Supports the crank on a film of oil. Load capacity and clearance decide oil pressure needs.",
+    "group": "Bottom End",
+    "index": 3,
+    "key": "MainBearings",
+    "name": "Main Bearings & Caps",
+    "names": {
+      "Rotary": "Main Bearings & Stationary Gears"
+    },
+    "prerequisites": [
+      "Crankshaft"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Links pistons to the crank. Rod strength and mass set the safe RPM ceiling.",
+    "group": "Bottom End",
+    "index": 4,
+    "key": "ConnectingRods",
+    "name": "Connecting Rods",
+    "names": {
+      "Rotary": "Rotor Bearings"
+    },
+    "prerequisites": [
+      "MainBearings"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Forms the moving wall of the combustion chamber. Sets compression and knock tolerance.",
+    "group": "Bottom End",
+    "index": 5,
+    "key": "Pistons",
+    "name": "Pistons, Rings & Wrist Pins",
+    "names": {
+      "Rotary": "Rotors"
+    },
+    "prerequisites": [
+      "ConnectingRods"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Seals combustion pressure between block and head. Clamping force limits boost and timing.",
+    "group": "Top End",
+    "index": 6,
+    "key": "HeadGasket",
+    "name": "Head Gasket & Head Fasteners",
+    "names": {
+      "Rotary": "Housing Seals & Tension Bolts"
+    },
+    "prerequisites": [
+      "Pistons"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Ports, valves and combustion chambers. Airflow capacity defines where power is made.",
+    "group": "Top End",
+    "index": 7,
+    "key": "CylinderHead",
+    "name": "Cylinder Head",
+    "names": {
+      "Rotary": "Rotor Housings (Trochoid)"
+    },
+    "paintZone": "Head",
+    "prerequisites": [
+      "Pistons",
+      "HeadGasket"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Valve lift and duration shape the torque curve. Aggressive profiles trade idle quality for top-end.",
+    "group": "Top End",
+    "index": 8,
+    "key": "Camshaft",
+    "name": "Camshafts",
+    "names": {
+      "Rotary": "Port Timing (Porting)"
+    },
+    "prerequisites": [
+      "CylinderHead"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Keeps the valves following the cam. Weak springs float at high RPM.",
+    "group": "Top End",
+    "index": 9,
+    "key": "Valvetrain",
+    "name": "Valves, Springs & Retainers",
+    "names": {
+      "Rotary": "Apex, Side & Corner Seals"
+    },
+    "prerequisites": [
+      "CylinderHead"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Synchronises cams to the crank, then seals the top end with the front and valve covers.",
+    "group": "Top End",
+    "index": 10,
+    "key": "Timing",
+    "name": "Timing Drive & Covers",
+    "names": {
+      "Rotary": "Oil Metering Pump & Front Cover"
+    },
+    "paintZone": "ValveCover",
+    "prerequisites": [
+      "Camshaft",
+      "Valvetrain"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Pressure-feeds the bearings. Capacity, cooling and windage control matter at high load.",
+    "group": "Bottom End",
+    "index": 11,
+    "key": "Lubrication",
+    "name": "Oil Pump, Sump & Filter",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "Pistons"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Distributes air to each cylinder. Runner length tunes where torque peaks.",
+    "group": "Induction",
+    "index": 12,
+    "key": "IntakeManifold",
+    "name": "Intake Manifold & Throttle Body",
+    "names": {
+      "Diesel": "Intake Manifold (Unthrottled)"
+    },
+    "paintZone": "Intake",
+    "prerequisites": [
+      "CylinderHead"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Feeds clean air to the engine. Restriction costs power; open filters are louder.",
+    "group": "Induction",
+    "index": 13,
+    "key": "AirIntake",
+    "name": "Air Filter & Intake Piping",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "IntakeManifold"
+    ],
+    "requirement": "Optional"
+  },
+  {
+    "description": "Delivers fuel. Too little capacity and the engine runs lean at high load.",
+    "dieselPrerequisites": [
+      "CylinderHead"
+    ],
+    "group": "Fuel & Spark",
+    "index": 14,
+    "key": "FuelSystem",
+    "name": "Fuel Pump, Rails & Injectors",
+    "names": {
+      "Diesel": "High-Pressure Pump, Common Rail & Injectors"
+    },
+    "prerequisites": [
+      "IntakeManifold"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Lights the mixture. Weak sparks blow out under high cylinder pressure.",
+    "dieselPrerequisites": [
+      "CylinderHead"
+    ],
+    "group": "Fuel & Spark",
+    "index": 15,
+    "key": "Ignition",
+    "name": "Ignition Coils & Spark Plugs",
+    "names": {
+      "Diesel": "Glow Plugs & Cold-Start System",
+      "Rotary": "Leading/Trailing Ignition"
+    },
+    "prerequisites": [
+      "Timing"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Controls fuel, spark and boost. Determines which tuning features are available.",
+    "group": "Management",
+    "index": 16,
+    "key": "ECU",
+    "name": "ECU & Engine Management",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "FuelSystem",
+      "Ignition"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Water pump, radiator and fans. Must reject the heat produced at full load.",
+    "group": "Cooling",
+    "index": 17,
+    "key": "Cooling",
+    "name": "Cooling System",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "Timing"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Collects exhaust pulses. Design sets scavenging, backpressure and turbo mounting.",
+    "group": "Exhaust",
+    "index": 18,
+    "key": "ExhaustManifold",
+    "name": "Exhaust Manifold / Headers",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "CylinderHead"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Naturally aspirated, single, twin or compound. Sizing trades spool speed for top-end flow.",
+    "group": "Forced Induction",
+    "index": 19,
+    "key": "Turbo",
+    "name": "Turbocharger Arrangement",
+    "names": {
+      
+    },
+    "paintZone": "Turbo",
+    "prerequisites": [
+      "ExhaustManifold"
+    ],
+    "requirement": "Always"
+  },
+  {
+    "description": "Carries compressed air to the throttle and cools it. Cooler air resists knock.",
+    "group": "Forced Induction",
+    "index": 20,
+    "key": "Intercooler",
+    "name": "Intercooler & Charge Piping",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "Turbo",
+      "IntakeManifold"
+    ],
+    "requirement": "TurboRequired"
+  },
+  {
+    "description": "Bypasses exhaust around the turbine to regulate boost pressure.",
+    "group": "Forced Induction",
+    "index": 21,
+    "key": "Wastegate",
+    "name": "Wastegate & Boost Control",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "Turbo"
+    ],
+    "requirement": "TurboRequired"
+  },
+  {
+    "description": "Releases trapped boost when the throttle snaps shut, protecting the compressor from surge.",
+    "group": "Forced Induction",
+    "index": 22,
+    "key": "BlowOff",
+    "name": "Blow-Off / Bypass Valve",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "Intercooler"
+    ],
+    "requirement": "TurboGasOptional"
+  },
+  {
+    "description": "Pipe diameter, catalyst and resonator shape backpressure and tone.",
+    "group": "Exhaust",
+    "index": 23,
+    "key": "ExhaustPiping",
+    "name": "Exhaust Piping & Resonator",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "Turbo"
+    ],
+    "requirement": "Optional"
+  },
+  {
+    "description": "The final silencer. Removing it makes the exhaust dramatically louder and rawer.",
+    "group": "Exhaust",
+    "index": 24,
+    "key": "Muffler",
+    "name": "Muffler & Exhaust Tips",
+    "names": {
+      
+    },
+    "prerequisites": [
+      "ExhaustPiping"
+    ],
+    "requirement": "Optional"
+  }
+]

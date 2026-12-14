@@ -1,0 +1,723 @@
+{
+  "ACHIEVEMENTS": [
+    {
+      "description": "Start an engine for the first time.",
+      "id": "first_start",
+      "name": "It Lives!",
+      "reward": 500,
+      "stat": "starts",
+      "target": 1
+    },
+    {
+      "description": "Complete your first dyno run.",
+      "id": "first_dyno",
+      "name": "Strapped Down",
+      "reward": 750,
+      "stat": "dynoRuns",
+      "target": 1
+    },
+    {
+      "description": "Complete 25 dyno runs.",
+      "id": "dyno_25",
+      "name": "Dyno Regular",
+      "reward": 4000,
+      "stat": "dynoRuns",
+      "target": 25
+    },
+    {
+      "description": "Record 150 hp.",
+      "id": "hp_150",
+      "name": "Getting Somewhere",
+      "reward": 1000,
+      "stat": "bestHp",
+      "target": 150
+    },
+    {
+      "description": "Record 300 hp.",
+      "id": "hp_300",
+      "name": "Serious Power",
+      "reward": 3000,
+      "stat": "bestHp",
+      "target": 300
+    },
+    {
+      "description": "Record 500 hp.",
+      "id": "hp_500",
+      "name": "Five Hundred",
+      "reward": 7500,
+      "stat": "bestHp",
+      "target": 500
+    },
+    {
+      "description": "Record 1,000 hp.",
+      "id": "hp_1000",
+      "name": "Four Digits",
+      "reward": 25000,
+      "stat": "bestHp",
+      "target": 1000
+    },
+    {
+      "description": "Record 300 hp naturally aspirated.",
+      "id": "na_300",
+      "name": "No Replacement",
+      "reward": 6000,
+      "stat": "bestHpNA",
+      "target": 300
+    },
+    {
+      "description": "Record 400 hp on a factory block.",
+      "id": "stock_400",
+      "name": "Stock Block Hero",
+      "reward": 8000,
+      "stat": "bestHpStock",
+      "target": 400
+    },
+    {
+      "description": "Record 1,000 Nm from a diesel.",
+      "id": "diesel_1000nm",
+      "name": "Torque Monster",
+      "reward": 6000,
+      "stat": "bestTorqueDiesel",
+      "target": 1000
+    },
+    {
+      "description": "Complete 5 engine builds.",
+      "id": "builds_5",
+      "name": "Engine Builder",
+      "reward": 5000,
+      "stat": "buildsCompleted",
+      "target": 5
+    },
+    {
+      "description": "Install 100 parts.",
+      "id": "parts_100",
+      "name": "Wrench Turner",
+      "reward": 3000,
+      "stat": "partsInstalled",
+      "target": 100
+    },
+    {
+      "description": "Own 5 different engines.",
+      "id": "engines_5",
+      "name": "Collector",
+      "reward": 5000,
+      "stat": "enginesOwned",
+      "target": 5
+    },
+    {
+      "description": "Own all 17 engines.",
+      "id": "engines_17",
+      "name": "The Full Collection",
+      "reward": 50000,
+      "stat": "enginesOwned",
+      "target": 17
+    },
+    {
+      "description": "Break an engine.",
+      "id": "first_failure",
+      "name": "Expensive Lesson",
+      "reward": 250,
+      "stat": "failures",
+      "target": 1
+    },
+    {
+      "description": "Repair engines 10 times.",
+      "id": "repairs_10",
+      "name": "Mechanic",
+      "reward": 2500,
+      "stat": "repairs",
+      "target": 10
+    },
+    {
+      "description": "Save 20 ECU changes.",
+      "id": "tuner",
+      "name": "Tuner",
+      "reward": 2000,
+      "stat": "tuneEdits",
+      "target": 20
+    },
+    {
+      "description": "See 150 kPa of boost on the dyno.",
+      "id": "boost_150",
+      "name": "Pressure Cooker",
+      "reward": 3500,
+      "stat": "maxBoost",
+      "target": 150
+    },
+    {
+      "description": "Pull to 9,000 RPM on the dyno.",
+      "id": "rpm_9000",
+      "name": "Screamer",
+      "reward": 3500,
+      "stat": "maxDynoRpm",
+      "target": 9000
+    },
+    {
+      "description": "Spend two hours in the workshop.",
+      "id": "playtime_2h",
+      "name": "Shop Rat",
+      "reward": 4000,
+      "stat": "playtime",
+      "target": 7200
+    }
+  ],
+  "CHALLENGE_POOL": [
+    {
+      "event": "dynoRun",
+      "id": "runs_3",
+      "kind": "counter",
+      "reward": 1500,
+      "target": 3,
+      "text": "Complete 3 dyno runs"
+    },
+    {
+      "event": "dynoRun",
+      "id": "runs_6",
+      "kind": "counter",
+      "reward": 3000,
+      "target": 6,
+      "text": "Complete 6 dyno runs"
+    },
+    {
+      "event": "install",
+      "id": "install_10",
+      "kind": "counter",
+      "reward": 1500,
+      "target": 10,
+      "text": "Install 10 parts"
+    },
+    {
+      "event": "install",
+      "id": "install_25",
+      "kind": "counter",
+      "reward": 3000,
+      "target": 25,
+      "text": "Install 25 parts"
+    },
+    {
+      "event": "tune",
+      "id": "tune_5",
+      "kind": "counter",
+      "reward": 1200,
+      "target": 5,
+      "text": "Save 5 ECU changes"
+    },
+    {
+      "event": "start",
+      "id": "start_5",
+      "kind": "counter",
+      "reward": 800,
+      "target": 5,
+      "text": "Start an engine 5 times"
+    },
+    {
+      "event": "earn",
+      "id": "earn_5k",
+      "kind": "counter",
+      "reward": 2000,
+      "target": 5000,
+      "text": "Earn $5,000"
+    },
+    {
+      "filter": "NA",
+      "id": "na_200",
+      "kind": "dyno",
+      "reward": 2500,
+      "stat": "hp",
+      "target": 200,
+      "text": "Make 200 hp naturally aspirated"
+    },
+    {
+      "id": "hp_300",
+      "kind": "dyno",
+      "reward": 3000,
+      "stat": "hp",
+      "target": 300,
+      "text": "Make 300 hp with any build"
+    },
+    {
+      "filter": "Diesel",
+      "id": "diesel_500nm",
+      "kind": "dyno",
+      "reward": 2500,
+      "stat": "torque",
+      "target": 500,
+      "text": "Make 500 Nm with a diesel"
+    },
+    {
+      "filter": "Stock",
+      "id": "stock_250",
+      "kind": "dyno",
+      "reward": 3000,
+      "stat": "hp",
+      "target": 250,
+      "text": "Make 250 hp on a factory block"
+    },
+    {
+      "id": "boost_100",
+      "kind": "dyno",
+      "reward": 2500,
+      "stat": "boost",
+      "target": 100,
+      "text": "See 100 kPa of boost on the dyno"
+    },
+    {
+      "id": "rpm_8000",
+      "kind": "dyno",
+      "reward": 2500,
+      "stat": "rpm",
+      "target": 8000,
+      "text": "Pull past 8,000 RPM on the dyno"
+    }
+  ],
+  "DAILY_REWARDS": [
+    500,
+    750,
+    1000,
+    1500,
+    2000,
+    3000,
+    5000
+  ],
+  "DEFAULT_TUNE_NAMES": [
+    "Street",
+    "Track",
+    "Custom"
+  ],
+  "DYNO_COOLDOWN": 20,
+  "DYNO_HISTORY": 24,
+  "DYNO_REPEAT_WINDOW": 21600,
+  "FAST_INSTALL_FACTOR": 0.35,
+  "HP_MILESTONES": [
+    100,
+    150,
+    200,
+    250,
+    300,
+    400,
+    500,
+    600,
+    750,
+    1000,
+    1250,
+    1500,
+    2000
+  ],
+  "INSTALL_TIME": {
+    "AirIntake": 1.6,
+    "Block": 3.2,
+    "BlowOff": 1.4,
+    "Camshaft": 2.6,
+    "ConnectingRods": 3,
+    "Cooling": 2.4,
+    "Crankshaft": 3,
+    "CylinderHead": 3.4,
+    "ECU": 1.6,
+    "ExhaustManifold": 2.6,
+    "ExhaustPiping": 2.4,
+    "FuelSystem": 2.4,
+    "HeadGasket": 1.8,
+    "Ignition": 2,
+    "IntakeManifold": 2.6,
+    "Intercooler": 2.4,
+    "Lubrication": 2.2,
+    "MainBearings": 2.6,
+    "Muffler": 1.8,
+    "Pistons": 3,
+    "Timing": 2.8,
+    "Turbo": 3,
+    "Valvetrain": 2.6,
+    "Wastegate": 1.8
+  },
+  "MAX_BUILDS": 8,
+  "MAX_MONEY": 1000000000000,
+  "MAX_RESULTS_PER_BUILD": 6,
+  "OFFLINE_CAP_SECONDS": 28800,
+  "OFFLINE_MIN_SECONDS": 300,
+  "PAINT_COLORS": [
+    {
+      "id": "Natural",
+      "name": "Natural Metal",
+      "rgb": [
+        165,
+        168,
+        172
+      ]
+    },
+    {
+      "id": "Cast",
+      "name": "Cast Iron",
+      "rgb": [
+        82,
+        84,
+        88
+      ]
+    },
+    {
+      "id": "Black",
+      "name": "Gloss Black",
+      "rgb": [
+        22,
+        22,
+        24
+      ]
+    },
+    {
+      "id": "Graphite",
+      "name": "Graphite",
+      "rgb": [
+        58,
+        60,
+        64
+      ]
+    },
+    {
+      "id": "Silver",
+      "name": "Silver",
+      "rgb": [
+        196,
+        198,
+        202
+      ]
+    },
+    {
+      "id": "White",
+      "name": "White",
+      "rgb": [
+        232,
+        232,
+        230
+      ]
+    },
+    {
+      "id": "Red",
+      "name": "Racing Red",
+      "rgb": [
+        196,
+        30,
+        36
+      ]
+    },
+    {
+      "id": "Orange",
+      "name": "Orange",
+      "rgb": [
+        232,
+        112,
+        24
+      ]
+    },
+    {
+      "id": "Yellow",
+      "name": "Yellow",
+      "rgb": [
+        236,
+        196,
+        28
+      ]
+    },
+    {
+      "id": "Green",
+      "name": "Racing Green",
+      "rgb": [
+        24,
+        92,
+        54
+      ]
+    },
+    {
+      "id": "Teal",
+      "name": "Teal",
+      "rgb": [
+        20,
+        140,
+        150
+      ]
+    },
+    {
+      "id": "Blue",
+      "name": "Blue",
+      "rgb": [
+        30,
+        84,
+        196
+      ]
+    },
+    {
+      "id": "Purple",
+      "name": "Purple",
+      "rgb": [
+        104,
+        48,
+        168
+      ]
+    },
+    {
+      "id": "Gold",
+      "name": "Gold",
+      "rgb": [
+        200,
+        160,
+        64
+      ]
+    },
+    {
+      "id": "Bronze",
+      "name": "Bronze",
+      "rgb": [
+        148,
+        98,
+        52
+      ]
+    },
+    {
+      "id": "Carbon",
+      "name": "Carbon",
+      "rgb": [
+        34,
+        36,
+        40
+      ]
+    }
+  ],
+  "PAINT_FINISHES": [
+    "Gloss",
+    "Satin",
+    "Matte",
+    "Metallic",
+    "Crinkle"
+  ],
+  "PAINT_PRICE": 250,
+  "PAINT_ZONES": [
+    "Block",
+    "Head",
+    "ValveCover",
+    "Intake",
+    "Turbo"
+  ],
+  "PLAYTIME_INTERVAL": 900,
+  "PLAYTIME_REWARD": 600,
+  "REMOVE_FACTOR": 0.55,
+  "REPAIR_BASE_PART": 400,
+  "REPAIR_LABOUR": 90,
+  "REPAIR_PART_FRACTION": 0.45,
+  "STARTER_ENGINE": "i4_na_20",
+  "START_MONEY": 20000,
+  "TUNE_SLOTS": 3,
+  "WORKSHOP": {
+    "floor": [
+      {
+        "id": "Concrete",
+        "material": "Concrete",
+        "name": "Sealed concrete",
+        "price": 0,
+        "reflectance": 0.04,
+        "rgb": [
+          70,
+          74,
+          80
+        ]
+      },
+      {
+        "id": "Epoxy",
+        "material": "SmoothPlastic",
+        "name": "Grey epoxy",
+        "price": 1500,
+        "reflectance": 0.12,
+        "rgb": [
+          92,
+          98,
+          106
+        ]
+      },
+      {
+        "id": "RedEpoxy",
+        "material": "SmoothPlastic",
+        "name": "Red epoxy",
+        "price": 2500,
+        "reflectance": 0.12,
+        "rgb": [
+          128,
+          30,
+          34
+        ]
+      },
+      {
+        "id": "DiamondPlate",
+        "material": "DiamondPlate",
+        "name": "Diamond plate",
+        "price": 4000,
+        "reflectance": 0.08,
+        "rgb": [
+          150,
+          154,
+          160
+        ]
+      },
+      {
+        "id": "RubberMat",
+        "material": "Rubber",
+        "name": "Rubber matting",
+        "price": 2000,
+        "reflectance": 0,
+        "rgb": [
+          32,
+          34,
+          36
+        ]
+      },
+      {
+        "id": "Planks",
+        "material": "WoodPlanks",
+        "name": "Wood planks",
+        "price": 3000,
+        "reflectance": 0,
+        "rgb": [
+          120,
+          86,
+          56
+        ]
+      }
+    ],
+    "lighting": [
+      {
+        "brightness": 2.4,
+        "id": "Warm",
+        "material": "Neon",
+        "name": "Warm white",
+        "price": 0,
+        "rgb": [
+          255,
+          244,
+          222
+        ]
+      },
+      {
+        "brightness": 2.6,
+        "id": "Daylight",
+        "material": "Neon",
+        "name": "Daylight",
+        "price": 1000,
+        "rgb": [
+          236,
+          244,
+          255
+        ]
+      },
+      {
+        "brightness": 2.4,
+        "id": "Cool",
+        "material": "Neon",
+        "name": "Cool blue",
+        "price": 1500,
+        "rgb": [
+          196,
+          218,
+          255
+        ]
+      },
+      {
+        "brightness": 2.2,
+        "id": "Amber",
+        "material": "Neon",
+        "name": "Amber",
+        "price": 1500,
+        "rgb": [
+          255,
+          186,
+          112
+        ]
+      },
+      {
+        "brightness": 3.4,
+        "id": "Showroom",
+        "material": "Neon",
+        "name": "Showroom",
+        "price": 5000,
+        "rgb": [
+          255,
+          255,
+          255
+        ]
+      }
+    ],
+    "walls": [
+      {
+        "id": "Brick",
+        "material": "Brick",
+        "name": "Red brick",
+        "price": 0,
+        "rgb": [
+          150,
+          92,
+          72
+        ]
+      },
+      {
+        "id": "Block",
+        "material": "Concrete",
+        "name": "Painted block",
+        "price": 1500,
+        "rgb": [
+          214,
+          214,
+          206
+        ]
+      },
+      {
+        "id": "Steel",
+        "material": "CorrodedMetal",
+        "name": "Weathered steel",
+        "price": 2500,
+        "rgb": [
+          128,
+          118,
+          108
+        ]
+      },
+      {
+        "id": "Tiles",
+        "material": "CeramicTiles",
+        "name": "White tiles",
+        "price": 2000,
+        "rgb": [
+          226,
+          228,
+          226
+        ]
+      },
+      {
+        "id": "RaceBlue",
+        "material": "SmoothPlastic",
+        "name": "Race blue panels",
+        "price": 3000,
+        "rgb": [
+          26,
+          64,
+          150
+        ]
+      },
+      {
+        "id": "Graphite",
+        "material": "Metal",
+        "name": "Graphite panels",
+        "price": 3000,
+        "rgb": [
+          46,
+          48,
+          54
+        ]
+      }
+    ]
+  },
+  "WORKSHOP_KEYS": [
+    "floor",
+    "walls",
+    "lighting"
+  ],
+  "WORKSHOP_LABELS": {
+    "floor": "Bay floor",
+    "lighting": "Lighting",
+    "walls": "Back wall"
+  }
+}
